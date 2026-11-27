@@ -20531,7 +20531,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD5976](AROS-graphics-desktop.md#gd5976) — LinuxFB leaks its graphics HIDD object when nested display construction fails.**
 **[GD5977](AROS-graphics-desktop.md#gd5977) — LinuxFB builds zero gamma-table steps for DirectColor channels wider than eight bits.**
 **[GD5978](AROS-graphics-desktop.md#gd5978) — LinuxFB fails to restore and close the host console after framebuffer setup failure or removal.**
-**[GD5979](AROS-graphics-desktop.md#gd5979) — IntelGMA can accept an unsuccessful EDID read and misclassify the display path.**
+**[GD5979](AROS-graphics-desktop.md#gd5979) — IntelGMA can accept an unsuccessful EDID read and misclassify the display path.** Its two callers inspect the full uninitialized/partial buffer after a failed transfer; residual bytes can conditionally pass the EDID header/checksum gate and select PIPE_A or add bogus timings. Explicit optional target; source-only.
 **[GD5980](AROS-graphics-desktop.md#gd5980) — IntelGMA's solid-line rasterizer narrows valid line spans and slope terms to signed 16-bit values.**
 **[GD5981](AROS-graphics-desktop.md#gd5981) — IntelGMA reports a displayable bitmap as successfully created after both backing allocations fail.**
 **[GD5982](AROS-graphics-desktop.md#gd5982) — IntelGMA leaks its temporary DDC device and loses the I2C bus on graphics-object construction failure.**
