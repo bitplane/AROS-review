@@ -21413,3 +21413,5 @@ Graphics.library initialization finding consolidation (2026-11-27; no source-bod
 **[GD15480](AROS-graphics-desktop.md#gd15480-intelgma-ignores-detailed-timing-sync-polarity) — IntelGMA ignores EDID detailed-timing sync polarity.** It always advertises H−/V+ and programs those polarities for EDID-driven PIPE_A modes, even when a valid digital-separate-sync descriptor specifies otherwise; conditional on monitor timing and mode selection. Source-only.
 
 **[GD15481](AROS-graphics-desktop.md#gd15481-intelgma-advertises-interlaced-dtd-as-progressive) — IntelGMA advertises interlaced EDID timings as progressive.** It drops the DTD interlace bit and never enables PIPECONF interlace for EDID-driven PIPE_A modes; conditional on an interlaced timing being selected. Source-only.
+
+**[GD15482](AROS-graphics-desktop.md#gd15482-intelgma-uses-edid-buffer-after-failed-i2c-read) — IntelGMA parses EDID after an I²C read failure.** Its two callers inspect an uninitialized or partially written 128-byte buffer after ignoring `WriteRead` failure; a transient DDC error can miss the monitor or conditionally produce bogus mode/port detection. Optional target; source-only.
