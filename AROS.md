@@ -292,7 +292,7 @@ Reverse reconciliation found 191 active Exec/Kernel finding sections that were n
 | [EK9524](AROS-exec-kernel.md#ek9524) | TLSF corruption diagnostics omit frames on generic-stub targets; current selected path is i386-PC, with ARM and SiFive-U source paths qualified for missing prerequisites/no boot handoff. |
 | [EK9525](AROS-exec-kernel.md#ek9525) | Concurrent x86-64 protection calls can overwrite each other’s split page table. |
 | [EK9527](AROS-exec-kernel.md#ek9527) | Concurrent ExecSMP dead-end alerts can interleave the shared diagnostic text. |
-| [EK9528](AROS-exec-kernel.md#ek9528) | pthread can invoke a PosixC thread hook after delayed expunge has unloaded its code. |
+| [EK9528](AROS-exec-kernel.md#ek9528) | pthread can invoke a PosixC thread hook after delayed or memory-triggered expunge unloads its code. |
 | [EK9877](AROS-exec-kernel.md#ek9877) | Darwin/AArch64 bootstrap ignores kernel-thread creation failure and never starts the kernel. |
 | [EK9881](AROS-exec-kernel.md#ek9881) | i386 PC ACPI power-off enters ACPICA with maskable interrupts disabled. |
 | [EK9895](AROS-exec-kernel.md#ek9895) | m68kemu passes guest lists and semaphore structures to native Exec without layout conversion. |
@@ -21438,7 +21438,6 @@ Graphics.library initialization finding consolidation (2026-11-27; no source-bod
 
 **[EK11131](AROS-exec-kernel.md#ek11131-opensbi-rv32-accepted-without-platform-overlay) — OpenSBI configuration accepts RV32 without a matching platform overlay [qualified].** `configure.in` selects an RV32 CPU/object format, but checked-in OpenSBI kernel and boot targets are RV64-only; user impact is conditional because the published matrix lists only RV64. See the [configuration/overlay trace](AROS-exec-kernel-coverage.md#opensbi-rv32-target-acceptance-coverage-ek11131).
 
-**[EK11132](AROS-exec-kernel.md#ek11132-posixc-thread-hook-snapshot-expunge-lifetime) — PosixC thread-hook snapshot can outlive library expunge [conditional].** A pthread worker copies the PosixC callback pointer, releases the registry lock, and calls later; concurrent last-close expunge can unload the callback code before that call. Trigger requires a narrow worker-startup/last-reference/loader-expunge overlap. See the [caller and lifetime trace](AROS-exec-kernel-coverage.md#posixc-thread-hook-snapshot-versus-expunge-ek11132).
 
 **[OD3141](AROS-other-drivers.md#od3141) — USB configuration walkers read descriptor fields beyond their validated bounds.** Short or inconsistent interface records can make USBDevice/HID parser copies read outside a descriptor or configuration buffer; HID's class matcher also dereferences a missing interface result. Malformed-descriptor path; source-only.
 
