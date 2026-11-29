@@ -21536,6 +21536,7 @@ After completing the full-body read and local implementation/layout-hook crosswa
 **[GD15490](AROS-graphics-desktop.md#gd15490-dirlist-ignores-multiseldirs) — Dirlist ignores the MultiSelDirs setting.** Setting the public flag does not enable multiple directory selection. Conditional on a client using this Dirlist option.
 
 **[GD15491](AROS-graphics-desktop.md#gd15491-dirlist-counters-accumulate-after-reread) — Dirlist file and drawer counts accumulate across rereads.** Changing directories or rereading the same one leaves prior counts in the instance fields. Conditional on querying the count attributes after a reload.
+**[GD15492](AROS-graphics-desktop.md#gd15492-dirlist-marks-failed-scan-valid) — Dirlist reports a partial listing as valid after a real `ExNext()` error.** Conditional on a filesystem error during enumeration. Source-only.
 
 ## Coverage status refresh — 2026-11-29 (continued)
 
