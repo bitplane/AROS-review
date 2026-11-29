@@ -21441,3 +21441,7 @@ Graphics.library initialization finding consolidation (2026-11-27; no source-bod
 ## Coverage status refresh — 2026-11-29
 
 After marking the fully reread `arch/all-native/bootconsole/init_taglist.c` body Full in the Exec/Kernel ledger, the combined tracker-status proxy is **6,593 of 7,075 classified paths (93.2%)** and **1,492,187 of 1,678,654 C/header code lines (88.9%)**. That leaves 482 classified paths and 186,467 classified code lines without explicit Full/Complete body status, plus 167 ledger paths not classified by `cloc`. The updated file’s x86 startup and explicit boot-test callers were traced; external and other-architecture boot-tag paths remain open. This remains a body-status proxy, not subsystem completion. Source-only; no boot, build, or runtime behavior was exercised.
+
+## Coverage status refresh — 2026-11-29 (continued)
+
+After completing the selected-caller review and marking `arch/aarch64-raspi/timer/timer_platform.h` Full in the Other Drivers ledger, the combined tracker-status proxy is **6,594 of 7,075 classified paths (93.2%)** and **1,492,207 of 1,678,654 C/header code lines (88.9%)**. That leaves 481 classified paths and 186,447 classified code lines without explicit Full/Complete body status, plus 167 ledger paths not classified by `cloc`. The header review does not close hardware interrupt delivery or external-caller behavior. These are tracker/body-status proxies, not whole-subsystem completion percentages; all three areas remain incomplete.
