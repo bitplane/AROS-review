@@ -24522,7 +24522,7 @@ MUI class API and private-layout header pass (2026-11-24; 11 additional selected
 
 | Source path | Physical lines | `cloc 2.06` code lines | Review note |
 |---|---:|---:|---|
-| `workbench/libs/muimaster/classes/cycle.h` | 27 | 13 | Public attributes and sentinel values reconciled with Cycle setters and consumers. |
+| `workbench/libs/muimaster/classes/cycle.h` | 27 | 13 | Full 27-line public header and class contract pass (2026-11-29): Active/Entries types and Next/Prev sentinels matched to Cycle construction, OM_SET/GET, event and import/export paths; maintained preference and desktop callers were checked for value use. No independent mismatch established. |
 | `workbench/libs/muimaster/classes/dataspace.h` | 76 | 52 | Method IDs, stacked message members, and Pool attribute reconciled with dispatcher. |
 | `workbench/libs/muimaster/classes/dirlist.h` | 83 | 63 | Full 83-line public-header read; every method, attribute, enum and message layout matched against the implementation and maintained callers. GD15489-GD15491 added for ignored sort/multiselect controls and counters not reset on reload. |
 | `workbench/libs/muimaster/classes/dirlist_private.h` | 41 | 37 | Private hooks, strings, counters, flags and FileInfoBlock entry reconciled with implementation. |
@@ -26003,3 +26003,6 @@ MUIMaster Dirlist public-header full-body and implementation/caller pass (GD1548
 
 
 Family public-header and sort-caller reconciliation (2026-11-29; 60 C/header code lines already present in the tracker denominator): reread `workbench/libs/muimaster/classes/family.h` and matched the AddHead/AddTail/Insert/Remove/Sort/Transfer/GetChild message layouts, Family attributes, and first/last/next/previous selectors against `family.c` dispatch and handlers. Traced the Group sort forwarder and maintained Group sort callers in Panel, PanelGroup, and Scrollbar; each supplies a null-terminated complete child order, so Family__MUIM_Sort rebuilding the list from the supplied array does not establish a selected-caller omission. The class implementation full-body review was already recorded; this pass closes the public header contract/caller row only. No new defect established. No GUI operation or build was run; source-only.
+
+
+Cycle public-header and class-contract reconciliation (2026-11-29; 13 C/header code lines already present in the tracker denominator): reread `workbench/libs/muimaster/classes/cycle.h` and matched Active/Entries types and Next/Prev sentinel values to Cycle constructor tag parsing, OM_SET/OM_GET, key/mouse event transitions, UpdateEntries, and import/export dispatch. Traced maintained preference and desktop Active consumers; stored indices are subsequently interpreted as integer option positions, and no conflicting width or sentinel use was established in the checked callers. UpdateEntries accepts a NULL entries pointer as an empty list; no new defect established. This closes the public header contract row; full implementation body evidence remains as previously recorded. No GUI interaction or build was run; source-only.
