@@ -1344,7 +1344,7 @@ ShowConfig and SysExplorer pass uninitialized local `UQUAD cpuspeed` variables, 
 
 **Trigger and consequence:** run ShowConfig or SysExplorer on Linux-hosted ARM. The processor query does not write the requested speed, and the tool reads its uninitialized local while deciding what speed to show.
 
-**Affected configuration:** Linux-hosted ARM using the generic `GetCoreInfo()` path and these maintained tools. **Confidence:** high for the missing output write and uninitialized caller reads; exact display depends on stack contents. No tool or processor query was run. Source-only; see the [hosted ARM provider and caller trace](AROS-exec-kernel-coverage.md#L7867).
+**Affected configuration:** Linux-hosted ARM when ShowConfig or SysExplorer is separately built/deployed and run. ShowConfig reaches the provider through generic `GetCoreInfo()`; SysExplorer calls `GetCPUInfo()` directly. Both are reachable through the explicit `workbench-tools` target, but the ordinary Linux Workbench aggregate does not depend on `workbench-tools` (`arch/all-linux/mmakefile.src:9-15`), so this does not claim either tool is present in the default Linux image. **Confidence:** high for the missing output write and uninitialized caller reads; exact display depends on stack contents. No tool or processor query was run. Source-only; see the [hosted ARM provider and caller trace](AROS-exec-kernel-coverage.md#L7867) and [tool target-selection closure](AROS-exec-kernel-coverage.md#hosted-arm-processor-speed-caller-and-target-closure).
 
 <a id="ek292"></a>
 ### EK292 — Hosted ARM `GetCPUInfo()` maps several feature tags to the wrong Linux feature bits.
