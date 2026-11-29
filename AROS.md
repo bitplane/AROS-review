@@ -21531,3 +21531,8 @@ After completing the full-body read and local implementation/layout-hook crosswa
 
 **[GD15487](AROS-graphics-desktop.md#gd15487-quickpart-appends-unknown-after-gpt-guid) — QuickPart's GPT detail formatter appends `unknown>` after the UUID it just formatted.** The selected-partition details pane displays a malformed GUID line; presentation-only and conditional on the explicit QuickPart target. Source-only.
 **[GD15488](AROS-graphics-desktop.md#gd15488-quickpart-prefix-matches-mounted-device) — QuickPart can match a mounted filesystem on a prefix device name.** Under a matching unit and partition geometry, the details pane can show a DOS-device association from a longer, prefix-related device name. Conditional presentation error; source-only.
+**[GD15489](AROS-graphics-desktop.md#gd15489-dirlist-ignores-sort-attributes) — Dirlist stores sorting attributes but does not sort entries.** Requested directory/name/date/size ordering is ignored; the valid `Mix` directory-order value also reads back as `Last`. Conditional on a client using Dirlist sorting.
+
+**[GD15490](AROS-graphics-desktop.md#gd15490-dirlist-ignores-multiseldirs) — Dirlist ignores the MultiSelDirs setting.** Setting the public flag does not enable multiple directory selection. Conditional on a client using this Dirlist option.
+
+**[GD15491](AROS-graphics-desktop.md#gd15491-dirlist-counters-accumulate-after-reread) — Dirlist file and drawer counts accumulate across rereads.** Changing directories or rereading the same one leaves prior counts in the instance fields. Conditional on querying the count attributes after a reload.
