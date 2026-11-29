@@ -21524,3 +21524,7 @@ After the complete `workbench/libs/muimaster/classes/window.h` interface/header 
 ## Coverage status refresh — 2026-11-29 (continued)
 
 After completing the full-body read and local implementation/caller crosswalk for `workbench/libs/muimaster/classes/list.h` (305 `cloc 2.06` C/header code lines), the combined tracker-status proxy is **6,605 of 7,075 classified paths (93.4%)** and **1,493,118 of 1,678,654 C/header code lines (88.9%)**. That leaves 470 classified paths and 185,536 classified code lines without explicit Full/Complete body status, plus 167 ledger paths not classified by `cloc`. These are body-status proxies, not whole-subsystem completion percentages; callers, configurations and unrepresented paths remain open across all three target areas. Source-only; no build or runtime operation was performed.
+
+## Coverage status refresh — 2026-11-29 (continued)
+
+After completing the full-body read and local implementation/layout-hook crosswalk for `workbench/libs/muimaster/classes/group.h` (111 `cloc 2.06` C/header code lines), the combined tracker-status proxy is **6,606 of 7,075 classified paths (93.4%)** and **1,493,229 of 1,678,654 C/header code lines (89.0%)**. That leaves 469 classified paths and 185,425 classified code lines without explicit Full/Complete body status, plus 167 ledger paths not classified by `cloc`. These body-status proxies do not represent whole-subsystem completion; caller, configuration and unrepresented-path work remains open across all three areas. Source-only; no build or runtime operation was performed.
