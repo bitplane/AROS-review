@@ -2351,7 +2351,7 @@ For each CPU, the ARM32/ARMeb and AArch64 SMP initializers allocate a 15-byte ta
 **Trigger and consequence:** a native ARM or AArch64 ExecSMP startup iteration successfully allocates the temporary name. Its pointer is then overwritten on the next iteration or lost when the initializer returns, leaking 15 bytes per attempted CPU idle task. **Affected configuration:** Raspberry Pi ARM/ARMeb and AArch64 SMP variants; non-SMP builds use the static `"System Idle"` string. **Confidence:** high for the distinct caller allocation and constructor copy/cleanup ownership; no startup memory accounting was run. Free the temporary name after `NewCreateTask()` has copied it, including its failure path. No task creation, allocation accounting, boot, or build was run; source-only. See the [name ownership trace](AROS-exec-kernel-coverage.md#L4477).
 
 <a id="ek807"></a>
-### EK807 — Failed ARM-family SMP idle-task creation can expose the dying task pointer to remote reclamation during dispatch.
+### EK807 — Failed ARM-family SMP idle-task creation can dispatch through a freed ETask.
 
 The ARM32/ARMeb and AArch64 SMP initializers attempt to create one affinity-bound idle task per CPU, but continue and return success when `NewCreateTask()` returns NULL; the corresponding per-CPU idle-task slot is assigned only on success (`arch/arm-native/exec/platform_init.c:62-103`; `arch/aarch64-native/exec/platform_init.c:63-101`). The common scheduler fallback retains the current task as its dispatch candidate whenever no ready task matches the CPU and the current task is not `TS_WAIT` (`arch/arm-native/kernel/kernel_scheduler.c:269-307`; AArch64 has the equivalent path).
 
