@@ -50,9 +50,9 @@ The earlier candidate misread `0x4000` as enabling the Paula master interrupt. `
 The original `WaitIO()` unlocked-removal candidate is covered by the later EK9883 finding, which reconciles the shared message-port lock defect with the selected AHI-Handler and Wanderer callers and gives the concrete SMP list interleavings. EK01 is not a separate finding.
 
 <a id="ek02"></a>
-### EK02 — Signal allocation/free shift outside the 32-bit mask [medium impact, high confidence]
+### EK02 — Withdrawn: invalid signal-number shifts are outside the API contract
 
-`rom/exec/allocsignal.c:96-113` computes `1L << signalNum` for an explicit number without verifying `0 <= signalNum < 32`; `rom/exec/freesignal.c:48-56` similarly shifts `1 << signalNum` for anything other than `-1`. Trigger: caller passes 32 or greater, or a negative value other than `-1`. Consequence: undefined C shift behavior, which can allocate/free the wrong bit or produce inconsistent signal masks. Generic Exec, all targets.
+The earlier candidate treated out-of-range `signalNum` values as a confirmed Exec defect. The public routines describe a signal number (or `-1` for automatic allocation/no-op), while the task signal set is a 32-bit mask; values outside signal indices 0–31 are invalid caller inputs, and no in-tree caller was found that passes such a numeric index. The earlier description also overstated `AllocSignal()`'s negative-value behavior: the vector wrapper casts its `LONG` argument to signed `BYTE` for ABI compatibility (`rom/exec/allocsignal.c:25-26,60`), and `AllocTaskSignal()` treats a negative resulting value as automatic allocation (`:76-96`). A repository-wide call-site scan found only CAMD's `FreeSignal(1L << camdwaitsig)` mask-as-index misuse (`workbench/libs/camd/camdwait.c:39,46-47,55-56,77-78,118-119`); each such cleanup is followed by returning from the worker, so it does not establish a maintained use of invalid signal indices during continued operation. Withdraw EK02 as an unsupported API-misuse candidate. Undefined shifts for valid signal bit 31 remain tracked separately under EK8800.
 
 <a id="ek03"></a>
 ### EK03 — Vector-allocation size prefixes can wrap on system and unmanaged-pool paths [high impact, high confidence]
