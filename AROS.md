@@ -21427,3 +21427,5 @@ Graphics.library initialization finding consolidation (2026-11-27; no source-bod
 **[OD1565](AROS-other-drivers.md#od1565) — ARM32 Raspberry Pi SMP timer initialization leaks its allocated list lock if IRQ registration then fails.** Generated init rollback calls an expunge hook that removes any IRQ but never frees the lock. Conditional on lock allocation succeeding and later IRQ registration failure; source-only.
 
 **[GD15482](AROS-graphics-desktop.md#gd15482-zune-whichlayer-after-layer-lock) — Zune mouse-over checks dereference `WhichLayer()` results after releasing the layer-list lock.** TextEditor, BetterString, NList, and NBalance can read a removed layer while another task closes its window; conditional on the cross-task overlap. Source-only.
+
+**[GD15483](AROS-graphics-desktop.md#gd15483-intuition-hit-test-layer-lifetime) — Intuition's input handler uses a hit-tested layer after releasing its layer-list lock.** Concurrent window close can free the layer before `FindActiveWindow()` reads `layer->Window`, and callers use the returned window for focus/help handling. Conditional on overlap; source-only.
