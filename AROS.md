@@ -21449,3 +21449,7 @@ After completing the selected-caller review and marking `arch/aarch64-raspi/time
 ## Coverage status refresh — 2026-11-29 (continued)
 
 After completing the PC PIT timer platform-header caller pass and marking it Full in Other Drivers, the combined tracker-status proxy is **6,595 of 7,075 classified paths (93.2%)** and **1,492,221 of 1,678,654 C/header code lines (88.9%)**. That leaves 480 classified paths and 186,433 classified code lines without explicit Full/Complete body status, plus 167 ledger paths not classified by `cloc`. This closes only the header's local field contract; PIT hardware behavior and cross-CPU timing remain open. These are tracker/body-status proxies, not whole-subsystem completion percentages.
+
+## Coverage status refresh — 2026-11-29 (continued)
+
+After completing the ARM32 Raspberry Pi timer platform-header pass and marking it Full in Other Drivers, the combined tracker-status proxy is **6,596 of 7,075 classified paths (93.2%)** and **1,492,237 of 1,678,654 C/header code lines (88.9%)**. That leaves 479 classified paths and 186,417 classified code lines without explicit Full/Complete body status, plus 167 ledger paths not classified by `cloc`. This closes the header's local field contracts; timer hardware delivery and external bootloader behavior remain open. These are body-status proxies, not whole-subsystem completion percentages.
