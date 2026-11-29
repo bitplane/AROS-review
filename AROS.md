@@ -19183,7 +19183,7 @@ Graphics HIDD failed-init root ownership correction (GD9626 confirmed; 2026-11-1
 
 **[OD11712](AROS-other-drivers.md#od11712)** — Efika PCI MapPCI ignores MMU mapping failure and returns the original BAR address. Conditional on PTE exhaustion with a selected Radeon card; source-only.
 
-**[OD11713](AROS-other-drivers.md#od11713)** — PC i8042 mouse probing leaks the timer.device open, IORequest and MsgPort when no auxiliary mouse is found. Source-only.
+**[OD11713](AROS-other-drivers.md#od11713)** — PC i8042 mouse setup leaks its timer.device reference, IORequest and MsgPort when probing fails; successful-object disposal also omits cleanup. Source-only.
 **[OD11714](AROS-other-drivers.md#od11714)** — Speechcore returns success for a zero-length invalid translation request without producing a NUL-terminated result. Direct API caller required; source-only.
 **[OD11715](AROS-other-drivers.md#od11715)** — RTL8029’s optional PDEBUG log narrows an inline string pointer to 32-bit `LONG` before `%s`; conditional on a debug build on 64-bit with a high unit-name address. Source-only.
 
@@ -21472,5 +21472,4 @@ After completing the MinGW32 hosted-timer platform-header contract pass and mark
 **[EK11134](AROS-exec-kernel.md#ek11134) — Legacy processor-resource overrides leave four documented topology-count outputs untouched.** The selected PPC, m68k, and Linux ARM providers ignore package, cluster, core, and threads-per-core tags even though the common initializer publishes them; no checked-in caller currently requests them. Source-only.
 **[EK11135](AROS-exec-kernel.md#ek11135) — Concurrent PC high-GSI enables can assign one APIC vector to different IRQs.** On x86-64 PC SMP, two simultaneous enables of unassigned GSI routes at or above 214 can race the unlocked vector allocator, causing both lines to dispatch as the last mapped IRQ; no checked-in machine establishes the required route. Source-only.
 **[EK11136](AROS-exec-kernel.md#ek11136) — Optional x86-64 PC early trap entry can call its C reporter with an ABI-misaligned stack.** Exception-frame and register pushes preserve the interrupted RSP alignment, and the naked handler does not realign before calling C. Requires `KERNEL_USE_EARLYTRAP` and an exception while RSP is 8 modulo 16; the visible failure depends on generated C code. Source-only.
-**[OD2334](AROS-other-drivers.md#od2334)** — A PC i8042 mouse probe that finds no usable PS/2 mouse leaks its timer.device reference, IORequest, and reply port; successful-object disposal also omits their cleanup. Source-only.
 **[OD1560](AROS-other-drivers.md#od1560)** — If the PC i8042 hardware probe registers a driver but the later ACPI probe finds no PS/2 HID records, failed module initialization leaves the driver attached to the HIDD root while rollback disposes its class and frees module storage. Conditional on an ACPI/device mismatch; source-only.
