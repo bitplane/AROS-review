@@ -21473,6 +21473,7 @@ After completing the MinGW32 hosted-timer platform-header contract pass and mark
 **[OD1560](AROS-other-drivers.md#od1560)** — If the PC i8042 hardware probe registers a driver but the later ACPI probe finds no PS/2 HID records, failed module initialization leaves the driver attached to the HIDD root while rollback disposes its class and frees module storage. Conditional on an ACPI/device mismatch; source-only.
 **[OD2882](AROS-other-drivers.md#od2882)** — The first input consumer can miss an event buffered by a producer on another CPU after the one-time replay has completed. Conditional on cross-CPU producer/consumer overlap in ExecSMP; the checked PC keyboard route stays on CPU0. Source-only.
 **[OD11846](AROS-other-drivers.md#od11846-usb2otg-timer-channel-conflict) — Raspberry Pi USB2OTG SOF gating and timer.device both program system-timer compare channel 1.** One can replace the other’s deadline, delaying MICROHZ timer requests or reopening USB SOF early. Conditional on both drivers running on an active BCM283x OTG target; BCM2711/2712 are excluded by USB2OTG’s device-tree gate. Source-only.
+**[OD11847](AROS-other-drivers.md#od11847-hda-stream-tag-overflow) — HDA stream descriptor index 15 receives tag 16, which truncates to reserved stream ID zero.** Conditional on a controller reporting 15 input streams and an AHI playback client allocating the first output stream; exact hardware behavior was not tested. Source-only.
 
 ## Coverage status refresh — 2026-11-29 (continued)
 
