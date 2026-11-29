@@ -21451,6 +21451,8 @@ Graphics.library initialization finding consolidation (2026-11-27; no source-bod
 
 **[GD15485](AROS-graphics-desktop.md#gd15485-menu-hit-test-layer-lifetime) — Intuition and Zune menu handlers read hit-tested layer pointers after unlocking.** A concurrent close can free the layer before `lay->Window` is read; conditional on active menu handling with the pointer outside menu windows. Source-only.
 
+**[GD15486](AROS-graphics-desktop.md#gd15486-mui-addclipregion-ignores-intersection-failure) — MUIMaster installs an unclipped nested region when intersection allocation fails.** Under region-memory pressure, nested groups using `WINDOW_REDRAW_WITHOUT_CLEAR` can draw outside an ancestor clip and overwrite neighboring content. Source-only.
+
 **[EK11131](AROS-exec-kernel.md#ek11131-opensbi-rv32-accepted-without-platform-overlay) — OpenSBI configuration accepts RV32 without a matching platform overlay [qualified].** `configure.in` selects an RV32 CPU/object format, but checked-in OpenSBI kernel and boot targets are RV64-only; user impact is conditional because the published matrix lists only RV64. See the [configuration/overlay trace](AROS-exec-kernel-coverage.md#opensbi-rv32-target-acceptance-coverage-ek11131).
 
 
