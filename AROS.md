@@ -21425,3 +21425,5 @@ Graphics.library initialization finding consolidation (2026-11-27; no source-bod
 **[OD1564](AROS-other-drivers.md#od1564) — PC and ARM32 Raspberry Pi ExecSMP timer list operations proceed without a lock if `AllocLock()` fails.** The resource-base guard remains non-NULL, but ignored lock acquisition failure leaves cross-CPU timer queue access unsynchronized. Conditional on lock allocation failure and overlapping operations; source-only.
 
 **[OD1565](AROS-other-drivers.md#od1565) — ARM32 Raspberry Pi SMP timer initialization leaks its allocated list lock if IRQ registration then fails.** Generated init rollback calls an expunge hook that removes any IRQ but never frees the lock. Conditional on lock allocation succeeding and later IRQ registration failure; source-only.
+
+**[GD15482](AROS-graphics-desktop.md#gd15482-zune-whichlayer-after-layer-lock) — Zune mouse-over checks dereference `WhichLayer()` results after releasing the layer-list lock.** TextEditor, BetterString, NList, and NBalance can read a removed layer while another task closes its window; conditional on the cross-task overlap. Source-only.
