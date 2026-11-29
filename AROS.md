@@ -20251,7 +20251,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD5179](AROS-graphics-desktop.md#gd5179) — OpenScreen leaves a freed screen published when MakeVPort fails.**
 **[GD5191](AROS-graphics-desktop.md#gd5191) — MUI Area cleanup can dereference a freed timer request after rearm allocation fails.**
 **[GD5227](AROS-graphics-desktop.md#gd5227) — Graph records a timer handler as installed when its allocation fails.**
-**[GD5229](AROS-graphics-desktop.md#gd5229) — IntelGMA treats failed graphics display registration as successful initialization.**
+**[GD5229](AROS-graphics-desktop.md#gd5229) — IntelGMA ignores display-registration failure after programming the adapter, leaving graphics.library and hardware state out of sync.**
 **[GD5305](AROS-graphics-desktop.md#gd5305) — GD5305 (unverified candidate) — HAM scanline initialization may differ from the required initial color.**
 **[GD5366](AROS-graphics-desktop.md#gd5366) — IntelGMA `PutImageLUT` dereferences an optional missing lookup table on framebuffer bitmaps.**
 **[GD5367](AROS-graphics-desktop.md#gd5367) — `WritePixelArray8()` cannot represent a clipped 32,768-pixel row width in its HIDD call.**
