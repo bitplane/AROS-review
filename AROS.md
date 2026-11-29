@@ -21540,3 +21540,7 @@ After completing the full-body read and local implementation/layout-hook crosswa
 ## Coverage status refresh — 2026-11-29 (continued)
 
 After reconciling the complete `workbench/libs/muimaster/classes/dirlist.h` review into an explicit Full tracker row, the combined status proxy is **6,607 of 7,075 classified paths (93.4%)** and **1,493,292 of 1,678,654 C/header code lines (89.0%)**. That leaves 468 classified paths and 185,362 classified code lines without explicit Full/Complete status, plus 167 ledger paths not classified by `cloc`. This is tracker evidence, not a whole-subsystem completeness score; caller, configuration, platform, and finding-validation work remains open across all three areas.
+
+## Coverage status refresh — 2026-11-29 (continued)
+
+After completing the Family public-header contract and selected sort-caller pass, its 60 previously uncredited `cloc 2.06` C/header lines now carry explicit Full status. The combined tracker-status proxy is **6,608 of 7,075 classified paths (93.4%)** and **1,493,352 of 1,678,654 C/header code lines (89.0%)**. That leaves 467 classified paths and 185,302 classified code lines without explicit Full/Complete status, plus 167 ledger paths not classified by `cloc`. These are tracker-status proxies, not whole-subsystem completeness; caller, configuration, platform, and unrepresented-path work remains open across all three areas. Source-only; no GUI operation or build was run.
