@@ -21510,7 +21510,6 @@ After completing the full-body and selected-caller trace for `arch/ppc-chrp/efik
 After completing the native m68k timer private-header body and selected caller contract pass (66 `cloc 2.06` C/header lines), the combined tracker-status proxy is **6,602 of 7,075 classified paths (93.3%)** and **1,492,459 of 1,678,654 C/header code lines (88.9%)**. That leaves 473 classified paths and 186,195 classified code lines without explicit Full/Complete body status, plus 167 ledger paths not classified by `cloc`. The m68k timer header is now credited Full; broader external client and CIA/EClock hardware timing coverage remains open. These figures are tracker/body-status proxies, not subsystem-completion percentages. Source-only; no timer operation or build was run.
 
 
-**[GD15486](AROS-graphics-desktop.md#gd15486-nouveau-gsp-message-work-teardown) — Nouveau GSP teardown does not drain its message work item.** A message-queue worker pending across device removal can use a destroyed mutex or freed shared-queue state; optional GSP-backed Nouveau path, conditional on IRQ/work overlap. Source-only.
 
 ## Coverage status refresh — 2026-11-29 (continued)
 
