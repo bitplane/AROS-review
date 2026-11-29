@@ -21438,7 +21438,7 @@ Graphics.library initialization finding consolidation (2026-11-27; no source-bod
 
 **[OD3141](AROS-other-drivers.md#od3141) — USB configuration walkers read descriptor fields beyond their validated bounds.** Short or inconsistent interface records can make USBDevice/HID parser copies read outside a descriptor or configuration buffer; HID's class matcher also dereferences a missing interface result. Malformed-descriptor path; source-only.
 
-**[OD9844](AROS-other-drivers.md#od9844) — CharMap console copy can overread a large selection buffer.** Above 32,767 bytes, the signed `SGWork.NumChars` narrowing reaches clipboard.device as an oversized unsigned write; the RAM-backed fallback can copy beyond the allocated selection buffer. See the [CharMap finding](AROS-other-drivers.md#od9844) and [coverage recheck](AROS-other-drivers-coverage.md#char-map-large-selection-length-propagation-recheck-od9844-strengthened-2026-11-29). Source-only; no selection or clipboard operation was run.
+**[OD9844](AROS-other-drivers.md#od9844) — CharMap console copy can overread a large selection buffer.** When the selection length modulo 65,536 is 32,768–65,535, signed `SGWork.NumChars` becomes a negative oversized clipboard write; the RAM-backed fallback can copy beyond the allocated selection buffer. Other over-limit lengths truncate, including exact multiples that become zero. See the [CharMap finding](AROS-other-drivers.md#od9844) and [coverage recheck](AROS-other-drivers-coverage.md#char-map-large-selection-length-propagation-recheck-od9844-strengthened-2026-11-29). Source-only; no selection or clipboard operation was run.
 
 ## Coverage status refresh — 2026-11-29
 
