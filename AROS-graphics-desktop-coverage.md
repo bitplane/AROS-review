@@ -24648,7 +24648,7 @@ MUI String, Text, Virtgroup, Volumelist and Window headers (2026-11-24; six fina
 
 | Source path | Physical lines | `cloc 2.06` code lines | Selection/review note |
 |---|---:|---:|---|
-| `workbench/libs/muimaster/classes/string.h` | 94 | 70 | Base class attrs and BetterString-compatible declarations checked; GD15415. |
+| `workbench/libs/muimaster/classes/string.h` | 94 | 70 | Full public API header and selected method/caller pass (2026-11-29): all base and BetterString-compatible attributes, message fields, enums and sentinels reconciled with String handlers and corresponding BetterString behavior; GD15415 and GD15493 retained/added. |
 | `workbench/libs/muimaster/classes/text.h` | 50 | 29 | Base text attrs and escape codes checked against Text handlers. |
 | `workbench/libs/muimaster/classes/virtgroup.h` | 30 | 15 | Conditional class public attrs reconciled with Group's inherited implementation. |
 | `workbench/libs/muimaster/classes/volumelist.h` | 17 | 6 | Conditional descriptor checked against class source selection. |
@@ -26025,3 +26025,7 @@ Dtpic public/private header and full-body recheck (2026-11-29; 46 C/header code 
 
 
 Imageadjust public/private header and selected caller reconciliation (2026-11-29; 56 C/header code lines already present in the tracker denominator): reread `imageadjust.h` and `imageadjust_private.h`; matched the Type enum, Spec and Originator declarations and every private widget/hook/spec/selection field to the fully reviewed implementation, Popimage getter/apply path and maintained preference constructors. Rechecked GD9570's ExAll error handling and incomplete external-image list, GD15204's external-row allocation failure/relative-path behavior, and GD15437's queued Originator destination lifetime. Existing conditional configurations and caller scope remain as recorded; no additional header or caller mismatch established. No image enumeration, UI operation or build was run; source-only.
+
+
+<a id="string-header-and-filename-start-method-contract-gd15493"></a>
+MUI String public-header and FileNameStart method contract pass (GD15415/GD15493; 70 previously uncredited C/header code lines; 2026-11-29): reread all 94 physical lines of `workbench/libs/muimaster/classes/string.h`; reconciled all base String and BetterString-compatible attributes, three method IDs/message layouts, format/insert/file-name sentinels and class descriptor against the already fully read 1,655-code-line `string.c` implementation. Rechecked GD15415's declared KeyUpFocus/KeyDownFocus tags against OM_SET/GET and key input; the base class does not retain or use either tag. Added GD15493: the declared `MUIM_String_FileNameStart` handler returns the `buffer` pointer while the corresponding BetterString method returns a filename-start index or volume sentinel. A full source search found no maintained direct caller of the base method; BetterString's completion path invokes its distinct class method. Thus the mismatch remains a conditional compatibility candidate. Existing String buffer, position, selection, secret-mask and clipboard findings remain separate. No input, method, clipboard or build was exercised; source-only.
