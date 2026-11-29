@@ -21419,3 +21419,5 @@ Graphics.library initialization finding consolidation (2026-11-27; no source-bod
 **[OD3316](AROS-other-drivers.md#od3316) — SDCard’s coldstart wait counts failed timer opens/requests as elapsed ticks.** Repeated timer failures can exhaust its five-tick budget and let startup continue while card-bus tasks remain pending; affects Raspberry Pi ARM32/AArch64 package builds. Conditional; source-only.
 
 **[OD2227](AROS-other-drivers.md#od2227) — Raspberry Pi timer initialization accepts `eclock=` values that convert to zero, then divides by zero.** An explicit `eclock=0` or nonnumeric value can make the selected ARM32/AArch64 timer initialization undefined; source-only, conditional on invalid boot arguments.
+
+**[OD1557](AROS-other-drivers.md#od1557) — ARM32 Raspberry Pi Timer1Tick resets its counter baseline after request processing without adding the intervening time, causing system time, uptime, and elapsed-time deadlines to drift slow.** Source-only; affected only by the ARM32 Raspberry Pi timer override.
