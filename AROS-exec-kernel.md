@@ -3492,6 +3492,13 @@ Malformed or inconsistent ACPI pointers/lengths can therefore make the parser re
 
 **Confidence:** High that the ACPI walkers trust firmware addresses and self-declared extents without checking them against the regions deliberately mapped for ACPI access. A fault or controller misconfiguration depends on the malformed values and page mapping; no malformed table or boot was used.
 
+<a id="ek9089"></a>
+### EK9089 — PC exception diagnostics read an unchecked saved stack pointer
+
+The shared PC page-fault path prints eight `IPTR` values from the interrupted `SP` whenever the page-fault error code says the faulting access came from user mode and the saved stack pointer is at least `0x1000` (`arch/all-pc/kernel/cpu_intr.c:436-463`). It does this before calling `cpu_Trap()`, so registered exception handlers cannot prevent this diagnostic read. The unhandled path also calls `PrintContext()`, which reports when the saved pointer lies outside the current task's stack bounds but then unconditionally reads ten `unsigned long` values from it (`arch/all-pc/kernel/cpu_traps.c:22-43,90-115`). The PC `SP(regs)` macros select the saved ESP/RSP (`arch/i386-pc/kernel/kernel_cpu.h:47`; `arch/x86_64-pc/kernel/kernel_cpu.h:45`); on a user-to-kernel exception that points into the interrupted user stack, not the kernel exception frame.
+
+**Trigger and consequence:** on either PC target, a user-mode page fault occurs while the saved user stack pointer is in an unreadable page at or above `0x1000` (for example, a stack access into a guard page), or an unhandled exception has an unreadable/out-of-task saved stack pointer. The diagnostic itself then reads that address and can raise a second page fault before reporting the original exception. Depending on the nested fault path, this can replace or obscure the original diagnostic and reach the terminal halt path; the unhandled dump has the same unchecked-read issue even after detecting an out-of-bounds stack. **Affected configuration:** i386-PC and x86-64-PC builds selecting the shared PC interrupt/trap code. **Confidence:** high for the unconditional reads and ordering; the secondary-fault consequence requires the saved address to be unreadable. Validate the saved pointer and the complete read range before dumping, and skip stack reads when the range is outside the task stack or not known readable. No page fault or diagnostic was induced; source-only.
+
 <a id="ek9090"></a>
 ### EK9090 — Sashimi recovery can inspect past a MemHeader's upper bound.
 
