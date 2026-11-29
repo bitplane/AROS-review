@@ -21493,3 +21493,7 @@ After completing the full-body and selected-caller trace for `arch/ppc-chrp/efik
 ## Coverage status refresh — 2026-11-29 (continued)
 
 After completing the native m68k timer private-header body and selected caller contract pass (66 `cloc 2.06` C/header lines), the combined tracker-status proxy is **6,602 of 7,075 classified paths (93.3%)** and **1,492,459 of 1,678,654 C/header code lines (88.9%)**. That leaves 473 classified paths and 186,195 classified code lines without explicit Full/Complete body status, plus 167 ledger paths not classified by `cloc`. The m68k timer header is now credited Full; broader external client and CIA/EClock hardware timing coverage remains open. These figures are tracker/body-status proxies, not subsystem-completion percentages. Source-only; no timer operation or build was run.
+
+## Coverage status refresh — 2026-11-29 (continued)
+
+After completing the native m68k timer platform-header body and selected caller pass (2 `cloc 2.06` C/header lines), the combined tracker-status proxy is **6,603 of 7,075 classified paths (93.3%)** and **1,492,461 of 1,678,654 C/header code lines (88.9%)**. That leaves 472 classified paths and 186,193 classified code lines without explicit Full/Complete body status, plus 167 ledger paths not classified by `cloc`. The adjacent chipset probe source body was already credited; its physical beam timing and nonstandard monitor behavior remain unverified. These are tracker/body-status proxies, not subsystem-completion percentages. Source-only; no build or hardware run.
