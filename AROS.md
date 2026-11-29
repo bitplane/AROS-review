@@ -21421,3 +21421,7 @@ Graphics.library initialization finding consolidation (2026-11-27; no source-bod
 **[OD2227](AROS-other-drivers.md#od2227) — Raspberry Pi timer initialization accepts `eclock=` values that convert to zero, then divides by zero.** An explicit `eclock=0` or nonnumeric value can make the selected ARM32/AArch64 timer initialization undefined; source-only, conditional on invalid boot arguments.
 
 **[OD1557](AROS-other-drivers.md#od1557) — ARM32 Raspberry Pi Timer1Tick resets its counter baseline after request processing without adding the intervening time, causing system time, uptime, and elapsed-time deadlines to drift slow.** Source-only; affected only by the ARM32 Raspberry Pi timer override.
+
+**[OD1564](AROS-other-drivers.md#od1564) — PC and ARM32 Raspberry Pi ExecSMP timer list operations proceed without a lock if `AllocLock()` fails.** The resource-base guard remains non-NULL, but ignored lock acquisition failure leaves cross-CPU timer queue access unsynchronized. Conditional on lock allocation failure and overlapping operations; source-only.
+
+**[OD1565](AROS-other-drivers.md#od1565) — ARM32 Raspberry Pi SMP timer initialization leaks its allocated list lock if IRQ registration then fails.** Generated init rollback calls an expunge hook that removes any IRQ but never frees the lock. Conditional on lock allocation succeeding and later IRQ registration failure; source-only.
