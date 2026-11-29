@@ -21536,3 +21536,7 @@ After completing the full-body read and local implementation/layout-hook crosswa
 **[GD15490](AROS-graphics-desktop.md#gd15490-dirlist-ignores-multiseldirs) — Dirlist ignores the MultiSelDirs setting.** Setting the public flag does not enable multiple directory selection. Conditional on a client using this Dirlist option.
 
 **[GD15491](AROS-graphics-desktop.md#gd15491-dirlist-counters-accumulate-after-reread) — Dirlist file and drawer counts accumulate across rereads.** Changing directories or rereading the same one leaves prior counts in the instance fields. Conditional on querying the count attributes after a reload.
+
+## Coverage status refresh — 2026-11-29 (continued)
+
+After reconciling the complete `workbench/libs/muimaster/classes/dirlist.h` review into an explicit Full tracker row, the combined status proxy is **6,607 of 7,075 classified paths (93.4%)** and **1,493,292 of 1,678,654 C/header code lines (89.0%)**. That leaves 468 classified paths and 185,362 classified code lines without explicit Full/Complete status, plus 167 ledger paths not classified by `cloc`. This is tracker evidence, not a whole-subsystem completeness score; caller, configuration, platform, and finding-validation work remains open across all three areas.
