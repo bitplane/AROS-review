@@ -30362,6 +30362,7 @@ This pass also revalidated OD3525: `ACPIHostBridgeCallbackA()` allocates its hos
 
 <a id="od3522"></a>
 <a id="pcipc-multi-bridge-full-scan-and-duplicate-device-publication-od3522"></a>
+<a id="od3522"></a>
 ## PCIPC multi-bridge full scan and duplicate device publication (OD3522 restored; 2026-11-03; no body/LOC credit)
 
 Reconciled ACPI bridge enumeration and the generic hardware-driver registration chain with `PCI__HW__SetUpDriver()`/`InsertDevice()` (`arch/all-pc/hidds/pcipc/pcipc_driverclass.c:589-631`; `rom/hidds/hidd/hwclass.c:176-203`; `rom/hidds/pci/pciclass.c:41-93,104-166`). `PCIPC_InitClass()` creates one driver instance per ACPI host bridge, while every instance starts the generic scan at bus 0 and expands through discovered secondary buses; `InsertDevice()` appends each present BDF to the shared list without checking whether that BDF is already represented. PCIPC's per-device MCFG selection is bus-based and does not limit the setup scan to its host-bridge instance. This confirms OD3522 for multiple ACPI host bridges; consequences are duplicate BDF objects and repeated enumeration callbacks. This report entry was missing despite historical ledger references and is now restored in the detailed report and master index. No multi-bridge ACPI namespace, PCI device or enumeration was exercised; source-only.
