@@ -21544,3 +21544,7 @@ After reconciling the complete `workbench/libs/muimaster/classes/dirlist.h` revi
 ## Coverage status refresh — 2026-11-29 (continued)
 
 After completing the Family public-header contract and selected sort-caller pass, its 60 previously uncredited `cloc 2.06` C/header lines now carry explicit Full status. The combined tracker-status proxy is **6,608 of 7,075 classified paths (93.4%)** and **1,493,352 of 1,678,654 C/header code lines (89.0%)**. That leaves 467 classified paths and 185,302 classified code lines without explicit Full/Complete status, plus 167 ledger paths not classified by `cloc`. These are tracker-status proxies, not whole-subsystem completeness; caller, configuration, platform, and unrepresented-path work remains open across all three areas. Source-only; no GUI operation or build was run.
+
+## Coverage status refresh — 2026-11-29 (continued)
+
+After completing the Cycle public-header and class-contract pass, its 13 previously uncredited `cloc 2.06` C/header lines now carry explicit Full status. The combined tracker-status proxy is **6,609 of 7,075 classified paths (93.4%)** and **1,493,365 of 1,678,654 C/header code lines (89.0%)**. That leaves 466 classified paths and 185,289 classified code lines without explicit Full/Complete status, plus 167 ledger paths not classified by `cloc`. These are tracker-status proxies, not whole-subsystem completeness; caller, configuration, platform, and unrepresented-path work remains open across all three areas. Source-only; no GUI interaction or build was run.
