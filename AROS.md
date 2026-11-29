@@ -21432,8 +21432,6 @@ Graphics.library initialization finding consolidation (2026-11-27; no source-bod
 
 **[GD15482](AROS-graphics-desktop.md#gd15482-zune-whichlayer-after-layer-lock) — Zune mouse-over checks dereference `WhichLayer()` results after releasing the layer-list lock.** TextEditor, BetterString, NList, and NBalance can read a removed layer while another task closes its window; conditional on the cross-task overlap. Source-only.
 
-**[GD15483](AROS-graphics-desktop.md#gd15483-intuition-hit-test-layer-lifetime) — Intuition's input handler uses a hit-tested layer after releasing its layer-list lock.** Concurrent window close can free the layer before `FindActiveWindow()` reads `layer->Window`, and callers use the returned window for focus/help handling. Conditional on overlap; source-only.
-
 **[GD15484](AROS-graphics-desktop.md#gd15484-bthid-actwindow-layer-lifetime) — Bluetooth and USB HID Activate Window actions use hit-tested layers after releasing their locks.** A concurrent close can free the layer/window before `ActivateWindow()`; conditional on either optional HID class and an Activate Window binding. Source-only.
 
 **[GD15485](AROS-graphics-desktop.md#gd15485-menu-hit-test-layer-lifetime) — Intuition and Zune menu handlers read hit-tested layer pointers after unlocking.** A concurrent close can free the layer before `lay->Window` is read; conditional on active menu handling with the pointer outside menu windows. Source-only.
