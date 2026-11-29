@@ -14788,6 +14788,8 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **[OD9424](AROS-other-drivers.md#od9424) — LowLevel `ReadJoyPort()` frees its full requested POTGO mask in `llPortClose()` even after `AllocPotBits()` failed, clearing another client’s reservation and POTGO state. The selected AmigaMouse HIDD persistently reserves port 0 mask `0x0f00`, so `ReadJoyPort(0)` supplies a concrete conflicting owner. See the [source trace](AROS-other-drivers-coverage.md#potgo-failed-allocation-unowned-free-od9424). Source-only; no joystick or hardware operation was run.
 
+**[OD11850](AROS-other-drivers.md#od11850-pcipc-omits-nonzero-acpi-root-buses)** — PCIPC drops the ACPI host bridge’s assigned root-bus range before generic enumeration, which always starts at bus 0; a nonzero independent root can be omitted. Conditional on that ACPI topology; source-only.
+
 **[OD2417](AROS-other-drivers.md#od2417-pcipc-discards-acpi-pci-segment)** — PCIPC discards each host bridge’s ACPI segment and bus-range scope, scans BDFs without segment identity, and selects MCFG ECAM mappings by bus range alone. Conditional on a multi-segment ACPI system; source-only.
 
 **[OD2418](AROS-other-drivers.md#od2418)** — PCIPC programs MSI and MSI-X messages for APIC ID zero even when the APIC allocator reserves the vector on a different local APIC. Conditional on a nonzero selected APIC ID; source-only.
