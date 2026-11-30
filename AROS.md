@@ -21265,6 +21265,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD15500](AROS-graphics-desktop.md#gd15500) — Font datatype can return an incomplete image after a font-size measurement allocation fails (conditional).**
 **[GD15501](AROS-graphics-desktop.md#gd15501-legacy-listtree-leaks-its-internal-tree-when-outer-list-construction-fails) — Legacy Listtree leaks its internal tree if outer List construction fails before adopting it; conditional on inherited construction allocation failure. Optional target. Source-only.**
 **[GD15502](AROS-graphics-desktop.md#gd15502-nlist-preferences-test-programs-retain-their-custom-class-after-application-construction-fails) — NListtree-Prefs and NListviews-Prefs skip custom-class deletion if Application construction fails. Conditional on successful class creation followed by app construction failure; standalone test targets. Source-only.**
+**[GD15503](AROS-graphics-desktop.md#gd15503-quickpart-never-deletes-its-eight-custom-classes) — QuickPart leaves its custom classes and superclass references allocated on normal exit and partial initialization. Explicit optional target. Source-only.**
 **[GD10077](AROS-graphics-desktop.md#gd10077) — Nouveau cursor updates dereference the cursor buffer after allocation or mapping fails.**
 **[GD10078](AROS-graphics-desktop.md#gd10078) — Mode-change trigger confirmed (2026-10-31).**
 **[GD10079](AROS-graphics-desktop.md#gd10079) — NListtree clipboard export skips display text and edits bracketed escape sequences in the stored node name.**
