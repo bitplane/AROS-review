@@ -1,3 +1,5 @@
+**[EK11150](AROS-exec-kernel.md#ek11150)** — Identify's numeric API reports FPU/MMU absent on x86-64 and PowerPC absent on PPC builds, despite the architecture and public result codes; conditional on explicit `identify.library` builds and numeric queries. Source-only.
+
 **[EK11149](AROS-exec-kernel.md#ek11149) — QuickPart scans nested tables only for the final sibling partition, leaving nested partitions under earlier siblings out of the displayed model. Conditional on a nested table under a non-final sibling; QuickPart Create is disabled, so no on-disk change is claimed. Source-only.**
 
 **[GD9391](AROS-graphics-desktop.md#gd9391) — ScreenPosition() accepts LONG coordinates but stores them in signed-WORD viewport fields before HIDD clipping; out-of-range moves can produce a different offset than the documented clipping behavior. Conditional on a caller supplying a coordinate outside signed-WORD range; source-only.**
