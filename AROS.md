@@ -21636,3 +21636,5 @@ After completing the local Virtgroup public-header, implementation, history and 
 **[GD15517](AROS-graphics-desktop.md#gd15517)** — SFSDefrag dereferences the NULL result of `CreateRastPort()` when GUI allocation fails. Explicit-build utility only; source-only.
 
 **[EK11143](AROS-exec-kernel.md#ek11143)** — `CheckRexxMsg()`, `GetRexxVar()`, and `SetRexxVar()` use a borrowed `REXX` public-port pointer after an unprotected `FindPort()` lookup. Concurrent Rexx-port teardown can leave `PutMsg()` using stale storage or strand the synchronous caller; conditional `libamiga` caller finding. Source-only.
+
+**[OD11857](AROS-other-drivers.md#od11857)** — The explicitly configured AHI `PlaySineEverywhere` example prints a sine-buffer allocation error but returns `RETURN_OK`. Conditional on any of six allocations failing; source-only.

@@ -2597,7 +2597,7 @@ Void AHI startup-result follow-up: the optional Void subdriver is included in th
 | `workbench/devs/AHI/Examples/Low-level/PTdatatype/Data.h` | Excluded (out of scope) | AHI example or bundled sample source, copied by Examples bindist rather than built as a device driver. |
 | `workbench/devs/AHI/Examples/Low-level/PTdatatype/LibCode.c` | Excluded (out of scope) | AHI example or bundled sample source, copied by Examples bindist rather than built as a device driver. |
 | `workbench/devs/AHI/Examples/Low-level/PTdatatype/protracker.datatype_rev.h` | Excluded (out of scope) | AHI example or bundled sample source, copied by Examples bindist rather than built as a device driver. |
-| `workbench/devs/AHI/Examples/Low-level/PlaySineEverywhere/PlaySineEverywhere.c` | Excluded (body out of driver scope; caller checked) | Configured AHI example; selected `AHI_NextAudioID` iterator caller reviewed for OD4309 (`:125`). Full example body remains outside driver-body coverage. |
+| `workbench/devs/AHI/Examples/Low-level/PlaySineEverywhere/PlaySineEverywhere.c` | Full 242-line body read; 191 `cloc 2.06` C code lines credited | AHI setup/cleanup, six sample-buffer allocations, sample generation, mode iteration, audio-control lifetime and callback were checked; OD11857 added for success status on allocation failure; OD4309 iterator caller remains relevant. Explicit standalone configured example; parent aggregate does not build or install it. |
 | `workbench/devs/AHI/Examples/Low-level/RecordTestQnD/RecordTestQnD.s` | Excluded (out of scope) | AHI example or bundled sample source, copied by Examples bindist rather than built as a device driver. |
 | `workbench/devs/AHI/Examples/Low-level/Req-test/req-test.c` | Excluded (out of scope) | AHI example or bundled sample source, copied by Examples bindist rather than built as a device driver. |
 | `workbench/devs/AHI/Examples/Low-level/ScanAudioModes/ScanAudioModes.c` | Excluded (body out of driver scope; caller checked) | Configured and installed AHI example; selected `AHI_NextAudioID` iterator caller reviewed for OD4309 (`:51-53`). Full example body remains outside driver-body coverage. |
@@ -12114,7 +12114,7 @@ Void AHI startup-result follow-up: the optional Void subdriver is included in th
 | `workbench/devs/AHI/Examples/Low-level/PTdatatype/Data.h` | Excluded (out of scope) | AHI example or bundled sample source, copied by Examples bindist rather than built as a device driver. |
 | `workbench/devs/AHI/Examples/Low-level/PTdatatype/LibCode.c` | Excluded (out of scope) | AHI example or bundled sample source, copied by Examples bindist rather than built as a device driver. |
 | `workbench/devs/AHI/Examples/Low-level/PTdatatype/protracker.datatype_rev.h` | Excluded (out of scope) | AHI example or bundled sample source, copied by Examples bindist rather than built as a device driver. |
-| `workbench/devs/AHI/Examples/Low-level/PlaySineEverywhere/PlaySineEverywhere.c` | Excluded (body out of driver scope; caller checked) | Configured AHI example; selected `AHI_NextAudioID` iterator caller reviewed for OD4309 (`:125`). Full example body remains outside driver-body coverage. |
+| `workbench/devs/AHI/Examples/Low-level/PlaySineEverywhere/PlaySineEverywhere.c` | Full 242-line body read; 191 `cloc 2.06` C code lines credited | AHI setup/cleanup, six sample-buffer allocations, sample generation, mode iteration, audio-control lifetime and callback were checked; OD11857 added for success status on allocation failure; OD4309 iterator caller remains relevant. Explicit standalone configured example; parent aggregate does not build or install it. |
 | `workbench/devs/AHI/Examples/Low-level/RecordTestQnD/RecordTestQnD.s` | Excluded (out of scope) | AHI example or bundled sample source, copied by Examples bindist rather than built as a device driver. |
 | `workbench/devs/AHI/Examples/Low-level/Req-test/req-test.c` | Excluded (out of scope) | AHI example or bundled sample source, copied by Examples bindist rather than built as a device driver. |
 | `workbench/devs/AHI/Examples/Low-level/ScanAudioModes/ScanAudioModes.c` | Excluded (body out of driver scope; caller checked) | Configured and installed AHI example; selected `AHI_NextAudioID` iterator caller reviewed for OD4309 (`:51-53`). Full example body remains outside driver-body coverage. |
@@ -46654,3 +46654,11 @@ The `SetJoyPortAttrsA()` autodoc says a NULL `tagList` performs no action and re
 
 **Coverage:** [LowLevel joystick and POTGO caller pass](AROS-other-drivers-coverage.md).
 
+
+
+<a id="od11857"></a>
+## OD11857 — PlaySineEverywhere reports success when sine-buffer allocation fails
+
+`PlaySineEverywhere()` initializes `rc` to `RETURN_OK`, then attempts six sample-buffer allocations (`workbench/devs/AHI/Examples/Low-level/PlaySineEverywhere/PlaySineEverywhere.c:79-98`). If any one fails, the all-non-NULL check skips sample generation and playback, prints “Unable to allocate memory for sine”, frees the allocated buffers, and returns `rc` unchanged (`:100-105,213-225`). Thus the example reports successful completion despite not running its advertised playback.
+
+**Trigger and consequence:** any of the six `AllocVec()` calls fails. The diagnostic is printed, but the process exits with the success return code, so scripts or callers cannot detect the failure from its status. **Affected configuration:** the AHI configure script generates this example's standalone Makefile (`workbench/devs/AHI/configure.in:383-384`; `configure` includes the same output); that Makefile builds and installs the executable to `C:`. The parent Examples Makefile has an empty `TARGETS` list and the checked-in Low-level aggregate omits this example, so no default aggregate build/install is claimed. **Confidence:** high for the unchanged return value and conditional branch; allocation failure was not induced. Set `rc` to a failure value in this branch. Source-only.
