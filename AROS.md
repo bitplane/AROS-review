@@ -1,3 +1,5 @@
+**[GD15534](AROS-graphics-desktop.md#gd15534)** — The explicit BOOPSI benchmarks report throughput after test-object creation fails; the method benchmark then counts `DoMethod(NULL, ...)` calls that dispatch nothing. Conditional on allocation failure; developer benchmark target only. Source-only.
+
 **[EK11150](AROS-exec-kernel.md#ek11150)** — Identify's numeric API reports FPU/MMU absent on x86-64 and PowerPC absent on PPC builds, despite the architecture and public result codes; conditional on explicit `identify.library` builds and numeric queries. Source-only.
 
 **[EK11149](AROS-exec-kernel.md#ek11149) — QuickPart scans nested tables only for the final sibling partition, leaving nested partitions under earlier siblings out of the displayed model. Conditional on a nested table under a non-final sibling; QuickPart Create is disabled, so no on-disk change is claimed. Source-only.**
