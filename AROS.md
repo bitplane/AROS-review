@@ -787,13 +787,13 @@ Strict local source credit is 785 / 785 `cloc 2.06` code lines (100%); the activ
 
 ## Optional WinGDI graphics HIDD inventory (local source pass complete; callers/platform closure open)
 
-`arch/all-mingw32/hidd/wingdi/mmakefile.src` selects six HIDD C translation units (1,508 `cloc 2.06` code lines), a native host DLL body (344), and the disk monitor helper (79). Its local headers, key tables, and resource definition add 697 code lines, for 2,628 code lines across this directory inventory. All 2,628 lines have now been read, including each complete body and the class/method manifest. GD5972 records the host-library expunge omission. This is local WinGDI body coverage; Win32 API behavior, 32/64-bit ABI/build variants, broader HIDD input/graphics caller paths, and the rest of Graphics/Desktop remain open. No runtime operation or host-library failure was induced.
+`arch/all-mingw32/hidd/wingdi/mmakefile.src` selects six HIDD C translation units (1,508 `cloc 2.06` code lines), a native host DLL body (344), and the disk monitor helper (79). Its local headers, key tables, and resource definition add 697 code lines, for 2,628 code lines across this directory inventory. All 2,628 lines have now been read, including each complete body and the class/method manifest. GD5972 records the host-library expunge omission. OD4004 and OD11853 cover conditional WinGDI display-construction failure paths, both currently gated behind the earlier GD6317 input-registration failure or another caller reaching display registration. This is local WinGDI body coverage; Win32 API behavior, 32/64-bit ABI/build variants, broader HIDD input/graphics caller paths, and the rest of Graphics/Desktop remain open. No runtime operation or host-library failure was induced.
 
 | File | `cloc 2.06` code lines | Status |
 |---|---:|---|
 | `startup.c` | 61 | Full body read; traced input/display registration and rollback. |
 | `gdi_hostlib.c` | 114 | Full body read; traced all load/failure/expunge paths. Added GD5972. |
-| `wingdi_hiddclass.c` | 568 | Full body read; reviewed display/mode/bitmap creation, list switching, cursor, IRQ and lifecycle methods. |
+| `wingdi_hiddclass.c` | 568 | Full body read; reviewed display/mode/bitmap creation, list switching, cursor, IRQ and lifecycle methods. OD4004: nested display-construction failure invokes an unmatched-Forbid disposer; OD11853: superclass allocation failure leaks the prior `CreateDC()` handle. Both display-registration paths are gated behind GD6317 in the current startup. |
 | `wingdi_bitmapclass.c` | 510 | Full body read; reviewed GDI bitmap creation/teardown, image conversion, drawing, position and redraw paths. |
 | `wingdi_kbdclass.c` | 123 | Full body read; traced key table bounds, IRQ acknowledgment and callback path. |
 | `wingdi_mouseclass.c` | 132 | Full body read; traced button/wheel/motion event conversion and callback path. |
@@ -14802,6 +14802,8 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 **[OD946](AROS-other-drivers.md#od946-pcipc-discards-firmware-ecam-base)** — PCIPC gates a valid MCFG mapping on a separate PCIEXBAR probe and discards `_CBA`; affected PCIe devices can lose extended-capability access. Conditional on the correct ECAM mapping being available; segment-selection collisions are OD2417. Source-only.
 **[OD11852](AROS-other-drivers.md#od11852-pcipc-drops-acpi-interrupt-link-routes)** — PCIPC drops ACPI `_PRT` entries that route INTx through a link device, so it cannot update a stale PCI interrupt line from the link resource. Conditional on link-based routing and firmware line state; source-only.
 
+**[OD11853](AROS-other-drivers.md#od11853-wingdi-display-dc-leak) — WinGDI leaks its `CreateDC()` handle when superclass instance allocation fails, then ignores the display-registration failure.** Conditional on the display-registration path, which current startup reaches only after GD6317 is fixed or through another caller; source-only.
+
 **[OD2417](AROS-other-drivers.md#od2417-pcipc-discards-acpi-pci-segment)** — PCIPC discards each host bridge’s ACPI segment and bus-range scope, scans BDFs without segment identity, and selects MCFG ECAM mappings by bus range alone. Conditional on a multi-segment ACPI system; source-only.
 
 **[OD2418](AROS-other-drivers.md#od2418)** — PCIPC programs MSI and MSI-X messages for APIC ID zero even when the APIC allocator reserves the vector on a different local APIC. Conditional on a nonzero selected APIC ID; source-only.
@@ -21500,7 +21502,7 @@ After completing the MinGW32 hosted-timer platform-header contract pass and mark
 **[OD11847](AROS-other-drivers.md#od11847-hda-stream-tag-overflow) — HDA stream descriptor index 15 receives tag 16, which truncates to reserved stream ID zero.** Conditional on a controller reporting 15 input streams and an AHI playback client allocating the first output stream; exact hardware behavior was not tested. Source-only.
 **[OD11848](AROS-other-drivers.md#od11848-hda-bidirectional-streams-ignored) — The HDA HIDD ignores GCAP bidirectional stream engines and rejects a controller whose only streams are bidirectional.** With fixed streams present, it also leaves BSS capacity unavailable to clients. Conditional on the controller capability and selected HDA attachment; hardware occurrence is unverified. Source-only.
 **[OD11849](AROS-other-drivers.md#od11849-m68k-timer-ciaa-timer-a-never-starts) — Amiga m68k timer.device leaves CIAA Timer A stopped when arming/rearming its MICROHZ queue.** MICROHZ, ECLOCK, and WAITECLOCK requests then do not complete; the selected PCMCIA CardTask can block in its debounce DoIO. Conditional on the m68k timer backend; source-only.
-**[OD4004](AROS-other-drivers.md#od4004-wingdi-dispose-unmatched-forbid) — WinGDI display construction failure invokes a disposer that leaves an unmatched Forbid depth.** Conditional on nested display-HIDD creation failing after the display DC and superclass object were created; normal scheduling is suppressed until balanced (Exec Wait may temporarily break it). Source-only.
+**[OD4004](AROS-other-drivers.md#od4004-wingdi-dispose-unmatched-forbid) — WinGDI display construction failure invokes a disposer that leaves an unmatched Forbid depth.** Requires the display-registration path, currently blocked earlier by GD6317, and nested display-HIDD creation failure after the DC and superclass object exist. Source-only.
 
 ## Coverage status refresh — 2026-11-29 (continued)
 
