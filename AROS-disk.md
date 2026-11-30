@@ -3822,12 +3822,12 @@ Additional bootloader observations retained: FindWindowsPartition assumes readab
 
 <a id="disk-315"></a>
 
-### DISK-315 — PC floppy initialization ignores worker-task allocation failure
+### DISK-315 — PC and m68k-Amiga floppy initialization ignore worker-task allocation failure
 
-- **Severity:** Medium (opened device cannot process queued I/O). **Confidence:** High for the allocation-failure path; source-only.
-- **Source:** `rom/devs/trackdisk/trackdisk_device.c:273-276,325-365,567-642`.
-- **Trigger/trace:** `TD_InitTask` returns zero if its task-data, stack or MemList allocation fails. Device `Init` ignores that result and returns success after recording any detected floppy units. `Open` can then succeed for a present unit, while ordinary nonquick I/O and the quick read/write/seek/format commands pass `&TDBase->td_TaskData->td_Port` to `PutMsg`. The task-data pointer was never assigned on this failure path.
-- **Consequence:** The first queued request dereferences a null task-data pointer instead of failing device initialization or the request. Propagate task-creation failure and unwind the units/interrupt servers, or reject opens and queued requests when no worker exists. A failed `NewAddTask` after allocation is a separate unverified startup contract and is not needed for this finding.
+- **Severity:** Medium (opened device cannot process queued I/O). **Confidence:** High for the allocation-failure paths; source-only.
+- **Source:** PC: `rom/devs/trackdisk/trackdisk_device.c:273-276,325-365,567-642`; m68k Amiga: `arch/m68k-amiga/devs/trackdisk/trackdisk_device.c:267-294,463-493,605-619`.
+- **Trigger/trace:** On the PC implementation, `TD_InitTask` returns zero if its task-data, stack or MemList allocation fails. Device `Init` ignores that result and returns success after recording detected units. `Open` can then succeed, while ordinary nonquick I/O and quick read/write/seek/format requests pass `&TDBase->td_TaskData->td_Port` to `PutMsg`; the task-data pointer was never assigned. On m68k Amiga, `TD_InitTask` returns zero when `NewCreateTask()` fails (`rom/exec/newcreatetaska.c:190-192,257-272`), but `GM_UNIQUENAME(init)` ignores the result and returns success after creating any units. `TD_DevTask()` is the only initializer for `td_Port` and the disk-resource request/wait state (`trackdisk_device.c:307-355`); a unit created by `TD_InitUnit()` remains non-broken when the worker never starts, so `Open` can accept it (`:497-520,628-655`). Nonquick `BeginIO` then submits to the uninitialized `td_Port`, with no worker to service or reply to the request; selected quick commands enter `TD_PerformIO()` against state normally initialized by that absent worker.
+- **Consequence:** On PC the first queued request dereferences a null task-data pointer. On m68k Amiga accepted I/O cannot complete because there is no worker, and request dispatch targets a message port that was never initialized. Propagate task-creation failure and unwind the units, or reject opens and I/O whenever worker startup fails. The PC and m68k consequences share the ignored-worker-start result but have different request-state failures. No allocation failure, I/O request or build was exercised; source-only.
 
 <a id="disk-316"></a>
 
