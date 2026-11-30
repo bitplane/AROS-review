@@ -15240,9 +15240,6 @@ Coverage-link repair: GD10288's coverage link now resolves to the explicit `setr
 
 **OD11128 — Nouveau display output discovery leaks its RM response on `TYPE_NONE` and invalid output metadata.** On supported GSP display paths, `TYPE_NONE` skips that output and leaks its response; an unsupported type/protocol leaks its response and aborts the current discovery pass. The shared constructors cover Turing, Ampere, Ada and Blackwell device-table entries. See [OD11128](AROS-other-drivers.md#od11128) and the [output discovery lifetime trace](AROS-other-drivers-coverage.md#nouveau-r535-display-output-and-acpi-review). Source-only.
 
-**OD11129 — Nouveau's x86 ACPI backlight `_DSM` parser does not bound copies to its 4 KiB RM buffer.** Conditional on a supported firmware method returning more than 4 KiB of packed data. See [OD11129](AROS-other-drivers.md#od11129) and the [ACPI backlight parser trace](AROS-other-drivers-coverage.md#nouveau-r535-display-output-and-acpi-review). Source-only.
-
-
 **OD11130 — Nouveau R535 display hotplug handling skips the 32nd display-mask bit.** Conditional on display ID 31 being reported. See [OD11130](AROS-other-drivers.md#od11130) and the [HPD notification bounds trace](AROS-other-drivers-coverage.md#nouveau-r535-hpd-notification-bounds-review). Source-only.
 
 
