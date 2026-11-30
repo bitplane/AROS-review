@@ -21642,6 +21642,7 @@ After completing the local Virtgroup public-header, implementation, history and 
 **[GD15520](AROS-graphics-desktop.md#gd15520)** — WinGDI bitmap disposal posts window close then frees bitmap/DC state; a concurrently executing paint callback can still dereference the object and DC. Conditional on disposal while the displayed bitmap is being painted; exact maintained caller overlap remains open. Source-only.
 
 **[GD15521](AROS-graphics-desktop.md#gd15521)** — Boopsi can omit a `MUIA_Boopsi_Remember` entry when its storage allocation fails, so the embedded gadget may lose that value after hide/show. Conditional on Boopsi being enabled and a remembered-tag allocation failure; source-only.
+**[GD15522](AROS-graphics-desktop.md#gd15522)** — The declared Zune `MUIM_Application_Iconify` method is not dispatched by the Application class; clients may use the iconified attribute instead. Conditional on an external or future caller; medium confidence because this checkout does not state the method semantics. Source-only.
 
 **[OD2254](AROS-other-drivers.md#od2254)** — LinuxInput retries an openable event node forever and leaks descriptors when its capability ioctl fails. Conditional; variant-less hosted Linux target. Source-only.
 
