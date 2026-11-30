@@ -20966,7 +20966,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD9681](AROS-graphics-desktop.md#gd9681) — MUI List reports successful setup when an embedded image object's Setup fails.**
 **[GD9682](AROS-graphics-desktop.md#gd9682) — The generic sync parser divides by zero when a caller supplies zero PixelTime.**
 **[GD9683](AROS-graphics-desktop.md#gd9683) — `InitIIH()` writes `MouseBoundsActiveFlag` through `iihdata` after freeing that structure on its failure path.**
-**[GD9684](AROS-graphics-desktop.md#gd9684) — Network Preferences removes live protocol-window objects, then drops custom-class handles after `FreeClass()` refuses to destroy their classes.**
+**[GD9684](AROS-graphics-desktop.md#gd9684) — Network Preferences leaks protocol resources on GUI cleanup and headless exit.**
 **[GD9685](AROS-graphics-desktop.md#gd9685) — HDToolBox ignores mountlist output errors and can leave a partial file.**
 **[GD9686](AROS-graphics-desktop.md#gd9686) — HDToolBox passes a freed mountlist pathname to the optional icon writer.**
 **[GD9687](AROS-graphics-desktop.md#gd9687) — VGAGfx leaks its copied cursor bitmap when graphics-library handover removes the boot display.**
