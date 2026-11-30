@@ -21663,6 +21663,8 @@ After completing the local Virtgroup public-header, implementation, history and 
 
 **[GD15532](AROS-graphics-desktop.md#gd15532-notify-demo-leaves-registration-active-after-exit)** — The explicit developer notification demo never ends a successful RAM-handler request before exiting; a later file change can signal the exited task and the request/name remain allocated. Optional demo target only; source-only.
 
+**[GD15533](AROS-graphics-desktop.md#gd15533-diskinfo-reports-success-after-application-construction-failure)** — DiskInfo reports exit success when application-object construction fails. Allocation-failure path in the standalone optional target; source-only.
+
 **[OD2254](AROS-other-drivers.md#od2254)** — LinuxInput retries an openable event node forever and leaks descriptors when its capability ioctl fails. Conditional; variant-less hosted Linux target. Source-only.
 
 **[OD2256](AROS-other-drivers.md#od2256)** — LinuxInput dereferences a NULL event-handler record if allocation fails during event enumeration. Conditional; variant-less hosted Linux target. Source-only.
