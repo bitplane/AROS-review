@@ -21639,6 +21639,8 @@ After completing the local Virtgroup public-header, implementation, history and 
 
 **[OD11858](AROS-other-drivers.md#od11858)** — The explicitly configured AHI `ScanAudioModes` example ignores a failed mode-attribute query and then reads uninitialized fixed-point range values. Conditional on a database mode whose driver library cannot be opened; source-only.
 
+**[OD11860](AROS-other-drivers.md#od11860)** — Nouveau ignores EDID-property replacement failure and switches its private pointer to the new EDID, so modes/display state can use new data while userspace still reads the old blob. Conditional on a changed EDID and blob/property publication failure; optional Nouveau DRM; source-only.
+
 **[GD15518](AROS-graphics-desktop.md#gd15518-vulkan-hpp-debug-utils-handle-overloads-are-ill-formed-for-32-bit-non-dispatchable-handles-conditional)** — Vulkan-Hpp debug-utils name/tag convenience templates use `reinterpret_cast<uint64_t>` on a handle type; when a 32-bit Vulkan header defines non-dispatchable handles as integers, instantiating either template is ill-formed. Conditional on downstream 32-bit C++ use; no maintained in-tree caller was found.
 **[GD15519](AROS-graphics-desktop.md#gd15519)** — Prop ignores its declared init-only `MUIA_Prop_DoSmooth` attribute. Scrollbar passes construction tags to Prop and Group forwards later Set tags; TextEditor and optional NList callers set the init-only tag after construction. The declared smooth option is ineffective through these paths; exact visible effect is uncertain. Source-only.
 
