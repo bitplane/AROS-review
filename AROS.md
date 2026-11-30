@@ -21640,8 +21640,3 @@ After completing the local Virtgroup public-header, implementation, history and 
 **[GD15519](AROS-graphics-desktop.md#gd15519)** — The TextEditor smooth-scroll preference is sent to an outer `Scrollbar.mui` group, which drops it; the built-in Prop class also ignores the declared `MUIA_Prop_DoSmooth` attribute. Conditional on an attached Scrollbar and use of the TextEditor smooth preference; source-only.
 
 **[GD15520](AROS-graphics-desktop.md#gd15520)** — WinGDI bitmap disposal posts window close then frees bitmap/DC state; a concurrently executing paint callback can still dereference the object and DC. Conditional on disposal while the displayed bitmap is being painted; exact maintained caller overlap remains open. Source-only.
-
-
-**[OD11859](AROS-other-drivers.md#od11859)** — LinuxInput loops forever and leaks event descriptors when an openable event node rejects `EVIOCGBIT`. Conditional on a host ioctl failure; variant-less hosted Linux target. Source-only.
-
-**[OD11860](AROS-other-drivers.md#od11860)** — LinuxInput dereferences a NULL event-handler record if allocation fails during event enumeration. Conditional on allocation failure; variant-less hosted Linux target. Source-only.
