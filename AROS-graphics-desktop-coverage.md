@@ -4844,6 +4844,7 @@ Reconciled the unconditional `FILES` and `FUNCS` lists in `workbench/libs/muimas
 | `workbench/libs/muimaster/clipboard.h` | 6 | Full local header read; all three declarations match the implementations and the selected String-class copy/paste/free call sites. Ownership of allocated read text is paired with `clipboard_free_text()` in the checked caller. No signature or ownership mismatch found. |
 | `workbench/libs/muimaster/datatypescache.c` | 975 | Full body read; traced DataTypes caching/cleanup, alpha and masked drawing, property/frame config parsing, and tiled backfill through `imspec.c`; GD9653/GD9654. Broader datatype, bitmap-size, and platform callers remain open. |
 | `workbench/libs/muimaster/datatypescache.h` | 97 | Full local header read; traced `SET_ARGB` use through the selected custom Prop alpha renderer. Added GD15528 for signed left-shifts in the endian packing macro; exact trigger and compiler-dependent consequence are qualified in the finding. |
+| `workbench/libs/muimaster/debug.h` | 35 | Full local macro header read; checked the AROS-selected branch against `aros/debug.h` and the non-AROS debug fallback guards. No production-path or diagnostic-macro mismatch established. |
 
 | `workbench/libs/muimaster/font.c` | 86 | Full body read; traced preset lookup, fallback and `OpenDiskFont()` ownership through Window render-info close paths; no additional candidate established. Malformed font preference parsing remains a conditional edge for follow-up. |
 | `workbench/libs/muimaster/font.h` | 4 | Full local declaration read; `zune_font_get(Object *, IPTR)` matches its implementation and selected Area/Register callers. Its documented setup precondition is consistent with the callers. No signature or lifecycle mismatch found. |
@@ -26730,3 +26731,6 @@ MUI locale header and translation caller pass (one newly classified selected pat
 
 
 MUI locale catalog-version header pass (one newly classified selected path; 1 `cloc 2.06` C/header code line; no new GD; 2026-11-30): read all three physical lines of `catalogs/catalog_version.h`, matched `CATALOG_VERSION 1` with the minimum version passed to `OpenCatalog()` and the version 1 markers in checked-in translated catalog sources. No version mismatch was found. This adds one path and one C/header code line. No catalog was opened or built; source-only.
+
+
+MUI debug macro header and target-branch pass (one newly classified selected path; 35 `cloc 2.06` C/header code lines; no new GD; 2026-11-30): read all 55 physical lines of `debug.h`; traced the `__AROS__` branch selected by the pinned AROS build to `<aros/debug.h>`, and checked the separate AmigaOS fallback's debug-only `Forbid`/`Permit` and release-mode empty `D()` macro. No mismatch in the active AROS diagnostic selection or a new product-code behavior was established. This adds one path and 35 C/header code lines. No diagnostic build was run; source-only.
