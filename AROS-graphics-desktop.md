@@ -7843,6 +7843,8 @@ Appearance Preferences has the same ownership gap. Its `ApplicationObject` tag l
 
 ASL Preferences has the same failure path. Its `ApplicationObject` tag list constructs and stores `SystemPrefsWindowObject(...)` inline as the `SubWindow` before application construction completes (`workbench/prefs/asl/main.c:42-56`). A NULL application skips the success-only `MUI_DisposeObject(application)` call; the caller then only releases its optional public-screen lock and never disposes the saved window or editor tree (`:58-67`). The `workbench-prefs-asl` target is an active `workbench-prefs` dependency reached through Workbench (`asl/mmakefile.src:5-13`; `workbench/mmakefile.src:25`). This is another selected caller of GD6078 under the same early MUI construction failure condition; it adds no independent root cause. No constructor failure, GUI, screen lock, or build was exercised; source-only.
 
+Pointer Preferences repeats the same ownership gap. It constructs `SystemPrefsWindowObject(...)` inline as the application’s `SubWindow` before `ApplicationObject()` completes (`workbench/prefs/pointer/main.c:43-57`). If app construction returns NULL before adopting the window, the caller skips `MUI_DisposeObject(application)` and only unlocks the optional public screen, leaving `window` and its editor tree undisposed (`:59-68`). `workbench-prefs-pointer` is an active `workbench-prefs` dependency reachable from Workbench (`pointer/mmakefile.src:5-14`; `workbench/mmakefile.src:25`). This is another selected caller of GD6078 under the same failure condition and adds no independent root cause. No constructor failure, GUI, screen lock, or build was exercised; source-only.
+
 <a id="gd6079"></a>
 ## GD6079
 
