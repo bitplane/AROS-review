@@ -21659,6 +21659,10 @@ After completing the local Virtgroup public-header, implementation, history and 
 
 **[GD15530](AROS-graphics-desktop.md#gd15530-window-event-handler-active-flag-is-never-maintained)** — MUI Window never updates the documented `MUI_EHF_ISACTIVE` bit when handler registration or active/default-object state changes. Conditional on clients reading the public state flag; no in-tree reader found. Source-only.
 
+**[GD15531](AROS-graphics-desktop.md#gd15531-notify-demo-waits-after-registration-failure)** — The explicit developer notification demo ignores a failed `StartNotify()` then waits indefinitely for the signal. Optional demo target only; source-only.
+
+**[GD15532](AROS-graphics-desktop.md#gd15532-notify-demo-leaves-registration-active-after-exit)** — The explicit developer notification demo never ends a successful RAM-handler request before exiting; a later file change can signal the exited task and the request/name remain allocated. Optional demo target only; source-only.
+
 **[OD2254](AROS-other-drivers.md#od2254)** — LinuxInput retries an openable event node forever and leaks descriptors when its capability ioctl fails. Conditional; variant-less hosted Linux target. Source-only.
 
 **[OD2256](AROS-other-drivers.md#od2256)** — LinuxInput dereferences a NULL event-handler record if allocation fails during event enumeration. Conditional; variant-less hosted Linux target. Source-only.
