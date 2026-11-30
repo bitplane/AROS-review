@@ -7849,6 +7849,8 @@ Serial Preferences has the same early-construction leak. Its application tag lis
 
 ReqTools Preferences has the same ownership gap. It constructs `SystemPrefsWindowObject(...)` inline as the application’s `SubWindow` before `ApplicationObject()` completes (`workbench/prefs/reqtools/main.c:43-57`). If app construction fails before window adoption, the success-only `MUI_DisposeObject(application)` is skipped; the code then only unlocks the optional screen and never disposes `window` or the editor tree (`:59-68`). `workbench-prefs-reqtools` is an active `workbench-prefs` dependency reached from Workbench (`reqtools/mmakefile.src:5-13`; `workbench/mmakefile.src:25`). This is another selected GD6078 caller under the same early-construction failure, not an independent root cause. No constructor failure, GUI, screen lock, or build was exercised; source-only.
 
+Boot Preferences has the same unadopted-window cleanup gap. `main()` constructs `SystemPrefsWindowObject(...)` inline as the `SubWindow` before `ApplicationObject()` completes (`workbench/prefs/boot/main.c:36-50`). If app construction returns NULL, the success-only disposal is skipped; it unlocks the optional screen and exits without disposing `window` or the Boot Editor tree (`:52-60`). The Boot Preferences dependency is defined for PC i386 and x86-64 targets in `workbench/prefs/boot/mmakefile.src:8-16`; the program is included under `workbench-prefs` there. This is a selected PC caller of GD6078 with the same early-construction condition, not a new root cause. No constructor failure, GUI, screen lock, or build was exercised; source-only.
+
 <a id="gd6079"></a>
 ## GD6079
 
