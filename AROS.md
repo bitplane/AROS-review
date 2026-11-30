@@ -21619,3 +21619,4 @@ After completing the local Virtgroup public-header, implementation, history and 
 
 **[OD3227](AROS-other-drivers.md#od3227)** — The selected m68k parallel.device publishes a unit even when CIA callback initialization fails. An occupied CIA vector also leaves callbacks unregistered if its dead-end alert returns through EK11140; writes can stall waiting for the missing callback. Source-only; configuration/failure conditions are conditional.
 **[OD11855](AROS-other-drivers.md#od11855)** — USB HID keyboard and mouse workers leak their allocated input-event array when `OpenDevice("input.device", ...)` fails. Conditional on the buffer allocation succeeding and the device open failing; source-only.
+**[OD11856](AROS-other-drivers.md#od11856)** — USB HID keyboard and mouse workers dereference failed message-port, I/O-request, or event-buffer allocations during startup or report handling. Conditional on the corresponding allocation failure; source-only.
