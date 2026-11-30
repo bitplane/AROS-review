@@ -1,3 +1,5 @@
+**[EK11149](AROS-exec-kernel.md#ek11149) — QuickPart scans nested tables only for the final sibling partition, leaving nested partitions under earlier siblings out of the displayed model. Conditional on a nested table under a non-final sibling; QuickPart Create is disabled, so no on-disk change is claimed. Source-only.**
+
 **[GD9391](AROS-graphics-desktop.md#gd9391) — ScreenPosition() accepts LONG coordinates but stores them in signed-WORD viewport fields before HIDD clipping; out-of-range moves can produce a different offset than the documented clipping behavior. Conditional on a caller supplying a coordinate outside signed-WORD range; source-only.**
 
 **[GD9392](AROS-graphics-desktop.md#gd9392) — AArch64 Raspberry Pi fbgfx cleanup removes its reset callback after nested display construction fails, although that path never registered the callback. The unlinked node has NULL neighbors and Exec Remove() dereferences them. Conditional on fallback-display construction failure; source-only.**
