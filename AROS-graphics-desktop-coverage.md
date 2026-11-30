@@ -26266,7 +26266,7 @@ Zune developer test-program body status (2026-11-30; `cloc 2.06`; 25 standalone 
 | `crawling.c` | 57 | Full body reviewed |
 | `levelmeter.c` | 64 | Full body reviewed |
 | `knob.c` | 67 | Full body reviewed |
-| `texticonlist.c` | 2,166 | Full body reviewed; GD15514 added; GD6078 caller check remains to reconcile |
+| `texticonlist.c` | 2,166 | Full body reviewed; GD15514 added; traced early ApplicationObject failure through unadopted window tree and live custom-class cleanup as another GD6078 caller. Existing body credit unchanged. |
 | `graph.c` | 88 | Full body reviewed; GD15509 added; MUI-base link issue GD15506 |
 | `loginwindow.c` | 118 | Full body reviewed; GD9798 retained |
 | `busy.c` | 54 | Full body reviewed |
@@ -26627,3 +26627,6 @@ Vulkan-Hpp debug-utils, Android hardware-buffer, and beta enqueue opening gap (G
 
 
 MUI Radio public/private header full-body and implementation/caller reconciliation (no new GD or body finding; two previously partial paths, 20 `cloc 2.06` C/header lines credited; 2026-11-30): read all 24 physical lines of `radio.h` and all 14 lines of `radio_private.h`; matched the public class/attribute identifiers and documented types, plus all private instance fields, against the class constructor, setter/getter, dispatcher and configured method list. Rechecked tiny-target built-in versus separately selected `Radio.mui` variants and the maintained Installer/SysMon use; existing GD9583 covers nested image selection state and GD15523 covers ignored selection-notifier allocation results. The header contracts are consistent with the reviewed implementation; no new finding. Crediting the two previously conditional header rows adds 20 C/header lines to the full-body status proxy. No build, GUI operation, or allocation failure was exercised; source-only.
+
+
+Zune texticonlist early-Application-failure caller pass (GD6078 expanded; no new finding or source-body/path/LOC credit; 2026-11-30): traced the test program’s two custom-class registrations and inline WindowObject tree through an early failed ApplicationObject construction and the NULL-app cleanup branch (`developer/debug/test/Zune/texticonlist.c:2737-2757,2770-2826`). The application disposer cannot own the window before its tag loop adopts it; the test skips `MUI_DisposeObject(app)` and then attempts to delete both custom classes while their instances remain in that tree, so `MUI_DeleteCustomClass()` fails to free the classes. The local `test-zune` manifest selects the source, but its aggregate dependency is disabled; scope is explicit test-target use. Added this caller under existing GD6078; the source body and LOC were already credited. No failure, GUI, class deletion, or build was exercised; source-only.
