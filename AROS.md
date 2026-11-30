@@ -20917,7 +20917,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD9632](AROS-graphics-desktop.md#gd9632) — System requester treats `MapRawKey()` buffer overflow as a successful conversion and reads an unwritten byte.**
 **[GD9635](AROS-graphics-desktop.md#gd9635) — Decoration marks an image usable after the Picture datatype fails to read its pixels.**
 **[GD9636](AROS-graphics-desktop.md#gd9636) — Info dereferences an unchecked ExAll control-object allocation during directory scans.**
-**[GD9637](AROS-graphics-desktop.md#gd9637) — WinGDI can lose its host event thread's shutdown request and release its resources while the worker continues.**
+**[GD9637](AROS-graphics-desktop.md#gd9637) — WinGDI can lose its host event thread's shutdown request, strand a display caller, and release resources while the worker continues.**
 **[GD9638](AROS-graphics-desktop.md#gd9638) — WinGDI startup dispatches through a failed hardware-subsystem object.**
 **[GD9640](AROS-graphics-desktop.md#gd9640) — Radeon on-screen bitmap allocation failure frees the failure sentinel as a VRAM offset.**
 **[GD9641](AROS-graphics-desktop.md#gd9641) — Info dereferences a failed child-path allocation during recursive directory-size scans.**
