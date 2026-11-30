@@ -15012,7 +15012,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **EK9390 — AArch64 startup silently omits device-tree RAM ranges after the eighth:** see [details](AROS-exec-kernel.md#ek9390).
 
-**EK9393 — Concurrent direct RawPutChar calls race the x86-64 PC boot-console cursor and mirror:** see [details](AROS-exec-kernel.md#ek9393).
+**EK9393 — Concurrent direct RawPutChar calls interleave x86-64 PC boot-console output:** see [details](AROS-exec-kernel.md#ek9393).
 
 **EK513 — Exec bootstrap dereferences failed support-base or SMP lock-resource allocations:** see [details](AROS-exec-kernel.md#ek513).
 
