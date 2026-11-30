@@ -4837,6 +4837,7 @@ Reconciled the unconditional `FILES` and `FUNCS` lists in `workbench/libs/muimas
 |---|---:|---|
 
 | `workbench/libs/muimaster/clipboard.c` | 84 | Full body read; traced clipboard read/write/close paths and allocation ownership; sampled String-class copy/paste callers. Clear allocation leaves zero-filled tail if a chunk read is short; no additional candidate established. Broader clipboard callers remain open. |
+| `workbench/libs/muimaster/clipboard.h` | 6 | Full local header read; all three declarations match the implementations and the selected String-class copy/paste/free call sites. Ownership of allocated read text is paired with `clipboard_free_text()` in the checked caller. No signature or ownership mismatch found. |
 | `workbench/libs/muimaster/datatypescache.c` | 975 | Full body read; traced DataTypes caching/cleanup, alpha and masked drawing, property/frame config parsing, and tiled backfill through `imspec.c`; GD9653/GD9654. Broader datatype, bitmap-size, and platform callers remain open. |
 
 | `workbench/libs/muimaster/font.c` | 86 | Full body read; traced preset lookup, fallback and `OpenDiskFont()` ownership through Window render-info close paths; no additional candidate established. Malformed font preference parsing remains a conditional edge for follow-up. |
