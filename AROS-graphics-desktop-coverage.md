@@ -26240,3 +26240,36 @@ Zune developer-test MUI base setup census (GD15506; targeted initialization/link
 Zune control-test MUI library-open error-path pass (GD15507; targeted caller pass, no full-body/path/LOC credit; 2026-11-30): traced `numericbutton.c`, `poplist.c`, `popscreen.c`, `levelmeter.c`, and `knob.c` from each `OpenLibrary("muimaster.library", 0)` assignment (lines 34, 36, 34, 34, 34) directly to `ApplicationObject` construction (lines 36, 38, 36, 36, 36), with no intervening NULL check. Matched the MUI object macro's library-base argument to the inline `MUI_NewObjectA` vector call (`workbench/classes/zune/nlist/include/inline/muimaster_protos.h:4-5`). This confirms the conditional null-base call candidate GD15507. All five are listed by `test-zune`'s `%build_progs` manifest; its aggregate dependency remains commented. No open failure, build or runtime behavior was induced; source-only. This targeted path evidence does not constitute full-body review credit.
 
 Zune `test-zune` full manifest MUI-base error-path reconciliation (GD15507 expanded to 14 callers; no full-body/path/LOC credit; 2026-11-30): enumerated every one of the 25 `FILES` entries and identified 14 that define/assign `MUIMasterBase` from `OpenLibrary("muimaster.library", 0)` without checking failure before the first MUI vector call: `test.c:1750,1775-1778`; `virttest.c:34-36`; `volumelist.c:34-36`; `dirlist.c:34-36`; `dtpic.c:24-26`; `font.c:41-43`; `crawling.c:34-36`; `texticonlist.c:2737-2742`; `busy.c:35-37`; `numericbutton.c:34-36`; `poplist.c:36-38`; `popscreen.c:34-36`; `levelmeter.c:34-36`; and `knob.c:34-36`. Each MUI object/class call passes the opened base through the library-call inline path; no null-base test exists in these files. The initial five-caller report was expanded after completing the manifest census. The remaining eleven manifest programs contain MUI calls but neither define nor open `MUIMasterBase`; they are tracked separately under GD15506. This reconciles base setup for the entire explicit test target, but does not complete the full body review of all 25 programs. The group and its aggregate test dependency are commented out of the normal aggregate manifests. No build, library-open failure, or runtime call was exercised; source-only.
+
+<a id="zune-test-program-body-status-2026-11-30"></a>
+Zune developer test-program body status (2026-11-30; `cloc 2.06`; 25 standalone sources from `developer/debug/test/Zune/mmakefile.src:6-30`): full-body review is complete for 15/25 files (60.0%) and 975/7,463 C code lines (13.1%). The line share is smaller because `test.c` and `texticonlist.c` alone account for 5,616 C code lines and remain pending. Every target has had the targeted MUI-base census documented above; that partial check is not full-body credit.
+
+| Target source | C code lines | Body status |
+|---|---:|---|
+| `test.c` | 3,450 | MUI-base census only; full body pending |
+| `virttest.c` | 68 | Full body reviewed |
+| `gradient.c` | 63 | Full body reviewed |
+| `volumelist.c` | 55 | Full body reviewed |
+| `dirlist.c` | 85 | Full body reviewed |
+| `disable.c` | 67 | Full body reviewed |
+| `dtpic.c` | 44 | Full body reviewed |
+| `font.c` | 60 | Full body reviewed |
+| `string.c` | 215 | MUI-base census only; full body pending |
+| `numericbutton.c` | 65 | Full body reviewed |
+| `poplist.c` | 55 | Full body reviewed |
+| `popscreen.c` | 53 | Full body reviewed |
+| `crawling.c` | 57 | Full body reviewed |
+| `levelmeter.c` | 64 | Full body reviewed |
+| `knob.c` | 67 | Full body reviewed |
+| `texticonlist.c` | 2,166 | MUI-base census only; full body pending |
+| `graph.c` | 88 | MUI-base census only; full body pending |
+| `loginwindow.c` | 118 | Full body reviewed; GD9798 retained |
+| `busy.c` | 54 | Full body reviewed |
+| `hideshow.c` | 71 | MUI-base census only; full body pending |
+| `settings.c` | 97 | MUI-base census only; full body pending |
+| `dynlist.c` | 118 | MUI-base census only; full body pending |
+| `listinsertactive.c` | 71 | MUI-base census only; full body pending |
+| `mui4test.c` | 54 | MUI-base census only; full body pending |
+| `flextest.c` | 158 | MUI-base census only; full body pending |
+
+The 14 newly full-body-reviewed sources outside the already credited `loginwindow.c` contribute 857 C code lines; the six earlier small-file reviews contribute 370 lines; `loginwindow.c` contributes 118. Full-body reviews traced MUI setup, application/window creation, notifications or callbacks, event loops, and cleanup. GD15507 covers unchecked MUI-library opens; the prebuilt-window cleanup paths are being reconciled against GD6078. The 15/25 and 975/7,463 ratios are specific to this explicit test-program group, not Graphics/Desktop overall. No test/build/runtime was run; source-only.
