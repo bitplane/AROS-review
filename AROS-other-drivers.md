@@ -37722,13 +37722,11 @@ Sources: `workbench/hidds/nouveau/drm/nouveau/nvkm/subdev/gsp/rm/r535/ctrl.c:37-
 Sources: response acquisition/switch/normal release in `workbench/hidds/nouveau/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c:1390-1453`; supported-output loop and fail-fast caller in `:1816-1826`; `r535_disp_new()` selection in `engine/disp/ga102.c:149-153` and `tu102.c:235-239`, with selected device-table entries in `engine/device/base.c:2362-2502,2556-2676,2715-2799,2847-2911`; response cleanup helper in `subdev/gsp/rm/r535/ctrl.c:28-35`. Source-only review.
 
 <a id="od11129"></a>
-## OD11129 — Nouveau x86 ACPI backlight parsing copies package data past a fixed 4 KiB RM buffer [optional Nouveau]
+## OD11129 — withdrawn: Nouveau ACPI backlight parser is not enabled by the AROS target
 
-In the selected x86 ACPI `_DSM` path, the returned package is iterated and each integer is copied as four or eight bytes into `ctrl->backLightData`; `backLightDataSize` advances after each copy, but is never checked against the array capacity. The buffer is fixed at `NV2080_CTRL_ACPI_DSM_READ_SIZE` (4 KiB). A firmware method returning enough package entries can therefore cause the accumulation to write beyond the RM control structure's array. The parser also assumes each package element exposes an integer value; this finding is limited to the unbounded copy and the stated firmware result.
+The parser loop would write past `backLightData` if compiled and given a sufficiently large `_DSM` package. However, it is enclosed by `#if defined(CONFIG_ACPI) && defined(CONFIG_X86)` in `workbench/hidds/nouveau/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c:1691`, while the AROS Nouveau DRM link-library target sets only `__KERNEL__`, `CONFIG_NOUVEAU_DEBUG`, `CONFIG_NOUVEAU_DEBUG_DEFAULT`, and `CONFIG_DRM_NOUVEAU_GSP_DEFAULT` in `workbench/hidds/nouveau/mmakefile.src:240-249`; no checked-in AROS Nouveau configuration defines either ACPI macro. The source is selected by `sources.drm.mak:630`, but this conditional body is not compiled for the pinned AROS target. Withdraw this as an active AROS finding. The conditional parser defect remains applicable only to an out-of-tree build that explicitly enables both macros; no such AROS build configuration was found.
 
-Conditional on the optional Nouveau x86+ACPI path, a supported `_DSM` method returning a package whose accumulated integer data exceeds 4 KiB. No ACPI method, firmware response, GPU or build was used.
-
-Sources: parser loop in `workbench/hidds/nouveau/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c:1708-1749`; array capacity in `workbench/hidds/nouveau/drm/nouveau/nvkm/subdev/gsp/rm/r535/nvrm/disp.h:34-40`. Source-only review.
+No ACPI build, method, firmware response, GPU operation or runtime behavior was exercised; source-only configuration review.
 
 <a id="od11130"></a>
 ## OD11130 — Nouveau R535 hotplug notification omits display-mask bit 31 [optional Nouveau]
