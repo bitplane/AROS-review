@@ -21633,6 +21633,7 @@ After completing the local Virtgroup public-header, implementation, history and 
 **[EK11143](AROS-exec-kernel.md#ek11143)** — `CheckRexxMsg()`, `GetRexxVar()`, and `SetRexxVar()` use a borrowed `REXX` public-port pointer after an unprotected `FindPort()` lookup. Concurrent Rexx-port teardown can leave `PutMsg()` using stale storage or strand the synchronous caller; conditional `libamiga` caller finding. Source-only.
 **[EK11145](AROS-exec-kernel.md#ek11145)** — OpenSBI treats an empty `linux,initrd-start` property as a 32-bit address, maps the token-derived range, then may fault reading it or continue without package residents after the loader rejects it. Malformed-DTB condition; source-only.
 **[EK11146](AROS-exec-kernel.md#ek11146)** — The PC CPU-wake syscall accepts a DPL-3 caller's pointer and dereferences it in supervisor context; an unreadable argument raises a page fault instead of returning an error. Conditional on ACPI registration of the wake handler; source-only.
+**[EK11147](AROS-exec-kernel.md#ek11147)** — The optional thunk writer accepts a 64-argument prototype, shifts a 64-bit value by 64, then emits references to arity-64 macros it never defines. No checked-in `WRITETHUNK` invocation was found; source-only.
 
 **[OD11857](AROS-other-drivers.md#od11857)** — The explicitly configured AHI `PlaySineEverywhere` example prints a sine-buffer allocation error but returns `RETURN_OK`. Conditional on any of six allocations failing; source-only.
 
