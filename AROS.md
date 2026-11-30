@@ -21647,3 +21647,5 @@ After completing the local Virtgroup public-header, implementation, history and 
 **[OD2254](AROS-other-drivers.md#od2254)** — LinuxInput retries an openable event node forever and leaks descriptors when its capability ioctl fails. Conditional; variant-less hosted Linux target. Source-only.
 
 **[OD2256](AROS-other-drivers.md#od2256)** — LinuxInput dereferences a NULL event-handler record if allocation fails during event enumeration. Conditional; variant-less hosted Linux target. Source-only.
+
+**[OD4253](AROS-other-drivers.md#od4253)** — Sam440 `ReadBattClock()` converts an uninitialized date after RTC probe/object failure and ignores the RTC read result. Conditional on the Sam440 I²C/clock path; source-only.
