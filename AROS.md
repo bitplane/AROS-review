@@ -20963,7 +20963,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD9677](AROS-graphics-desktop.md#gd9677) — InstallAROS accepts a short backup write as a complete undo copy.**
 **[GD9678](AROS-graphics-desktop.md#gd9678) — Cancelling the InstallAROS GRUB filesystem warning does not stop partition setup.**
 **[GD9679](AROS-graphics-desktop.md#gd9679) — InstallAROS reports bootloader setup complete even when it cannot start the installer command.**
-**[GD9680](AROS-graphics-desktop.md#gd9680) — InstallAROS normal shutdown leaks its installer instance and custom classes.**
+**[GD9680](AROS-graphics-desktop.md#gd9680) — InstallAROS leaks installer instances and custom classes on shutdown and early initialization failure.**
 **[GD9681](AROS-graphics-desktop.md#gd9681) — MUI List reports successful setup when an embedded image object's Setup fails.**
 **[GD9682](AROS-graphics-desktop.md#gd9682) — The generic sync parser divides by zero when a caller supplies zero PixelTime.**
 **[GD9683](AROS-graphics-desktop.md#gd9683) — `InitIIH()` writes `MouseBoundsActiveFlag` through `iihdata` after freeing that structure on its failure path.**
