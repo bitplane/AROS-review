@@ -7861,6 +7861,8 @@ Locale Preferences also leaves the prebuilt MUI tree undisposed when application
 
 ScreenMode Preferences has the same caller-owned UI-tree gap. Its `ApplicationObject` tag list creates `SystemPrefsWindowObject(...)` inline as `SubWindow` before constructing the app (`workbench/prefs/screenmode/main.c:48-62`). If `app` is NULL before the window-adoption tag is processed, the success-only `MUI_DisposeObject(app)` is skipped; the caller only unlocks the optional public screen and does not dispose `win` or its editor subtree (`:64-77`). `workbench-prefs-screenmode` is an active `workbench-prefs` dependency reached through Workbench (`screenmode/mmakefile.src:5-14`; `workbench/mmakefile.src:25`). This is another selected GD6078 caller with no new root cause. No constructor failure, GUI, screen lock, or build was exercised; source-only.
 
+Printer Preferences also constructs its `SystemPrefsWindowObject` inline as the `SubWindow` before `ApplicationObject()` completes (`workbench/prefs/printer/main.c:52-68`). If application construction fails before adopting the window tag, the success-only `MUI_DisposeObject(application)` is skipped; the caller only unlocks the optional public screen and never disposes `window` or its Printer Editor tree (`:70-81`). `workbench-prefs-printer` is an active dependency of `workbench-prefs`, selected through Workbench (`printer/mmakefile.src:5-15`; `workbench/mmakefile.src:25`). This is another selected GD6078 caller with no new root cause. No constructor failure, GUI, screen lock, or build was exercised; source-only.
+
 <a id="gd6079"></a>
 ## GD6079
 
