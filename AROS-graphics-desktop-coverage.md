@@ -24630,7 +24630,7 @@ MUI Popstring, Process, Prop and basic control headers (2026-11-24; eleven addit
 | Source path | Physical lines | `cloc 2.06` code lines | Selection/review note |
 |---|---:|---:|---|
 | `workbench/libs/muimaster/classes/popscreen_private.h` | 14 | 11 | Conditional screen list/hooks checked against Popscreen implementation. |
-| `workbench/libs/muimaster/classes/popstring.h` | 45 | 27 | Base class open/close messages and attributes checked against Popstring methods. |
+| `workbench/libs/muimaster/classes/popstring.h` | 45 | 27 | Full 45-line header read; method payloads and attribute IDs matched to Popstring dispatch, Popobject/Popasl subclasses, and maintained direct callers. |
 | `workbench/libs/muimaster/classes/process.h` | 63 | 43 | Conditional Process method/attribute contract checked against implementation; GD15414. |
 | `workbench/libs/muimaster/classes/process_private.h` | 18 | 15 | Conditional task/source/kill instance state checked against Process implementation. |
 | `workbench/libs/muimaster/classes/prop.h` | 66 | 45 | Full 66-line header read; methods, attributes, sentinels and class descriptor matched to Prop handlers and Scrollbar/TextEditor callers; GD15519 added for the unhandled DoSmooth attribute. |
@@ -26491,3 +26491,6 @@ Application public-header and method-dispatch crosswalk (GD15522 added; one prev
 
 
 MUI Mccprefs header full-body and selected-class registration crosswalk (one previously partial header, 5 `cloc 2.06` C/header code lines credited; 2026-11-30): read all 12 physical lines of `workbench/libs/muimaster/classes/mccprefs.h`; confirmed the base `CLASSES` list selects `mccprefs.c`, the header is included by `mui.h`, and `support_classes.c` registers `_MUI_Mccprefs_desc`. The class name and private descriptor declaration match the implementation and registration; no interface mismatch established. No class construction or build was run; source-only.
+
+
+MUI Popstring public-header full-body and subclass/caller crosswalk (one previously partial header, 27 `cloc 2.06` C/header code lines credited; 2026-11-30): read all 45 physical lines of `workbench/libs/muimaster/classes/popstring.h`; reconciled both method message layouts and public attribute IDs against the complete Popstring dispatcher and OM_NEW/OM_SET/OM_GET paths. Traced the selected Popobject and Popasl subclasses plus checked-in FontInfo, FontManager and PSI constructors; no declaration/implementation mismatch or independent caller defect established. Optional `MUIA_Popstring_Button` use beyond checked callers and external clients remain open; no class construction or GUI operation was run; source-only.
