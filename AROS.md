@@ -16621,6 +16621,7 @@ Vulkan-Hpp function wrapper interval `23101-23700` (GD10223/GD10264 rechecked; n
 **[OD11322](AROS-other-drivers.md#od11322) — VMM PageHandler can acknowledge one keyboard reset more than once, decrementing the shared handler count early.**
 
 **[OD926](AROS-other-drivers.md#od926) — keyboard.device can lose concurrent reset-handler completions on ExecSMP, leaving its reboot counter positive after all handlers finish.**
+**[OD9935](AROS-other-drivers.md#od9935) — BCM2712 PCIe applies the BAR1 eight-byte stride to a fourth `dma-ranges` entry, writing the MSI matcher and unrelated UBUS offsets while software still translates that range. DMA through it may not reach the intended memory. Conditional on four firmware ranges and a client using the fourth; source mismatch is high confidence, hardware effect inferred. See the [coverage ledger](AROS-other-drivers-coverage.md). Source-only.**
 
 **[GD14795](AROS-graphics-desktop.md#gd14795-diskfont-cache-entry-count-can-wrap-its-allocation-on-32-bit-builds) — A corrupt diskfont cache can wrap a `TTextAttr` allocation and overrun it during initialization on 32-bit builds.**
 
