@@ -21636,3 +21636,5 @@ After completing the local Virtgroup public-header, implementation, history and 
 **[GD15517](AROS-graphics-desktop.md#gd15517)** — SFSDefrag dereferences the NULL result of `CreateRastPort()` when GUI allocation fails. Explicit-build utility only; source-only.
 
 **[EK11143](AROS-exec-kernel.md#ek11143)** — `CheckRexxMsg()`, `GetRexxVar()`, and `SetRexxVar()` use a borrowed `REXX` public-port pointer after an unprotected `FindPort()` lookup. Concurrent Rexx-port teardown can leave `PutMsg()` using stale storage or strand the synchronous caller; conditional `libamiga` caller finding. Source-only.
+
+**[EK11144](AROS-exec-kernel.md#ek11144)** — OpenSBI's Zicbom feature scan accepts an extension string from any CPU node and globally installs CBO cache functions; a boot hart without Zicbom can then trap during selected DMA. Conditional on heterogeneous hart capabilities and boot-hart selection. Source-only.
