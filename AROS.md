@@ -21262,6 +21262,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD10073](AROS-graphics-desktop.md#gd10073) — MUI ARexx dispatch treats command prefixes as complete command names.**
 **[GD10074](AROS-graphics-desktop.md#gd10074) — Font datatype reports successful loading when chunky bitmap transfer fails.**
 **[GD10076](AROS-graphics-desktop.md#gd10076) — Font datatype leaks its temporary chunky-rendering bitmap.**
+**[GD15500](AROS-graphics-desktop.md#gd15500) — Font datatype can return a cropped image after a font-size measurement allocation fails (conditional).**
 **[GD10077](AROS-graphics-desktop.md#gd10077) — Nouveau cursor updates dereference the cursor buffer after allocation or mapping fails.**
 **[GD10078](AROS-graphics-desktop.md#gd10078) — Mode-change trigger confirmed (2026-10-31).**
 **[GD10079](AROS-graphics-desktop.md#gd10079) — NListtree clipboard export skips display text and edits bracketed escape sequences in the stored node name.**
