@@ -17111,7 +17111,7 @@ Vulkan-Hpp RAII video-format query error-path follow-up (GD10223 expanded; targe
 **[OD11402](AROS-other-drivers.md#od11402) — AHI AbortIO reports success before queued reads become abortable.** A `CMD_READ` still on the unit port is not found in `ReadList`; the read proceeds, and AHI-Handler’s `ACTION_END` can wait for normal completion. Conditional queue/dispatch timing; source-only.
 **[OD11403](AROS-other-drivers.md#od11403) — LinuxFB reports palette and gamma updates successful after ioctl failures.** It ignores per-entry `FBIOPUTCMAP` errors, so framebuffer colors can remain stale while software or MonitorClass records the new values. Conditional optional LinuxFB target; source-only.
 **[OD11404](AROS-other-drivers.md#od11404) — LinuxFB gamma scaling collapses channels wider than 8 bits.** The channel step becomes zero; 9–15-bit channels load every entry from index 255, while a 16-bit table length wraps to zero and is not written. Conditional optional LinuxFB directcolor mode; source-only.
-**[OD11405](AROS-other-drivers.md#od11405) — RP1 I²C inherits bus methods with no bit-banged implementation.** `Start`/`Address`/`Stop`/`ProbeAddress` reach generic pure-virtual GPIO bit methods; optional `i2cdw.hidd` clients cannot use these methods for valid transfers. Conditional optional module; source-only.
+**[OD11405](AROS-other-drivers.md#od11405) — RP1 DesignWare I²C inherits unusable generic bit-banged methods:** `Start`/`Address`/`Stop`/`ProbeAddress` reach pure-virtual GPIO stubs; `RaiseSCL()` may read an uninitialized line-state value. Conditional on explicit use of the optional module; source-only.
 **[GD14858](AROS-graphics-desktop.md#gd14858) — Palette updates race truecolor-to-palette conversion.** Concurrent conversion and `SetColors` can race on palette/cache state; two first conversions can also leak one duplicate cache allocation. Conditional on concurrent calls for one palette bitmap; source-only.
 **[GD14859](AROS-graphics-desktop.md#gd14859) — Sound.datatype leaks AHI cursor-timer resources on worker startup failure.** If the timer opens but the worker command-port allocation fails, the worker exits without closing/freeing its timer request and port. Conditional optional Sound.datatype path; source-only.
 **[OD11406](AROS-other-drivers.md#od11406) — BTSerial zero-length reads wait for input.** The maintained `serial.device` has the same idle-buffer behavior; whether it violates the intended zero-length `CMD_READ` contract remains uncertain. Selected BTSerial class when loaded/opened; source-only.
@@ -21649,3 +21649,18 @@ After completing the local Virtgroup public-header, implementation, history and 
 **[OD2256](AROS-other-drivers.md#od2256)** — LinuxInput dereferences a NULL event-handler record if allocation fails during event enumeration. Conditional; variant-less hosted Linux target. Source-only.
 
 **[OD4253](AROS-other-drivers.md#od4253)** — Sam440 `ReadBattClock()` converts an uninitialized date after RTC probe/object failure and ignores the RTC read result. Conditional on the Sam440 I²C/clock path; source-only.
+
+
+**[OD9454](AROS-other-drivers.md#od9454) — RP1 DesignWare I²C `WriteRead()` never programs `DW_IC_TAR` from the selected device, so explicit-module clients cannot reliably address their requested slave. Conditional on optional `i2cdw.hidd` use; source-only.**
+
+**[OD9455](AROS-other-drivers.md#od9455) — RP1 DesignWare I²C overrides return `void` for generic BOOL methods and discard timeout results; failed reads can leave caller bytes unchanged without a defined completion status. Optional module; exact return value is ABI-dependent; source-only.**
+
+**[OD9456](AROS-other-drivers.md#od9456) — RP1 DesignWare I²C combined write/read requests omit RESTART on the first read command. Conditional on explicit-module transfers requiring repeated-start semantics; source-only.**
+
+**[OD9457](AROS-other-drivers.md#od9457) — RP1 DesignWare I²C queues entire write/read commands without pacing against finite TX/RX FIFOs. Conditional on transfers exceeding hardware FIFO capacity; precise failure mode depends on hardware; source-only.**
+
+**[OD9458](AROS-other-drivers.md#od9458) — RP1 DesignWare I²C overrides bypass the generic transaction semaphore, allowing overlapping clients to interleave commands on the shared controller. Conditional on concurrent use; optional module; source-only.**
+
+**[OD9459](AROS-other-drivers.md#od9459) — RP1 DesignWare I²C initialization ignores failure to clear ENABLE and continues programming the controller. External effect depends on a controller that remains enabled; optional module; source-only.**
+
+**[OD2884](AROS-other-drivers.md#od2884) — RP1 PCI initialization can report success after PCI-root creation or hardware-driver registration fails; if MSI setup succeeded, its vectors/routes remain reserved without the xHCI driver. Conditional on RP1 discovery and registration failure; source-only.**
