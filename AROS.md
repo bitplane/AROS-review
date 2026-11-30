@@ -15441,7 +15441,7 @@ Coverage-link repair: GD10288's coverage link now resolves to the explicit `setr
 
 
 
-**[GD5923](AROS-graphics-desktop.md#gd5923) — QBlit/QBSBlit queues have no consumer on selected targets other than AmigaVideo; no maintained caller is known. Default amiga-m68k uses `standcompat` and receives the synthetic kick. Source-only.**
+**[GD5923](AROS-graphics-desktop.md#gd5923) — QBlit/QBSBlit queues have no consumer on selected targets other than AmigaVideo; optional m68kemu thunks provide a conditional caller path when the library is installed. Default amiga-m68k uses `standcompat` and receives the synthetic kick. Source-only.**
 
 **[GD14510](AROS-graphics-desktop.md#gd14510-obtainbestpena-overflows-color-distance-scaling) — ObtainBestPenA can overflow its distance × free-pen comparison; OpenScreen accepts a 32,767-entry palette size that reaches the wraparound path. Source-only; see the [full-body coverage entry](AROS-graphics-desktop-coverage.md#graphics-low-level-api-and-blitter-queue-full-body-pass-2026-11-03).**
 
