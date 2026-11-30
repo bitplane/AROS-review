@@ -21641,3 +21641,5 @@ After completing the local Virtgroup public-header, implementation, history and 
 **[OD11857](AROS-other-drivers.md#od11857)** — The explicitly configured AHI `PlaySineEverywhere` example prints a sine-buffer allocation error but returns `RETURN_OK`. Conditional on any of six allocations failing; source-only.
 
 **[OD11858](AROS-other-drivers.md#od11858)** — The explicitly configured AHI `ScanAudioModes` example ignores a failed mode-attribute query and then reads uninitialized fixed-point range values. Conditional on a database mode whose driver library cannot be opened; source-only.
+
+**[GD15518](AROS-graphics-desktop.md#gd15518-vulkan-hpp-debug-utils-handle-overloads-are-ill-formed-for-32-bit-non-dispatchable-handles-conditional)** — Vulkan-Hpp debug-utils name/tag convenience templates use `reinterpret_cast<uint64_t>` on a handle type; when a 32-bit Vulkan header defines non-dispatchable handles as integers, instantiating either template is ill-formed. Conditional on downstream 32-bit C++ use; no maintained in-tree caller was found.
