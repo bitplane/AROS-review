@@ -7851,6 +7851,8 @@ ReqTools Preferences has the same ownership gap. It constructs `SystemPrefsWindo
 
 Boot Preferences has the same unadopted-window cleanup gap. `main()` constructs `SystemPrefsWindowObject(...)` inline as the `SubWindow` before `ApplicationObject()` completes (`workbench/prefs/boot/main.c:36-50`). If app construction returns NULL, the success-only disposal is skipped; it unlocks the optional screen and exits without disposing `window` or the Boot Editor tree (`:52-60`). The Boot Preferences dependency is defined for PC i386 and x86-64 targets in `workbench/prefs/boot/mmakefile.src:8-16`; the program is included under `workbench-prefs` there. This is a selected PC caller of GD6078 with the same early-construction condition, not a new root cause. No constructor failure, GUI, screen lock, or build was exercised; source-only.
 
+BoingIconBar Preferences has the same unadopted-window leak. It creates `SystemPrefsWindowObject(...)` inline as the application’s `SubWindow` before `ApplicationObject()` finishes (`workbench/prefs/boingiconbar/main.c:69-83`). On a NULL application, the caller skips app disposal, releases the optional public-screen lock, and later frees its DiskObject, but never disposes the saved `window` or its editor subtree (`:85-102`). The `workbench-prefs-iconbar` target is an active `workbench-prefs` dependency selected through Workbench (`boingiconbar/mmakefile.src:5-14`; `workbench/mmakefile.src:25`). This extends GD6078 to another selected caller; the recovered DiskObject does not remove the separate MUI-tree leak, and there is no new root cause. No constructor failure, GUI, icon load, screen lock, or build was exercised; source-only.
+
 <a id="gd6079"></a>
 ## GD6079
 
