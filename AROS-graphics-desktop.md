@@ -7847,6 +7847,8 @@ Pointer Preferences repeats the same ownership gap. It constructs `SystemPrefsWi
 
 Serial Preferences has the same early-construction leak. Its application tag list builds `SystemPrefsWindowObject(...)` inline as `SubWindow` before `ApplicationObject()` finishes (`workbench/prefs/serial/main.c:48-62`). If application construction fails before adopting the tag, the success-only app disposal is skipped; the caller only unlocks the optional public screen and does not dispose the saved window or its editor tree (`:64-73`). `workbench-prefs-serial` is an active `workbench-prefs` dependency reached through Workbench (`serial/mmakefile.src:5-14`; `workbench/mmakefile.src:25`). This is another selected GD6078 caller under the same failure condition, not a separate root cause. No constructor failure, GUI, screen lock, or build was exercised; source-only.
 
+ReqTools Preferences has the same ownership gap. It constructs `SystemPrefsWindowObject(...)` inline as the application’s `SubWindow` before `ApplicationObject()` completes (`workbench/prefs/reqtools/main.c:43-57`). If app construction fails before window adoption, the success-only `MUI_DisposeObject(application)` is skipped; the code then only unlocks the optional screen and never disposes `window` or the editor tree (`:59-68`). `workbench-prefs-reqtools` is an active `workbench-prefs` dependency reached from Workbench (`reqtools/mmakefile.src:5-13`; `workbench/mmakefile.src:25`). This is another selected GD6078 caller under the same early-construction failure, not an independent root cause. No constructor failure, GUI, screen lock, or build was exercised; source-only.
+
 <a id="gd6079"></a>
 ## GD6079
 
