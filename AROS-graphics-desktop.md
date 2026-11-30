@@ -7845,6 +7845,8 @@ ASL Preferences has the same failure path. Its `ApplicationObject` tag list cons
 
 Pointer Preferences repeats the same ownership gap. It constructs `SystemPrefsWindowObject(...)` inline as the application’s `SubWindow` before `ApplicationObject()` completes (`workbench/prefs/pointer/main.c:43-57`). If app construction returns NULL before adopting the window, the caller skips `MUI_DisposeObject(application)` and only unlocks the optional public screen, leaving `window` and its editor tree undisposed (`:59-68`). `workbench-prefs-pointer` is an active `workbench-prefs` dependency reachable from Workbench (`pointer/mmakefile.src:5-14`; `workbench/mmakefile.src:25`). This is another selected caller of GD6078 under the same failure condition and adds no independent root cause. No constructor failure, GUI, screen lock, or build was exercised; source-only.
 
+Serial Preferences has the same early-construction leak. Its application tag list builds `SystemPrefsWindowObject(...)` inline as `SubWindow` before `ApplicationObject()` finishes (`workbench/prefs/serial/main.c:48-62`). If application construction fails before adopting the tag, the success-only app disposal is skipped; the caller only unlocks the optional public screen and does not dispose the saved window or its editor tree (`:64-73`). `workbench-prefs-serial` is an active `workbench-prefs` dependency reached through Workbench (`serial/mmakefile.src:5-14`; `workbench/mmakefile.src:25`). This is another selected GD6078 caller under the same failure condition, not a separate root cause. No constructor failure, GUI, screen lock, or build was exercised; source-only.
+
 <a id="gd6079"></a>
 ## GD6079
 
