@@ -24580,7 +24580,7 @@ MUI Group, Listview, menu, numeric and Panel API headers (2026-11-24; nine heade
 |---|---:|---:|---|
 | `workbench/libs/muimaster/classes/group.h` | 148 | 111 | Full header read; public/private method IDs, payloads, group attributes, active-page sentinels and custom layout-hook message match Group dispatcher, setters/getters and selected Scrollgroup layout hook. External layout-hook implementations remain open. |
 | `workbench/libs/muimaster/classes/listview.h` | 60 | 43 | Base class attributes/enums checked against Listview implementation. |
-| `workbench/libs/muimaster/classes/mccprefs.h` | 12 | 5 | Base descriptor-only header checked against selected class descriptor. |
+| `workbench/libs/muimaster/classes/mccprefs.h` | 12 | 5 | Full 12-line header read; class name and private descriptor declaration matched to the selected `mccprefs.c` descriptor and `support_classes.c` registration. |
 | `workbench/libs/muimaster/classes/menuitem.h` | 72 | 36 | Base Menu/Menuitem/Menustrip attributes checked against shared implementation. |
 | `workbench/libs/muimaster/classes/numeric.h` | 93 | 70 | Base method messages and attributes checked against Numeric dispatcher/accessors. |
 | `workbench/libs/muimaster/classes/numericbutton.h` | 17 | 5 | Conditional class descriptor header. |
@@ -26488,3 +26488,6 @@ Boopsi public-header and getter-contract pass (GD9584 expanded; one previously p
 
 
 Application public-header and method-dispatch crosswalk (GD15522 added; one previously uncredited selected path, 278 `cloc 2.06` C/header code lines; 2026-11-30): read all 374 physical lines of `workbench/libs/muimaster/classes/application.h`; reconciled its class/method/attribute identifiers, every method structure, access/type annotations, local extensions, and private structures against the full `application.c` constructor/set/get/dispatcher bodies and the Notify superclass. Confirmed `MUIM_Application_Iconify` is declared but absent from both Application and Notify dispatchers, while `MUIA_Application_Iconified` has a working setter. No maintained caller was found, and this checkout has no local method semantics beyond the public name/version annotation; added GD15522 as a medium-confidence external/future-client candidate. Crediting this selected header advances Graphics/Desktop's represented C/header body lines from 551,750/589,212 to 552,028/589,212 (93.7%); the aggregate selected-file denominator remains unreconciled. No object, method call, GUI operation or build was run; source-only.
+
+
+MUI Mccprefs header full-body and selected-class registration crosswalk (one previously partial header, 5 `cloc 2.06` C/header code lines credited; 2026-11-30): read all 12 physical lines of `workbench/libs/muimaster/classes/mccprefs.h`; confirmed the base `CLASSES` list selects `mccprefs.c`, the header is included by `mui.h`, and `support_classes.c` registers `_MUI_Mccprefs_desc`. The class name and private descriptor declaration match the implementation and registration; no interface mismatch established. No class construction or build was run; source-only.
