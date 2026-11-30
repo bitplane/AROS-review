@@ -8341,6 +8341,7 @@ If the target exits in that interval, Exec can reclaim its task storage: self-re
 
 **Review evidence:** [`AROS-graphics-desktop-coverage.md:L91`](AROS-graphics-desktop-coverage.md#L91), [`L93`](AROS-graphics-desktop-coverage.md#L93).
 
+<a id="gd6147"></a>
 ## GD6147 — WiFi Preferences can leave its supplicant running after a disconnect request (conditional reconnect; high source confidence).
 
 **Indexed summary:** WiFi Preferences ignores a timed-out supplicant stop and continues with radio disassociation.
@@ -8355,6 +8356,7 @@ If the target exits in that interval, Exec can reclaim its task storage: self-re
 
 **Scope and confidence:** The unchecked return and continued disassociation are certain from source. The persistent reconnect requires the timed-out supplicant to remain active and perform another association; a timeout followed by eventual exit will not cause that outcome. Supplicant behavior and device timing were not exercised. Source-only.
 
+<a id="gd6148"></a>
 ## GD6148 — A NULL wireless-settings backup is treated as proof that the file was absent during rollback (conditional saved-settings deletion; high source confidence).
 
 **Indexed summary:** `SavePrefs()` does not distinguish a missing settings file from an existing file it could not read; rollback may therefore delete the existing file.
@@ -8369,6 +8371,7 @@ If the target exits in that interval, Exec can reclaim its task storage: self-re
 
 **Consequence and scope:** An existing preferences file whose backup read fails can be removed by rollback instead of restored, losing its stored network entries. The actual deletion requires that the later `DeleteFile()` succeeds; and the failed-backup path requires the file to exist despite `ReadPrefs()` returning NULL. If a file was genuinely absent, deleting it during rollback is intentional. No file error, allocation failure, connection attempt, or rollback was induced. Source-only.
 
+<a id="gd6149"></a>
 ## GD6149 — MergePrefs can report a partial wireless-settings rewrite as successful (conditional persistent configuration loss; high source confidence).
 
 **Indexed summary:** `MergePrefs()` ignores DOS write results after opening the preferences file in replace mode, then returns TRUE.
@@ -8383,6 +8386,7 @@ If the target exits in that interval, Exec can reclaim its task storage: self-re
 
 **Scope and confidence:** The unchecked result handling and replace-before-write order are certain from source. The damaging trigger requires a write failure after `Open(MODE_NEWFILE)` succeeds; whether a particular filesystem/device returns a partial count or error under resource exhaustion was not exercised. The finding is about `MergePrefs()` output; ignored errors in the separate rollback helper are tracked with the backup/restore path in GD6148. No filesystem failure or connection attempt was induced. Source-only.
 
+<a id="gd6150"></a>
 ## GD6150 — WiFi Preferences disposes its object tree before draining a pending worker reply (conditional stale MUI-object access; high source confidence).
 
 **Indexed summary:** Closing WiFi Preferences while a worker command is in flight disposes the MUI objects, then calls `HandleReply()` on the reply and updates those objects.
@@ -8397,6 +8401,7 @@ When the reply arrives, cleanup calls `HandleReply()`. That function first calls
 
 **Consequence and scope:** If the user closes the window or sends CTRL-C while a command is still outstanding, processing its eventual reply calls MUI methods using stale object pointers, which can access freed object storage and destabilize or terminate the Preferences task. The command must still complete before the worker can be told to quit because the shared message is reused. This path requires an in-flight command at cleanup; startup failures with `busy == FALSE` do not trigger it. No close/reply interleaving was run. Source-only.
 
+<a id="gd6151"></a>
 ## GD6151 — Network Preferences retains the SMB directory lock when it has no servers to mount (conditional resource leak; high source confidence).
 
 **Indexed summary:** `MountServers()` acquires `ENV:SMB`'s lock but only passes it to an asynchronous Mount process when the server count is nonzero; the zero-server return leaks it.
@@ -8409,6 +8414,7 @@ When the reply arrives, cleanup calls `HandleReply()`. That function first calls
 
 **Consequence and scope:** Each successful zero-server `MountServers()` call leaves one shared directory lock outstanding. Repeated Use/Save calls accumulate leaked filesystem locks. This requires `ENV:SMB` to exist and be lockable while `GetServerCount()` is zero; missing-directory handling returns before acquiring a lock. No directory enumeration, Use/Save operation, or lock-count inspection was performed. Source-only.
 
+<a id="gd6152"></a>
 ## GD6152 — RecursiveCreateDir copies into its directory buffer without checking allocation success (conditional Preferences crash; high source confidence).
 
 **Indexed summary:** `RecursiveCreateDir()` dereferences `tmpdirpath` immediately after an unchecked `AllocVec()` for that buffer.
@@ -8421,6 +8427,7 @@ When the reply arrives, cleanup calls `HandleReply()`. That function first calls
 
 **Consequence and scope:** Memory pressure during a directory-creation call can crash or corrupt the Network Preferences task instead of returning a normal error to the caller. The trigger requires `AllocVec()` to fail; the call sites supply nonempty path strings. No allocation failure or Use/Save operation was induced. Source-only.
 
+<a id="gd6153"></a>
 ## GD6153 — OpenTokenFile leaves a NULL tokenizer buffer active after allocation failure (conditional Preferences crash; high source confidence).
 
 **Indexed summary:** If a settings file opens but the 8 KiB tokenizer-buffer allocation fails, its caller still enters the read loop and dereferences the NULL buffer.
@@ -8433,6 +8440,7 @@ When the reply arrives, cleanup calls `HandleReply()`. That function first calls
 
 **Consequence and scope:** Memory pressure while opening an existing Network Preferences configuration file can terminate or corrupt the Preferences task instead of reporting a parse/read failure. Files that fail to open set `fend` TRUE and do not take this path; the trigger requires both a successful open and failed buffer allocation. No allocation failure or configuration read was induced. Source-only.
 
+<a id="gd6154"></a>
 ## GD6154 — GetNextToken does not terminate its reader loop after a persistent file I/O error (conditional Preferences hang; high source confidence).
 
 **Indexed summary:** `GetNextToken()` ignores `fgets()`'s result and does not set `fend` when a persistent read error occurs without EOF.
@@ -8445,6 +8453,7 @@ When the reply arrives, cleanup calls `HandleReply()`. That function first calls
 
 **Consequence and scope:** A persistent read error while parsing an opened configuration file can leave the Network Preferences task spinning in the parser instead of returning or reporting an error. Normal EOF sets the EOF indicator and exits on a subsequent call; the hang requires an I/O error that persists without EOF. No file error or parser run was induced. Source-only.
 
+<a id="gd6155"></a>
 ## GD6155 — CopyFile treats a short default-file write as a complete copy (conditional incomplete stack configuration; high source confidence).
 
 **Indexed summary:** `CopyFile()` rejects only `Write() == -1`, not a result shorter than the chunk read, then returns TRUE.
@@ -8457,6 +8466,7 @@ When the reply arrives, cleanup calls `HandleReply()`. That function first calls
 
 **Consequence and scope:** A filesystem/device short write can leave one of the missing default stack files incomplete while Network Preferences reports the copy step as successful and continues with Use/Save. This finding concerns default files copied into a destination where they were absent; it does not claim that an existing user file is overwritten by this helper. No short write or stack startup was induced. Source-only.
 
+<a id="gd6156"></a>
 ## GD6156 — ReadWirelessPrefs dereferences missing stanza or quote delimiters in Wireless.prefs (conditional Preferences crash; high source confidence).
 
 **Indexed summary:** The wireless-settings parser assumes every `ssid` is inside an opened network entry and that quoted SSID/key values have closing quotes.
@@ -19652,7 +19662,6 @@ Every selected M2MF destination accepts zero height as success. NV04, NV50 and N
 
 **Affected configuration and confidence:** explicitly enabled Nouveau HIDD with successful GART setup that supplies a BO smaller than a requested row; the checked-in default package edge is commented out (`workbench/hidds/nouveau/mmakefile.src:18-29`). High confidence in zero-line/no-progress behavior across the inspected dispatch routes; medium confidence in practical reachability because actual small-GART allocation behavior is hardware/driver dependent. Reject a zero line count and fall back before issuing M2MF. No allocation failure, transfer, GPU operation, or build was exercised; source-only.
 
-<a id="gd10558"></a>
 <a id="gd10559"></a>
 ## GD10559 — Sound.datatype uses an uninitialized MaxPlaySamples result
 
@@ -19660,6 +19669,7 @@ In continuous AHI playback, `PlayerProcAHI()` declares `playsamples` without ini
 
 **Trigger and consequence:** build the Sound datatype and AHI tools/device, then run `AddAudioModes REFRESH` concurrently with `SDTA_Continuous` playback during the interval after `AHI_AllocAudio()` succeeds but before `AHI_GetAudioAttrs()` queries the selected mode. If refresh has removed that ID before reloading it, the query returns FALSE without setting `playsamples`. The datatype nevertheless uses that indeterminate value for its two dynamic-sample buffer sizing. This can produce an invalid allocation size or make playback fail; size arithmetic can also wrap and leave the allocation shorter than the sample extents submitted or copied. Check the query result and abort or use a validated fallback before reading `playsamples`. **Confidence:** high that a failed lookup leaves the output untouched and the caller unconditionally consumes it; medium for the concurrent refresh window. The full Workbench graph selects both `workbench-datatypes-sound` (`workbench/classes/datatypes/mmakefile:4-16`) and the AHI subsystem (`workbench/devs/mmakefile.src:24-31`; `workbench/devs/AHI/mmakefile.src:5-9`); AHI's configured `SUBDIRS` includes `AddAudioModes` (`workbench/devs/AHI/Makefile.in:46`). The runtime mode-refresh overlap remains conditional. No mode refresh, playback, allocation failure, or build was exercised. Source-only; see the [Sound datatype continuous-buffer caller trace](AROS-graphics-desktop-coverage.md#sound-datatype-ahi-attribute-query-failure-gd10559).
 
+<a id="gd10558"></a>
 ## GD10558 — AROS VMM marks a nonresident page-table address as a table pointer
 
 The AROS VMM startup initializes the private root-table entries for the managed range as `LOCUNUSED`/`PAGED_OUT` (`workbench/system/VMM/pagehandler.c:31-41`). When a fault has no resident table, `HandleMissingTable()` reaches `GetNewTable()`; the fresh-table path calls `InstallNewTable()` and then `MakeTableResident()` (`workbench/system/VMM/fault.c:525-555`). `MakeTableResident()` derives `TableStart` by interpreting the current root-table descriptor as a pointer-table address, then unconditionally passes that address to `MarkPage()` (`:196-218`). For an invalid/paged-out descriptor, this value is a paging marker, not a pointer to a live table. `MarkPage()` follows it as a pointer-table and page-table address and reads/writes the resulting entries without validating the descriptor (`workbench/system/VMM/mmu_table.c:1055-1105`).
@@ -20090,7 +20100,6 @@ The generated Graphics thunk clones the guest TagItem list and maps pointer-valu
 
 **Trigger and consequence:** with reflection disabled, an optional Vulkan-Hpp C++ client compares wrappers with the same `display`, one default-constructed (null `displayName`) and one with a non-null name. Equality, inequality, or C++20 ordering can invoke undefined behavior instead of returning a result. Hashing a default-constructed wrapper or an enclosing `DisplayProperties2KHR` likewise dereferences null. **Affected configuration:** downstream clients of the optional copied Vulkan-Hpp headers; a repository-wide exact-type search found no non-generated in-tree use. **Confidence:** high for the nullable default and unchecked string operations; no comparison, hash operation, Vulkan call or build was run. Handle null names explicitly in comparison and hashing. Source-only.
 
-<a id="gd14336"></a>
 <a id="gd14337"></a>
 ## GD14337 — Vulkan-Hpp TensorCopyARM can leave a non-null offset with zero dimensions
 
@@ -20099,6 +20108,7 @@ The enhanced `TensorCopyARM` constructor sets `dimensionCount` exclusively from 
 **Trigger and consequence:** an optional Vulkan-Hpp C++ client constructs `TensorCopyARM({}, dstOffsets)` (or supplies only a nonempty extent). The wrapper produces a structure whose `dimensionCount` contradicts its non-null array pointer; submitting it through `copyTensorARM()` violates the Vulkan parameter contract and can be rejected by validation/driver handling rather than representing the intended region. **Affected configuration:** downstream C++ consumers of the copied optional Vulkan-Hpp API with `VK_ARM_tensors`; no in-tree C++ construction caller was found. **Confidence:** high for the constructor behavior, forwarding path, and specification mismatch. Derive the count from the nonempty array(s) and validate all nonempty arrays agree, while retaining the permitted null-array semantics. No tensor command or build was run; source-only.
 
 
+<a id="gd14336"></a>
 ## GD14336 — GELS clear-path recursion treats standalone VSprites as Bobs
 
 `DrawGList()` builds `ClearPath` links between every consecutive sprite it visits, without filtering for Bobs (`rom/graphics/drawglist.c:192-207`). When a Bob is followed in the sorted list by a standalone VSprite, the traversal stores that VSprite in the Bob's `ClearPath`. On a later redraw, `DrawGList()` calls `_ClearBobAndFollowClearPath()` for the Bob (`:80-93`); the helper recurses through `ClearPath` and immediately dereferences `CurVSprite->VSBob->Flags` on each node (`rom/graphics/gels_internal.c:181-203`). A standalone VSprite has no Bob (`VSprite.VSBob` at `compiler/include/graphics/gels.h:99`; `AddVSprite()` only links the VSprite, while `AddBob()` initializes the Bob's waiting flag and links its `BobVSprite`, `rom/graphics/addvsprite.c:54-85; addbob.c:53-68`).
@@ -24634,6 +24644,7 @@ The FTManager listview maps `MUIA_Listview_DoubleClick` to an application return
 
 **Trigger and consequence:** on an ExecSMP build, another CPU schedules a new scan process and it exits quickly before the creator inserts the record, for example because FreeType initialization fails. The worker's cleanup then removes a zero-linked node and can fault on a NULL dereference. Separately, closing the FTManager window while a scan is finishing can overlap `flDispose()`'s record traversal with the worker's remove/free, letting disposal dereference freed task metadata or follow a concurrently changed list. **Affected configuration:** the explicitly buildable FTManager target on ExecSMP; the FTManager edge in the Workbench:System aggregate is commented in `workbench/system/ftmanager/mmakefile.src`. **Confidence:** high for the publication order, cleanup path, and unsynchronized list accesses; occurrence depends on a cross-CPU schedule. No allocation failure, task schedule, GUI action, or build was run. Gate workers until publication and protect all list access/removal with cross-CPU synchronization. Source-only review.
 
+<a id="gd14969-ftmanager-cli-readargs-leak"></a>
 ## GD14969 — FTManager CLI does not release successful ReadArgs allocations
 
 `ftmanager_cli()` calls `ReadArgs(..., NULL)`, which allocates the `RDArgs` structure and parser buffers and marks the structure as owned by ReadArgs (`workbench/system/ftmanager/cli.c:172`; `rom/dos/readargs.c:238-250,936-941`). After a successful parse, the function has several error returns and a normal return, but none calls `FreeArgs()`. The FreeArgs contract and implementation release the argument buffers, internal list, and ReadArgs-allocated structure (`rom/dos/freeargs.c:23-35,55-81`). Parse failures are cleaned within ReadArgs and are not included.
@@ -26056,8 +26067,6 @@ The standard-timing loop in `G45_parse_ddc()` skips entries only when the decode
 
 **Trigger and consequence:** `DEVS:modelines.txt` contains a custom timing with valid nonzero geometry/timing fields and either a negative pixel-clock field (for example `-1`) or a positive kHz clock too large to multiply by 1,000 in 32 bits (for example `4300000`); the SAGA HIDD loads it in process context and the mode is selected. The display timing metadata and programmed PLL then disagree substantially, so the requested mode is not produced correctly. **Affected configuration:** SAGA in the m68k Amiga boot-disk graph, with a custom modeline file. **Confidence:** high for signed parsing, missing pixel-clock sign/range checks, unsigned unit-conversion wrap, Sync tag storage, and PLL lookup results; no modeline was loaded and no display/PLL operation was run. Require a positive pixel clock within the representable and hardware-supported range before unit conversion and mode registration. Source-only.
 
-<a id="gd15161"></a>
-
 <a id="gd15162"></a>
 
 ## GD15162 — VMM config reload discards the current task policies before validating the replacement [conditional]
@@ -26071,6 +26080,7 @@ This can follow the source-supported GD15095 save-failure path: RAM Handler `MOD
 Sources: `workbench/system/VMM/VM_Manager.c:484-496,641-660`; `workbench/system/VMM/VM_Manager_Init.c:732-736`; `workbench/system/VMM/forbidden_tasks.c:407-434`; `workbench/system/VMM/config.c:64-164`; `workbench/system/VMM/globals.c:170-182`.
 
 
+<a id="gd15161"></a>
 ## GD15161 — VMM max-memory reduction can stop after one empty frame [conditional]
 
 A `VMCMD_NewConfig` message calls `NewConfigReceived()` in the page handler. When `NumPageFrames * PAGESIZE` exceeds the new `CurrentConfig.MaxMem`, it removes one free trap record, sets `FaultAddress = 0`, marks it `REDUCE_TASK`, and queues a page-removal request (`workbench/system/VMM/pagehandler.c:452-490,507-516`). `RemFrame()` evicts a temporary frame and `RemFrameFinish()` chooses a second allocated frame to remove (`workbench/system/VMM/fault.c:819-840,692-742`). If that selected frame is `PT_EMPTY`, the function removes it from the allocation/frame lists and frees its memory (`:786-810`), but does not set `ThisFault->FaultAddress` to a nonzero progress marker. The subsequent `InformTask()` repeats reduction only when the new maximum is still exceeded **and** `FaultAddress != 0` (`:39-58`). Thus an empty-frame removal ends the request after one page even when other empty frames remain and `NumPageFrames * PAGESIZE` is still above `MaxMem`.
@@ -27546,7 +27556,6 @@ For a non-root IconWindow, `IconWindow__OM_SET()` copies the supplied `MUIA_Icon
 **Affected configuration and trigger:** an explicitly built Wanderer/IconDrawerList target refreshes a drawer while FIB allocation or initial examination fails, or its filesystem returns a non-`ERROR_NO_MORE_ENTRIES` result from `ExNext()` after one or more entries. **Consequence:** setup failure presents an empty drawer; mid-scan failure omits all entries after the error. A refresh first discards the prior contents, and neither failure is reported. Preserve/report scan errors and avoid replacing the prior list with an incomplete result. **Confidence:** high for the unchecked setup and enumeration failures and clear-before-parse refresh order; no filesystem error, allocation failure, or refresh was induced.
 **Source-only evidence:** `workbench/system/Wanderer/Classes/icondrawerlist.c:91-156,329-341`; `rom/dos/exnext.c:34-37,47-49,66-81`.
 
-<a id="gd15346"></a>
 <a id="gd15349"></a>
 ## GD15349 — IconVolumeList drops its active hidden-volume filter when copying an update fails
 
@@ -27568,6 +27577,7 @@ When an existing volume entry has no `ie_DiskObj`, the update loop tries to relo
 
 **Trigger and consequence:** while scanning an otherwise valid DOS volume list, `AllocPooled()` fails for a volume name or node. On refresh, the omitted volume's old icon is destroyed and the UI reports success with an incomplete volume list. **Affected configuration:** the selected Wanderer IconVolumeList path in the full Workbench target. **Confidence:** high for the unchecked per-entry failure and removal behavior; occurrence depends on allocation failure during refresh. No allocation failure or refresh was induced; source-only. Propagate a snapshot-completeness status and retain the existing list or report failure when any volume cannot be represented.
 
+<a id="gd15346"></a>
 ## GD15346 — IconDrawerList accepts a missing drawer path when string duplication fails
 
 Both `IconDrawerList__OM_NEW()` and `IconDrawerList__OM_SET()` store `StrDup()`'s result without checking it (`workbench/system/Wanderer/Classes/icondrawerlist.c:231-239,271-296`). On a location update, `OM_SET()` frees the previous `data->drawer` before attempting the replacement copy, then unconditionally updates and sorts the list. `StrDup()` returns NULL when its `AllocVec()` cannot allocate the copy (`compiler/alib/strdup.c:16-58`). The update method clears the current entries, then `IconDrawerList__ParseContents()` immediately returns when `data->drawer` is NULL (`icondrawerlist.c:86,329-341`). The selected IconWindow caller supplies the requested path during list construction and, for later non-root navigation, first updates its own location/title before sending that path to the IconDrawerList (`workbench/system/Wanderer/iconwindow.c:501,580-583,974-982`).
@@ -28500,12 +28510,14 @@ In both the running-mailer and newly launched-mailer command loops, a false `sen
 
 **Trigger and consequence:** start a search with malformed pattern syntax, such as a trailing `#` or unmatched group. After dismissing the error requester, Start remains disabled even though the worker has exited; Stop remains enabled and must be pressed to restore the controls. **Affected configuration:** `workbench-system-find` selected in the full Workbench graph (`workbench/system/find/mmakefile.src:8-14`; `workbench/system/mmakefile.src:5-15`; `workbench/mmakefile.src:9-25`). **Confidence:** high for parser rejection, the early return, and skipped UI reset; the user-visible stuck control state follows the selected start/worker path. Route the error return through shared worker cleanup or restore both button states before returning. No malformed pattern, GUI action, or build was exercised; source-only. See the [Find invalid-pattern early-return trace](AROS-graphics-desktop-coverage.md#find-malformed-pattern-stuck-start-gd15459).
 
+<a id="gd15461"></a>
 ## GD15461 — OpenURL Workbench startup can pass an unterminated icon name [maximum-length name conditional]
 
 `smart_get_icon()` copies each Workbench argument name into `TEXT work_name[108]` with `strncpy(..., MAXIMUM_FILENAME_LENGTH - 1)` but does not explicitly terminate the buffer (`external/openurl/cmd/SmartReadArgs.c:517-521,547-550`). `MAXIMUM_FILENAME_LENGTH` is 108, matching DOS `MAXFILENAMELENGTH` (`compiler/include/dos/dos.h:57`), so a 107-byte or longer `wa_Name` fills all 107 copied bytes and leaves `work_name[107]` uninitialized. The buffer is then passed to `%s` diagnostics and `GetDiskObjectNew()`, which treats its argument as a C string (`:526,531,548,550`; `workbench/libs/icon/getdiskobjectnew.c:18-48`). The same path can occur for the first Workbench icon or the second project argument.
 
 **Trigger and consequence:** the optional OpenURL command is launched from Workbench with an argument basename at least 107 bytes long. If the unused final stack byte is nonzero, icon lookup or debug formatting continues beyond `work_name` until a NUL is found; lookup can fail or use an unintended name, and the scan can cross the local buffer boundary. **Affected configuration:** the explicitly buildable `external-openurl-cmd` target (`external/openurl/cmd/mmakefile.src:7-17`), Workbench startup, and a maximum-length icon or project basename; the parent dependency line is not proof of default-image inclusion. **Confidence:** high for the missing terminator when `strncpy` fills its count and for the downstream C-string use; whether the adjacent byte happens to terminate the name depends on stack contents. Reserve a terminator explicitly and reject or safely handle names that do not fit. No Workbench launch, icon lookup, or build was run; source-only; see the [coverage ledger](AROS-graphics-desktop-coverage.md).
 
+<a id="gd15462"></a>
 ## GD15462 — OpenURL Workbench startup does not free loaded DiskObjects [optional command]
 
 `SmartReadArgs()` obtains a `DiskObject *` from `smart_get_icon()` and consumes its `do_ToolTypes`, but returns without calling `FreeDiskObject()` on the selected object (`external/openurl/cmd/SmartReadArgs.c:326-340,369-423`). `smart_get_icon()` may also load a second object for the first project argument; when that object is not a `WBPROJECT`, the branch leaves it allocated, and when it is a project it becomes the returned object that `SmartReadArgs()` later leaves allocated (`:533-570`). The initial icon is freed only when it is replaced by a project icon (`SmartReadArgs.c:565-568`). The AROS icon API returns an allocated object (`workbench/libs/icon/newdiskobject.c:52-63`) and explicitly identifies `FreeDiskObject()` as the deallocator for owned icon data (`icon_intern.h:119-129`; public vector `icon.conf:24`). Its suballocations use `AllocMem()` and are tracked on the icon-owned free list (`workbench/libs/icon/support.c:493-510`); `FreeDiskObject()` releases that list and the top-level object (`freediskobject.c:58-67`). Exec task removal only frees entries on `tc_MemEntry` (`rom/exec/remtask.c:167-181`), so normal command exit does not release these unfreed icon allocations.
@@ -28799,6 +28811,7 @@ The built-in String header includes `MUIM_String_FileNameStart` among the Better
 **Affected configuration:** the optional `workbench-datatypes-font` target, which selects `fontclass.c` in `workbench/classes/datatypes/font/mmakefile.src`; the trigger requires multiple font sizes and temporary allocation failure followed by recovery. **Confidence:** high for the break-then-render-all control flow and constructor result handling; medium for the transient allocation-failure/recovery trigger and visible truncation. No font, allocation failure, bitmap, datatype load, or build was exercised; source-only; see the [coverage ledger](AROS-graphics-desktop-coverage.md).
 
 <a id="gd15501"></a>
+<a id="gd15501-legacy-listtree-leaks-its-internal-tree-when-outer-list-construction-fails"></a>
 ## GD15501 — Legacy Listtree leaks its internal tree when outer List construction fails [conditional allocation failure]
 
 `Listtree__OM_NEW()` first creates the internal `CL_NListtreeInt` object with `NewObjectA()`, then passes it as `MUIA_List_ListArea` to the List superclass (`workbench/classes/zune/listtree/listtree.c:263-273`). If the superclass constructor fails, the method returns `FALSE` without disposing that internal object. The failure can occur before the List class consumes `MUIA_List_ListArea`: `List__OM_NEW()` calls `DoSuperNewTags()` and immediately returns on failure, before it reads the ListArea attribute (`workbench/libs/muimaster/classes/list.c:1112-1125,1174-1182`). In that superclass chain, `Group__OM_NEW()` allocates its `MUIA_Family` object and, if allocation fails, disposes the partially constructed outer group and returns NULL (`workbench/libs/muimaster/classes/group.c:304-329`). Group handles only `MUIA_Group_Child` tags during construction, so the custom ListArea object has not been adopted or disposed (`group.c:338-355`).
@@ -28810,6 +28823,7 @@ The built-in String header includes `MUIM_String_FileNameStart` among the Better
 **Coverage:** [Legacy Listtree compatibility implementation and caller passes](AROS-graphics-desktop-coverage.md#legacy-listtree-body-coverage-correction-2026-10-25).
 
 <a id="gd15502"></a>
+<a id="gd15502-nlist-preferences-test-programs-retain-their-custom-class-after-application-construction-fails"></a>
 ## GD15502 — NList preferences test programs retain their custom class after application construction fails [conditional]
 
 Both `NListtree-Prefs` and `NListviews-Prefs` create a private Group subclass before constructing their top-level application (`workbench/classes/zune/nlist/nlisttree_mcp/NListtree-Prefs.c:100-115`; `workbench/classes/zune/nlist/nlistviews_mcp/NListviews-Prefs.c:103-118`). In each program, `MUI_DeleteCustomClass(mcc)` is nested inside `if (app)`, after the normal event loop and application disposal (`NListtree-Prefs.c:137-153`; `NListviews-Prefs.c:140-156`). If `MUI_CreateCustomClass()` succeeds but `MUI_NewObject("Application.mui", ...)` returns NULL, execution skips that block and proceeds to release the MUI interface and close `muimaster.library`; no later cleanup attempts to delete `mcc`.
@@ -28819,6 +28833,7 @@ Both `NListtree-Prefs` and `NListviews-Prefs` create a private Group subclass be
 **Coverage:** [Graphics/Desktop coverage ledger](AROS-graphics-desktop-coverage.md).
 
 <a id="gd15503"></a>
+<a id="gd15503-quickpart-never-deletes-its-eight-custom-classes"></a>
 ## GD15503 — QuickPart never deletes its eight custom classes [conditional optional target]
 
 `QP_Main()` creates eight custom classes in a short-circuit `&&` chain (`workbench/tools/QuickPart/QP_Main.c:362-369`). If every creation succeeds, it eventually disposes `AQPart_App` after the UI loop (`:708-720`), but there is no `MUI_DeleteCustomClass()` call anywhere in the QuickPart sources. The same is true when a later class creation fails: earlier successful class handles remain allocated while the program reports or returns from the failed GUI setup. The application-construction failure branch also skips any class cleanup (`:722-726`), and all paths close `muimaster.library` after the class-creation block (`:728`). `MUI_CreateCustomClass()` allocates an MCC wrapper and class and takes a reference to its superclass (`workbench/libs/muimaster/mui_createcustomclass.c:59-95`); `MUI_DeleteCustomClass()` frees the class/wrapper and releases that superclass reference (`mui_deletecustomclass.c:50-60`).
