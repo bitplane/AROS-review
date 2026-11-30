@@ -20930,7 +20930,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD9647](AROS-graphics-desktop.md#gd9647) — PanelGroup silently leaves a child unmanaged when tracking-node allocation fails.**
 **[GD9648](AROS-graphics-desktop.md#gd9648) — MUI class creation failure paths leak acquired superclass references, and built-in lookups fail to retain each returned reference.**
 **[GD9649](AROS-graphics-desktop.md#gd9649) — MUI_RequestA() writes past its button array for requesters with more than 32 gadgets.**
-**[GD9650](AROS-graphics-desktop.md#gd9650) — Repeated MUI_GetClass() calls do not retain built-in class references.**
+**[GD9650](AROS-graphics-desktop.md#gd9650) — Repeated MUI_GetClass() calls do not retain built-in class references; the integer-like count also uses undefined `char *` pointer arithmetic.**
 **[GD9651](AROS-graphics-desktop.md#gd9651) — Transparent drag setup passes a failed pixel-buffer allocation to ReadPixelArray().**
 **[GD9652](AROS-graphics-desktop.md#gd9652) — Bubble-help shape construction ignores region-allocation failures.**
 **[GD9653](AROS-graphics-desktop.md#gd9653) — Property-image config parsing can overflow two fixed stack buffers.**
@@ -21747,3 +21747,8 @@ The complete `workbench/libs/muimaster/muimaster_intern.h` AROS layout and selec
 ## Coverage status refresh — 2026-11-30 (MUI menu, identifiers and support headers)
 
 The `menu.h`, `mui_identifiers.h`, and `support.h` headers were fully read and matched to selected implementations and callers; no new finding was established, and existing menu findings remain. Graphics/Desktop body coverage is **552,591/590,053 C/header code lines (93.6%)**; its broader tracked source-line measure is **3,105,063/3,225,764 (96.3%)**, without a reconciled file-count denominator. The combined tracker-status proxy is **6,647/7,096 classified paths (93.7%)** and **1,494,607/1,679,485 C/header code lines (89.0%)**, leaving 449 classified paths and 184,878 classified code lines without Full/Complete status, plus 167 ledger paths not classified by `cloc`. These are body/path measures only; caller, configuration, platform and runtime closure remains open. Exec/Kernel and Other Drivers are unchanged. Source-only; no build or GUI operation was performed.
+
+
+## Coverage status refresh — 2026-11-30 (MUI built-in class header)
+
+The full `workbench/libs/muimaster/support_classes.h` descriptor and registry macros were reconciled with the selected AROS build flags and callers. Rechecking the built-in class counter found undefined C pointer arithmetic in its `char *` representation; this is folded into existing GD9650, with compiler-dependent impact qualified. Graphics/Desktop body coverage is **552,827/590,289 C/header code lines (93.6%)**; its broader tracked source-line measure is **3,105,362/3,226,063 (96.3%)**, without a reconciled file-count denominator. The combined tracker-status proxy is **6,648/7,097 classified paths (93.7%)** and **1,494,843/1,679,721 C/header code lines (89.0%)**, leaving 449 classified paths and 184,878 classified code lines without Full/Complete status, plus 167 ledger paths not classified by `cloc`. These are source-body/path measures only; caller, configuration, platform and runtime closure remains open. Exec/Kernel and Other Drivers are unchanged. Source-only; no class operation or build was performed.
