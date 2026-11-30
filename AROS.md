@@ -21657,6 +21657,8 @@ After completing the local Virtgroup public-header, implementation, history and 
 **[GD15528](AROS-graphics-desktop.md#gd15528-mui-custom-prop-renderer-shifts-signed-pixel-components)** — MUI custom Prop ARGB packing left-shifts promoted signed channels out of range; undefined behavior on affected pixels/configurations, with visible output effects compiler-dependent. Conditional custom Prop bitmap path; source-only.
 **[GD15529](AROS-graphics-desktop.md#gd15529-window-event-handler-registration-flag-is-never-maintained)** — MUI Window add/remove methods never update the public `MUI_EHF_ISENABLED` flag. A client retrying Add based on the stale clear bit can self-link the sole registered node, making the post-add `ChangeEvents()` walk loop indefinitely. Conditional on clients relying on the documented flag; no in-tree reader found. Source-only.
 
+**[GD15530](AROS-graphics-desktop.md#gd15530-window-event-handler-active-flag-is-never-maintained)** — MUI Window never updates the documented `MUI_EHF_ISACTIVE` bit when handler registration or active/default-object state changes. Conditional on clients reading the public state flag; no in-tree reader found. Source-only.
+
 **[OD2254](AROS-other-drivers.md#od2254)** — LinuxInput retries an openable event node forever and leaks descriptors when its capability ioctl fails. Conditional; variant-less hosted Linux target. Source-only.
 
 **[OD2256](AROS-other-drivers.md#od2256)** — LinuxInput dereferences a NULL event-handler record if allocation fails during event enumeration. Conditional; variant-less hosted Linux target. Source-only.
