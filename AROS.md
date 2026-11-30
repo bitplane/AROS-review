@@ -14803,6 +14803,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 **[OD11852](AROS-other-drivers.md#od11852-pcipc-drops-acpi-interrupt-link-routes)** — PCIPC drops ACPI `_PRT` entries that route INTx through a link device, so it cannot update a stale PCI interrupt line from the link resource. Conditional on link-based routing and firmware line state; source-only.
 
 **[OD11853](AROS-other-drivers.md#od11853-wingdi-display-dc-leak) — WinGDI leaks its `CreateDC()` handle when superclass instance allocation fails, then ignores the display-registration failure.** Conditional on the display-registration path, which current startup reaches only after GD6317 is fixed or through another caller; source-only.
+**[OD11854](AROS-other-drivers.md#od11854-lowlevel-rejects-the-documented-null-tag-list-no-op) — LowLevel returns FALSE for a valid-port `SetJoyPortAttrsA()` call with a NULL list, contrary to the documented successful no-op. External API caller; source-only.**
 
 **[OD2417](AROS-other-drivers.md#od2417-pcipc-discards-acpi-pci-segment)** — PCIPC discards each host bridge’s ACPI segment and bus-range scope, scans BDFs without segment identity, and selects MCFG ECAM mappings by bus range alone. Conditional on a multi-segment ACPI system; source-only.
 
