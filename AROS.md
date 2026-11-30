@@ -20878,7 +20878,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD9581](AROS-graphics-desktop.md#gd9581) — Confirming a system-pen choice in Poppen rewrites it as an invalid MUI pen spec.**
 **[GD9582](AROS-graphics-desktop.md#gd9582) — Balance can lose valid sibling weight during redistribution when a computed per-child weight exceeds signed WORD range.**
 **[GD9583](AROS-graphics-desktop.md#gd9583) — Changing a Radio's active index updates the row Groups but leaves the nested radio images in their previous selected states.**
-**[GD9584](AROS-graphics-desktop.md#gd9584) — Boopsi reports `MUIA_Boopsi_Object` through the generic getter path instead of returning it directly.**
+**[GD9584](AROS-graphics-desktop.md#gd9584) — Boopsi does not return its own public gettable attributes; its object getter also falls through to the nested-gadget/superclass path.**
 **[GD9585](AROS-graphics-desktop.md#gd9585) — Boopsi ignores failure to clone the wrapped gadget's constructor tags and later creates it without its configuration.**
 **[GD9586](AROS-graphics-desktop.md#gd9586) — Floattext can loop forever when a paragraph produces no fitted characters.**
 **[GD9587](AROS-graphics-desktop.md#gd9587) — Floattext leaves its typesetting guard set after buffer-allocation failure.**
