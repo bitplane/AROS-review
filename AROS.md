@@ -19967,7 +19967,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 
 ## Graphics/Desktop findings with explicit indexed summaries (2026-11-26)
 
-**[GD77](AROS-graphics-desktop.md#gd77) — `BitMapScale()` and `cgfx` `ScalePixelArray()` hide generic HIDD scaler scratch-allocation failures.** Source-only; see the detailed finding and coverage ledger.
+**[GD77](AROS-graphics-desktop.md#gd77) — `BitMapScale()` and `cgfx` `ScalePixelArray()` hide scaler scratch-allocation failures; selected icon layout can also replace a transparency mask with an all-zero mask, making the resized image fully transparent.** Source-only; see the detailed finding and coverage ledger.
 **[GD490](AROS-graphics-desktop.md#gd490) — MUIScreen leaks its preallocated task and stack when AddTask fails.** Source-only; see the detailed finding and coverage ledger.
 **[GD2663](AROS-graphics-desktop.md#gd2663) — The public `ReadPixelArray8()` declaration truncates its pixel-count result.** Source-only; see the detailed finding and coverage ledger.
 **[GD2701](AROS-graphics-desktop.md#gd2701) — ASL multiselect can return success with a partial selected-file list after a name allocation fails.** Source-only; see the detailed finding and coverage ledger.
