@@ -28855,3 +28855,39 @@ Fourteen separately built `test-zune` programs assign `OpenLibrary("muimaster.li
 **Trigger and consequence:** keep the explicit graph test running with its Graph class available for about 4,294,969 one-second samples (roughly 49.7 days). Its sample phase jumps and the displayed test waveform is discontinuous. Widen the multiplication before multiplying or advance a bounded phase accumulator instead. **Affected configuration:** the standalone `graph` source in the explicit developer `test-zune` target; the Graph class itself is an explicit optional module whose parent aggregate edge is commented (`workbench/classes/zune/graph/mmakefile.src:7-12`), so no default test or product-image inclusion is claimed. **Confidence:** high for the 32-bit arithmetic and sample discontinuity; the timer/callback chain was source-traced, but no 49-day run, graph, or build was exercised. Source-only.
 
 **Coverage:** [Zune developer test-program body status](AROS-graphics-desktop-coverage.md#zune-test-program-body-status-2026-11-30).
+
+<a id="gd15510"></a>
+## GD15510 — Zune dynamic-list test leaks every heap-allocated row
+
+The `dynlist` test allocates a four-pointer row and duplicates three input strings in `AddFunc()` (`developer/debug/test/Zune/dynlist.c:41-51`). Its `ListObject` specifies only a display hook, format, and title; it has no `MUIA_List_DestructHook` or construct hook (`:89-93`). With no destruct hook, the List class's destructor method returns without freeing caller data (`workbench/libs/muimaster/classes/list.c:3093-3110`). Both removing a row and disposing the list invoke that method and free only the internal ListEntry node (`list.c:1365-1390,2581-2588`). Thus every allocated row and its strings remain allocated after Remove or application exit. The Grow callback also replaces all three owned string pointers with literals without freeing the former strings (`dynlist.c:56-68`). In addition, AddFunc ignores `MUIM_List_InsertSingle`'s result; if list insertion fails, the caller's allocated row is not adopted or freed (`dynlist.c:51`; `list.c:2882-2916,3013-3017`).
+
+**Trigger and consequence:** use the explicit `dynlist` test, add rows, then remove them, grow rows, or exit. Heap use grows with the number of rows and Grow operations; repeated interaction can consume memory. Provide a matching destruct hook for the row and its owned strings, preserve/free replaced values correctly, and release the row if insertion fails. **Affected configuration:** standalone `developer/debug/test/Zune/dynlist.c` under `test-zune`; the aggregate dependency is commented out (`developer/debug/test/mmakefile.src:14-21`). This source also has the independent missing `MUIMasterBase` definition recorded in GD15506, so its current standalone link is not claimed to succeed. **Confidence:** high for the allocations, missing ownership hooks, and List teardown behavior; no GUI, allocation failure, or build was run. Source-only.
+
+**Coverage:** [Zune developer test-program body status](AROS-graphics-desktop-coverage.md#zune-test-program-body-status-2026-11-30).
+
+<a id="gd15511"></a>
+## GD15511 — Dynamic-list Add callback dereferences a failed row allocation
+
+`AddFunc()` allocates the row pointer array with `malloc()` and immediately writes its first three entries without checking the result (`developer/debug/test/Zune/dynlist.c:41-50`). The callback is invoked by the Add button notification (`:116-118`). If the allocation returns NULL, `item[0]` writes through a null pointer before the callback can return. The subsequent `strdup()` results are also unchecked, but no separate consequence from those null entries is claimed here.
+
+**Trigger and consequence:** press Add when the row-array allocation fails under memory pressure. The test process faults instead of reporting or handling the allocation failure. Check the allocation before writing and unwind any successful string copies on later failures. **Affected configuration:** standalone `dynlist` developer test only; its current target also has the independent MUI-base link issue GD15506, and no successful build/run is claimed. **Confidence:** high for the unchecked allocation and immediate writes; no allocation failure was induced. Source-only.
+
+**Coverage:** [Zune developer test-program body status](AROS-graphics-desktop-coverage.md#zune-test-program-body-status-2026-11-30).
+
+<a id="gd15512"></a>
+## GD15512 — ListInsertActive test busy-loops if application construction fails
+
+The test initializes `sigs` to zero, constructs an application, then enters its event loop without checking whether `app` is NULL (`developer/debug/test/Zune/listinsertactive.c:44-46,83-99`). The loop exits only when `DoMethod(app, MUIM_Application_NewInput, &sigs)` returns `MUIV_Application_ReturnID_Quit` (`:99`). AROS `DoMethod()` explicitly returns zero for a NULL object (`compiler/alib/domethod.c:64-75`), so failed application construction leaves the loop condition true. With no application to produce signals, `sigs` remains zero and the loop never calls `Wait()` (`listinsertactive.c:101-112`); the process repeatedly calls `DoMethod(NULL, ...)` and consumes CPU.
+
+**Trigger and consequence:** run the explicit ListInsertActive test when `ApplicationObject()` returns NULL, such as after an allocation failure. The program fails to exit and busy-loops. Check `app` before setup/event processing and return an error after appropriate cleanup. **Affected configuration:** standalone `developer/debug/test/Zune/listinsertactive.c`; the aggregate test dependency is commented out (`developer/debug/test/mmakefile.src:14-21`). This source also has the separate missing MUI-base definition in GD15506, so a working standalone link is not claimed. **Confidence:** high for the null return and zero-signal loop; no app failure or runtime loop was induced. Source-only.
+
+**Coverage:** [Zune developer test-program body status](AROS-graphics-desktop-coverage.md#zune-test-program-body-status-2026-11-30).
+
+<a id="gd15513"></a>
+## GD15513 — MUI4 test exits successfully when its application cannot be created
+
+`init_gui()` only installs notifications when `app` is non-NULL, but it returns no status (`developer/debug/test/Zune/mui4test.c:24-57`). `main()` then unconditionally calls `DoMethod(app, MUIM_Application_Execute)`, calls `deinit_gui()`, and returns zero (`:59-69`). On a NULL app, AROS `DoMethod()` returns zero (`compiler/alib/domethod.c:64-75`); the later `set()` with a NULL window is rejected by `SetAttrsA()` (`rom/intuition/setattrsa.c:59-67`) and `MUI_DisposeObject(NULL)` is explicitly a no-op (`workbench/libs/muimaster/mui_disposeobject.c:26-45`). The program therefore exits with success even though the GUI was never initialized.
+
+**Trigger and consequence:** run the explicit MUI4 test when `ApplicationObject()` fails. The test silently reports process success and cannot distinguish that failed setup from a successful execution. Propagate initialization failure from `init_gui()` and return a nonzero status. **Affected configuration:** standalone `developer/debug/test/Zune/mui4test.c`; the aggregate test dependency is commented out (`developer/debug/test/mmakefile.src:14-21`). Its source also has the separate missing MUI-base definition in GD15506; no successful link is claimed. **Confidence:** high for the NULL control flow and zero exit status; no app-construction failure or build was induced. Source-only.
+
+**Coverage:** [Zune developer test-program body status](AROS-graphics-desktop-coverage.md#zune-test-program-body-status-2026-11-30).
