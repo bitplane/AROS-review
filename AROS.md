@@ -21824,3 +21824,5 @@ The full selected installed `customclasses.h` helper header was read; all dispat
 **[EK11167](AROS-exec-kernel.md#ek11167)** — ReadMMUConfig truncates an existing ENV config before opening ENVARC and checking CPU/MMU support. Standalone legacy 68k tool; source-only.
 **[EK11168](AROS-exec-kernel.md#ek11168)** — ReadMMUConfig ignores output write/close errors, and VMM accepts an empty config. Conditional on filesystem write failure and later startup; standalone legacy 68k tool; source-only.
 **[EK11169](AROS-exec-kernel.md#ek11169)** — ReadMMUConfig drops valid multi-page aliases to one physical page. Conditional on such an MMU mapping; standalone legacy 68k tool; source-only.
+
+**[EK11170](AROS-exec-kernel.md#ek11170)** — VMMStat formats unsigned statistics with signed `%ld` conversions. Conditional on an accumulated counter exceeding `LONG_MAX`; standalone legacy VMM tool; source-only.

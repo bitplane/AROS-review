@@ -19605,3 +19605,11 @@ VMM `ReadMMUConfig` full-body, output-path and range-parser pass (EK11166-EK1116
 | Reviewed legacy VMM path | Physical lines | `cloc 2.06` C lines | Review status |
 |---|---:|---:|---|
 | `workbench/system/VMM/tools/ReadMMUConfig.c` | 257 | 198 | Full body; direct SAS/C and GCC legacy target traced; EK11166-EK11169; no AROS MetaMake target. |
+
+
+<a id="vmm-legacy-vmmstat-pass-ek11170"></a>
+VMM legacy `VMMStat` full-body and message-caller pass (EK11170 added; 2026-12-01; one direct legacy utility source, 66 physical / 56 `cloc 2.06` C lines): read the complete `workbench/system/VMM/tools/VMMStat.c` body and traced both direct tool makefiles' `VMMStat` target. Compared allocation/cleanup, `FindPort()` under `Forbid()`, `VMCMD_AskStat`, the `ReplySignal` handshake, `FillStat()` field assignments, and manager ownership/signalling (`shared_defs.h:179-202`; `VM_Manager.c:203-225,325-328,373-384`). The response message remains allocated by the caller when its nonzero signal is set, and the caller frees it after reading the fields; no separate message-lifetime defect was found. Added EK11170 because the `ULONG` statistics are passed to signed `%ld` conversions, with the accumulated fault/read/write counts able to exceed `LONG_MAX`. Reconciled `Wait(1L << ReplySignal)` with EK8800: valid automatic signal bit 31 reaches the existing signed-shift issue on a 32-bit-`long` legacy compiler; this is an additional legacy caller, not a separate root cause. The tool is a direct legacy target and has no AROS MetaMake selection, so it does not change AROS area percentages. This closes only `VMMStat.c`; remaining legacy tool bodies are pending. No signal, message, counter, utility, or build was exercised; source-only.
+
+| Reviewed legacy VMM path | Physical lines | `cloc 2.06` C lines | Review status |
+|---|---:|---:|---|
+| `workbench/system/VMM/tools/VMMStat.c` | 66 | 56 | Full body; manager message and signal caller traced; EK11170; EK8800 bit-31 caller noted; no AROS MetaMake target. |
