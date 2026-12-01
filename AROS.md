@@ -21819,3 +21819,8 @@ The full selected installed `customclasses.h` helper header was read; all dispat
 **[EK11163](AROS-exec-kernel.md#ek11163)** — The legacy VMM `strncpy()` does not NUL-pad the remainder of a short fixed-width copy. Only clients that build/link the standalone `libansi.a`; source-only.
 **[EK11164](AROS-exec-kernel.md#ek11164)** — Legacy VMM string comparisons/searches mis-handle high-bit bytes when plain `char` is signed. Only clients that build/link `libansi.a` with signed plain `char`; source-only.
 **[EK11165](AROS-exec-kernel.md#ek11165)** — Legacy VMM string helpers narrow large `size_t` extents to `int`. Only clients that build/link the standalone `libansi.a` and handle objects above `INT_MAX`; source-only.
+
+**[EK11166](AROS-exec-kernel.md#ek11166)** — VMM misparses uppercase hexadecimal digits in manually edited MMU config entries. Conditional on uppercase A–F input; classic 68k VMM; source-only.
+**[EK11167](AROS-exec-kernel.md#ek11167)** — ReadMMUConfig truncates an existing ENV config before opening ENVARC and checking CPU/MMU support. Standalone legacy 68k tool; source-only.
+**[EK11168](AROS-exec-kernel.md#ek11168)** — ReadMMUConfig ignores output write/close errors, and VMM accepts an empty config. Conditional on filesystem write failure and later startup; standalone legacy 68k tool; source-only.
+**[EK11169](AROS-exec-kernel.md#ek11169)** — ReadMMUConfig drops valid multi-page aliases to one physical page. Conditional on such an MMU mapping; standalone legacy 68k tool; source-only.

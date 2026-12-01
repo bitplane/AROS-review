@@ -19597,3 +19597,11 @@ VMM legacy `libansi.a` string-helper full-body pass (EK11161-EK11165 added; 2026
 | Selected legacy target source | Physical lines | `cloc 2.06` C code lines | Review status |
 |---|---:|---:|---|
 | `workbench/system/VMM/lib/string.c` | 143 | 90 | Full body; five conditional string-contract findings EK11161-EK11165; no checked-in archive consumer. |
+
+
+<a id="vmm-readmmuconfig-and-range-parser-pass-ek11166-ek11169"></a>
+VMM `ReadMMUConfig` full-body, output-path and range-parser pass (EK11166-EK11169 added; 2026-12-01; one direct legacy utility source, 257 physical / 198 `cloc 2.06` C lines): read the complete `workbench/system/VMM/tools/ReadMMUConfig.c` body in source order, traced `ReadMMUConfig` to both direct legacy tool makefiles (each lists it as a target and links the four processor descriptor objects), and confirmed the tool has no AROS MetaMake selection. Reconciled its argument handling, processor/page-size selection, 32-bit address-space walk, descriptor attribute grouping, region filtering, output paths and return/close behavior with the processor assembly helpers and VMM's `BuildMemRangeList()`, `StrToHex()`, `FindMemRange()`, `MarkAddress()` and startup configuration handling. Added EK11167 for truncating the active ENV file before opening ENVARC or validating MMU support; EK11168 for ignored `fprintf()`/`fclose()` failures and VMM's acceptance of an empty config; EK11169 for dropping multi-virtual-page aliases to one physical page. Rechecked the already-selected VMM `StrToHex()` helper and added EK11166 for its incorrect uppercase A–F conversion, with trigger grounded by the guide's explicit manual-edit instruction. The output generator itself uses lowercase `%lx`, so that parser issue is limited to uppercase manual/external config input. These legacy utility findings are not included in AROS MetaMake line percentages. This closes only `ReadMMUConfig.c`; the other selected legacy tools and their caller paths remain pending. No utility, MMU state, file, filesystem error, build, or runtime behavior was exercised; source-only.
+
+| Reviewed legacy VMM path | Physical lines | `cloc 2.06` C lines | Review status |
+|---|---:|---:|---|
+| `workbench/system/VMM/tools/ReadMMUConfig.c` | 257 | 198 | Full body; direct SAS/C and GCC legacy target traced; EK11166-EK11169; no AROS MetaMake target. |
