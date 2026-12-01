@@ -21917,3 +21917,5 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 ## Exec/Kernel finding added — 2026-12-02
 
 **[EK11183](AROS-exec-kernel.md#ek11183)** — SMP-Sem counts task-creation failures as INVALID but exits `RETURN_OK` unless a phase reports FAIL, so a semaphore check can be skipped while the test process reports success. Scoped to the explicit `test-smp-sem` target; source-only, no test or build was run.
+
+**[EK11184](AROS-exec-kernel.md#ek11184)** — If SMP-Sem cannot allocate its requested worker affinity mask, it creates workers without an affinity tag; from a one-CPU-affined caller they all inherit that CPU, and the test does not check placement before reporting success. Conditional on the explicit `test-smp-sem` target, mask allocation failure, and caller affinity; source-only.
