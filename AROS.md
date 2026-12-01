@@ -8,6 +8,8 @@
 
 **[EK11151](AROS-exec-kernel.md#ek11151)** — ARM/AArch64 SMP CPU-load sampling can double-count an idle slice during a task switch, producing an incorrect load sample; conditional on a query overlapping a remote idle-core transition. Source-only.
 **[EK11152](AROS-exec-kernel.md#ek11152)** — ExecSMP LDDemon can self-deadlock under its LibList write lock when the optional BT Serial class expunge hook reopens Bluetooth. Requires non-NULL SPP registration and the two-pass expunge sequence; source-only.
+**[EK11157](AROS-exec-kernel.md#ek11157)** — TLSF aligned allocation can omit a trailing free block from its free-byte count, making `AvailMem()` underreport and allowing memory-header filters to skip a fitting block. Conditional on a positive alignment suffix; optional VMM path; source-only.
+**[EK11158](AROS-exec-kernel.md#ek11158)** — A shifted TLSF aligned allocation can retain a stale free flag in its interior header; freeing that valid pointer then reaches the allocator’s fatal corruption trap. Conditional on prior payload contents and a non-clearing aligned request; source-only.
 
 **[EK11150](AROS-exec-kernel.md#ek11150)** — Identify's numeric API reports FPU/MMU absent on x86-64 and PowerPC absent on PPC builds, despite the architecture and public result codes; conditional on explicit `identify.library` builds and numeric queries. Source-only.
 
