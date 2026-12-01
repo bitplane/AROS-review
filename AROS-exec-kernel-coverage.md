@@ -19656,3 +19656,10 @@ VMM public statistics API header and internal message-ABI cross-check (no new EK
 | Reviewed legacy VMM path | Physical lines | `cloc 2.06` C/header code lines | Review status |
 |---|---:|---:|---|
 | `workbench/system/VMM/include/VMM_Stat.h` | 105 | 38 | Full public declarations/example; private ABI and both checked-in consumers reconciled; EK8800 example caller noted; no standalone AROS target. |
+
+<a id="vmm-convvmmcfg-pass-ek11176-ek11177"></a>
+VMM legacy `ConvVMMCfg` full-body, parser-caller and file-replacement pass (EK11176-EK11177 added; 2026-12-01; one direct legacy utility source, 417 physical / 278 `cloc 2.06` C lines): read all of `workbench/system/VMM/tools/ConvVMMCfg.c`, both direct tools makefile targets, its documented replacement purpose, the shared config and old task-entry layouts, and the old MUI config producer's field lengths. The line parser's normal field copies fit the larger input line buffer for generated legacy GUI values; no additional bounded-input issue was promoted from edited/corrupt files. Added EK11176 for unchecked short/failed writes and seek followed by deleting the source and renaming the temporary file without checking replacement outcomes, and EK11177 for the unconditional aggregate success message after both `Convert()` calls can fail. These findings apply only to the standalone legacy tool; it is not selected by AROS MetaMake and adds no AROS area percentage. No conversion, write failure, rename failure, or build was exercised; source-only.
+
+| Reviewed legacy VMM path | Physical lines | `cloc 2.06` C lines | Review status |
+|---|---:|---:|---|
+| `workbench/system/VMM/tools/ConvVMMCfg.c` | 417 | 278 | Full body; direct makefile and legacy config producer/layout checked; EK11176-EK11177; no AROS MetaMake target. |

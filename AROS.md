@@ -21835,3 +21835,5 @@ The full selected installed `customclasses.h` helper header was read; all dispat
 **[EK11173](AROS-exec-kernel.md#ek11173)** — ShowPageSize can report 4K usable on enabled 68030/68851 systems using 8K pages. Standalone legacy tool; source-only.
 **[EK11174](AROS-exec-kernel.md#ek11174)** — ShowPageSize tests the 68851 probe function address instead of calling it, then reads MMU state on 68020. Standalone legacy tool; source-only.
 **[EK11175](AROS-exec-kernel.md#ek11175)** — The legacy GNU makefile's `ShowPagesize` aggregate target does not match its `ShowPageSize` recipe. Source-only.
+**[EK11176](AROS-exec-kernel.md#ek11176)** — ConvVMMCfg can delete the old configuration after an incomplete or failed replacement. Conditional on filesystem write/seek/replacement failure; standalone legacy utility; source-only.
+**[EK11177](AROS-exec-kernel.md#ek11177)** — ConvVMMCfg prints that conversion succeeded even when both input conversions failed. Standalone legacy utility; source-only.
