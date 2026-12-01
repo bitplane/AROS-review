@@ -1,6 +1,6 @@
-**[GD15541](AROS-graphics-desktop.md#gd15541-legacy-listtree-active-setter-dereferences-null)** — Setting legacy `MUIA_Listtree_Active` to zero dereferences the no-active-node value instead of clearing it. Explicit Listtree target; no maintained in-tree caller found; source-only.
+**[GD15541](AROS-graphics-desktop.md#gd15541-legacy-listtree-cannot-clear-active-node-with-null)** — Setting legacy `MUIA_Listtree_Active` to zero dereferences the no-active-node value instead of clearing it. Explicit Listtree target; no maintained in-tree caller found; source-only.
 
-**[GD15540](AROS-graphics-desktop.md#gd15540-legacy-listtree-active-getter-returns-a-backing-class-node-pointer)** — Legacy `MUIA_Listtree_Active` get returns the backing NListtree node rather than the public Listtree wrapper. Explicit target; no maintained in-tree caller found; source-only.
+**[GD15540](AROS-graphics-desktop.md#gd15540-legacy-listtree-active-get-returns-backing-node-pointer)** — Legacy `MUIA_Listtree_Active` get returns the backing NListtree node rather than the public Listtree wrapper. Explicit target; no maintained in-tree caller found; source-only.
 
 **[GD15539](AROS-graphics-desktop.md#gd15539-legacy-listtree-constructor-overruns-fixed-tag-arrays)** — Twenty or more repeated recognized constructor tags can overrun Listtree's fixed local tag arrays. Explicit target; no maintained in-tree caller found; source-only.
 
