@@ -24625,8 +24625,8 @@ MUI PanelGroup, pen, pixmap and Popasl headers (2026-11-24; ten conditional clas
 
 | Source path | Physical lines | `cloc 2.06` code lines | Selection/review note |
 |---|---:|---:|---|
-| `workbench/libs/muimaster/classes/panelgroup.h` | 58 | 36 | Conditional class public methods/attributes checked against implementation/config. |
-| `workbench/libs/muimaster/classes/panelgroup_private.h` | 56 | 36 | Conditional panel tracking/runtime state and internal messages checked against implementation. |
+| `workbench/libs/muimaster/classes/panelgroup.h` | 58 | 36 | Full pinned public header read; all five attributes, five method IDs, four public message layouts, state values and descriptor matched to PanelGroup handlers, config and dispatcher. Default manifest selects the built-in class; optional module recipe checked. Existing GD9509-GD9511 remain; no additional declaration mismatch established. |
+| `workbench/libs/muimaster/classes/panelgroup_private.h` | 56 | 36 | Full pinned private header read; tracking list/node, expanded-panel state, layout flags and drag/drop fields matched to constructor, scan/add/remove, collapse/expand and drag paths. Internal AddPanel/RemovePanel message IDs/layouts match config and dispatcher. |
 | `workbench/libs/muimaster/classes/penadjust.h` | 25 | 10 | Conditional Spec/PSIMode API checked against handlers. |
 | `workbench/libs/muimaster/classes/penadjust_private.h` | 14 | 11 | Conditional pen specs and child objects checked against implementation fields. |
 | `workbench/libs/muimaster/classes/pendisplay.h` | 53 | 34 | Conditional methods/message layouts and attributes checked against dispatcher/body. |
@@ -26910,3 +26910,5 @@ MUI Menuitem/Menu/Menustrip header completion (2026-12-01; 36 `cloc 2.06` C/head
 MUI Numeric public-header completion (2026-12-01; 70 `cloc 2.06` C/header code lines newly credited): reread the pinned header and matched every public method/message layout and attribute to the selected implementation. Existing wide-range findings GD9447-GD9449 remain; no separate declaration defect established. No method call, GUI operation or build was run.
 
 MUI Notify public/internal header completion (2026-12-01; 180 `cloc 2.06` C/header code lines newly credited): read all 225 pinned physical lines and matched the `MUI_NotifyData` fields, custom and MUI method IDs/message layouts, notify trigger/destination sentinels, and public attribute access/type comments against `notify.c` and subclass handling. Methods intentionally stubbed or overridden for children remain consistent with the base-class design. GD15413 remains unchanged; no additional interface defect established. No notification, object or GUI operation and no build were run.
+
+MUI PanelGroup public/private header completion (2026-12-01; 72 `cloc 2.06` C/header code lines newly credited): reconciled the public API, all private fields and internal method messages with the configured superclass, method list, dispatcher and selected built-in/optional-module recipes. Existing GD9509-GD9511 remain unchanged; no additional header defect established. No panel action, drag, GUI behavior or build was exercised.
