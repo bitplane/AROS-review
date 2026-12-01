@@ -21913,3 +21913,7 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 **[OD2645](AROS-other-drivers.md#od2645)** — Optional UIKit startup ignores a failed `AddDisplayDriver()` result after pinning its library open count, leaving the HIDD initialized without an installed display. Conditional on registration failure; source-only.
 **[OD2646](AROS-other-drivers.md#od2646)** — UIKit creates and shows a native window before superclass object construction; if that construction fails, no HIDD owns or closes the retained window. Conditional on the optional iOS HIDD and a construction failure; source-only.
 **[OD2794](AROS-other-drivers.md#od2794)** — Optional UIKit `ShowViewPorts()` returns success without drawing; graphics.library then skips its display fallback, leaving loaded viewports blank or stale. Source-only.
+
+## Exec/Kernel finding added — 2026-12-02
+
+**[EK11183](AROS-exec-kernel.md#ek11183)** — SMP-Sem counts task-creation failures as INVALID but exits `RETURN_OK` unless a phase reports FAIL, so a semaphore check can be skipped while the test process reports success. Scoped to the explicit `test-smp-sem` target; source-only, no test or build was run.
