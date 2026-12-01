@@ -21725,7 +21725,7 @@ After completing the local Virtgroup public-header, implementation, history and 
 
 **[OD9459](AROS-other-drivers.md#od9459) — RP1 DesignWare I²C initialization ignores failure to clear ENABLE and continues programming the controller. External effect depends on a controller that remains enabled; optional module; source-only.**
 
-**[OD2884](AROS-other-drivers.md#od2884) — RP1 PCI initialization can report success after PCI-root creation or hardware-driver registration fails; if MSI setup succeeded, its vectors/routes remain reserved without the xHCI driver. Conditional on RP1 discovery and registration failure; source-only.**
+**[OD2884](AROS-other-drivers.md#od2884) — PCI backends can report successful initialization after legacy hardware-driver registration fails because the void wrapper discards `HW_AddDriver()` status; this affects the audited Sam440, Efika, PCIPC, BCM2711/2712, Mediator, Prometheus, Linux PCI, PCI-DT, and RP1 callers. RP1 additionally retains MSI vectors/routes without its xHCI driver. Conditional on backend load and registration failure; source-only.**
 
 
 **[OD9848](AROS-other-drivers.md#od9848) — `DMAAllocChannel(0)` does not try free full channels after every available lite channel fails reset. SDHOST initialization and Raspberry Pi PWM/pre-BCM2712 HDMI audio allocation can fail despite a usable full channel. The DMA resource is selected in the ARM32/AArch64 Raspberry Pi package graphs; trigger is conditional on channel state. Source-only.**
