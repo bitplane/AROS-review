@@ -1,3 +1,5 @@
+**[GD15537](AROS-graphics-desktop.md#gd15537-short-image-spec-prefix-overread)** — MUI advances past a one-character `"5"` image spec and `StrDup()` scans for a filename terminator out of bounds; requires malformed external image-spec input. Source-only.
+
 **[GD15536](AROS-graphics-desktop.md#gd15536-image-ignores-invalid-mui-pen-setup)** — MUI Image and String ignore failed PenSpec setup and draw with pen 0; conditional on invalid image input or an invalid String preference, including `m-1` from the GD9581 Preferences path. Source-only.
 
 **[GD15535](AROS-graphics-desktop.md#gd15535)** — A malformed RGB image pen spec with two components can make MUI advance past the terminating NUL and call `strtoul()` out of bounds; external or future malformed `MUIA_Image_Spec` input is required. Source-only.
