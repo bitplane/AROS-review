@@ -14651,11 +14651,7 @@ During display-driver handover, `driver_ExpungeBootDisplay()` refuses removal on
 
 <a id="gd9953"></a>
 
-## GD9953
-
-**The graphics copper-list debug test continues after `UCopperListInit()` fails to allocate its instruction buffer.** The test allocates the `UCopList` header and checks that allocation, but ignores the return from `UCopperListInit()` before issuing `CWait()` (`developer/debug/test/graphics/copper.c:85-95`). When the list-header allocation inside `UCopperListInit()` succeeds but its `CopIns` allocation fails, the initializer returns NULL while leaving `ucl->CopList` pointing at the partial header with `CopPtr == NULL` (`rom/graphics/ucopperlistinit.c:68-83`). `CWait()` immediately dereferences `ucl->CopList->CopPtr` and writes the instruction (`rom/graphics/cwait.c:57-60`). The rest of the test similarly proceeds to emit and attach the list.
-
-**Affected configuration and trigger:** the explicitly selected `developer/debug/test/graphics/copper` program (`developer/debug/test/graphics/mmakefile.src`) when its copper instruction-buffer allocation fails after the `UCopList` and `CopList` allocations succeed. **Consequence:** the test dereferences a NULL `CopPtr` instead of reporting initialization failure and releasing the partial list. Check the initializer result and free the partial `CopList`/header before abandoning setup; the library initializer should also leave a safely recoverable state on failure. **Confidence:** high for the allocation sequence, ignored return, and NULL dereference; no allocation failure or test program was run. Source-only; see the [coverage ledger](AROS-graphics-desktop-coverage.md).
+**GD9953 withdrawn as a duplicate of [GD14352](#gd14352).** Both entries describe the optional graphics copper test ignoring `UCopperListInit()` failure and dereferencing the resulting NULL list or instruction cursor. GD14352 is canonical and covers both internal allocation failures; no separate instruction-buffer-only root cause exists. The historical anchor is retained for older ledger references.
 
 
 <a id="gd9954"></a>
