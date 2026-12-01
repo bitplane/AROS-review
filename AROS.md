@@ -21878,3 +21878,4 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 **[OD11874](AROS-other-drivers.md#od11874)** — keyboard.device stops draining after one opener catches up, leaving another opener's already-satisfiable queued read waiting for a later key callback. Conditional on multiple direct opens; source-only.
 
 **[OD11875](AROS-other-drivers.md#od11875)** — Optional iOS UIKit HIDD event task waits on `INTB_VERTB`, but the checked-in iOS/Unix kernel has no periodic VBlank producer. Its native run-loop pump therefore is not reached through this event task; visible event effects remain conditional. Source-only.
+**[OD2785](AROS-other-drivers.md#od2785)** — Failed optional UIKit HIDD startup signals its priority-50 event task but does not join it before generated rollback frees the library base. Conditional on a later graphics.library open failure and a loader task above priority 50 or suppressed switching; source-only.
