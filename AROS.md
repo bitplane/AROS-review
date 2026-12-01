@@ -1,3 +1,5 @@
+**[GD15535](AROS-graphics-desktop.md#gd15535)** — A malformed RGB image pen spec with two components can make MUI advance past the terminating NUL and call `strtoul()` out of bounds; external or future malformed `MUIA_Image_Spec` input is required. Source-only.
+
 **[GD15534](AROS-graphics-desktop.md#gd15534)** — The explicit BOOPSI benchmarks report throughput after test-object creation fails; the method benchmark then counts `DoMethod(NULL, ...)` calls that dispatch nothing. Conditional on allocation failure; developer benchmark target only. Source-only.
 
 **[EK11150](AROS-exec-kernel.md#ek11150)** — Identify's numeric API reports FPU/MMU absent on x86-64 and PowerPC absent on PPC builds, despite the architecture and public result codes; conditional on explicit `identify.library` builds and numeric queries. Source-only.
