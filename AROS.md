@@ -21868,6 +21868,10 @@ The SMP-crypto known-answer test and its runner header are now exact-path entrie
 
 The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/header code lines (93.7%)**, Exec/Kernel **319,774/377,172 (84.8%)**, and Other Drivers **2,228,914/2,259,459 (98.6%)**. Other Drivers has **5,525/5,694 represented paths (97.0%)**. Graphics/Desktop has no reconciled subsystem-wide file denominator. Exec/Kernel's **2,156/2,156 represented paths** describes only its current represented set and is not a complete subsystem denominator. The additive three-area measure is **3,100,716/3,225,843 C/header code lines (96.1%)**, with potential overlap between areas. These are source-body/path coverage proxies, not bug-hunt completeness: caller, configuration, platform, candidate-validation and runtime closure remain open. Source-only; no build or runtime verification.
 
+## Other Drivers ATA startup finding restored — 2026-12-01
+
+**[OD2995](AROS-other-drivers.md#od2995)** — ATA bus-task creation failure leaves `DetectionSem` shared-locked; the later exclusive `ata_BootWait` can block boot. Conditional on task creation failure during selected ATA startup; source-only.
+
 ## Other Drivers ATA DMA finding restored — 2026-12-01
 
 **[OD2996](AROS-other-drivers.md#od2996)** — On 64-bit x86 PCI ATA, failure to allocate a low-address DMA bounce buffer can submit a PRD for address zero instead of the caller's buffer. Conditional on a high-address request and bounce-pool allocation failure; source-only.
