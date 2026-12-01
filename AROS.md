@@ -21868,3 +21868,5 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 **[OD3009](AROS-other-drivers.md#od3009)** — ATA SCSI emulation does not bound fixed responses or sector transfers by `SCSICmd.scsi_Length`; even an eight-byte INQUIRY allocation writes a 36-byte response. Conditional on a short buffer from a non-packet direct-access ATA request; source-only.
 
 **[OD3010](AROS-other-drivers.md#od3010)** — QuickPart's one-byte INQUIRY fallback reaches an ATA SCSI decoder that reads CDB bytes 1, 2 and 4. Conditional on its ATA Identify attempt failing on a non-packet direct-access ATA unit; source-only.
+
+**[OD11871](AROS-other-drivers.md#od11871)** — QuickPart leaves `SCSICmd` autosense fields uninitialized; an ATA probe error can make the SCSI emulator use an indeterminate sense-buffer pointer. Conditional on stack contents selecting autosense; source-only.
