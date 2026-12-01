@@ -1,3 +1,5 @@
+**[GD15536](AROS-graphics-desktop.md#gd15536-image-ignores-invalid-mui-pen-setup)** — MUI Image ignores an out-of-range MUI PenSpec setup failure and draws with pen 0; conditional on a client supplying an invalid image spec such as `2:m8`. Source-only.
+
 **[GD15535](AROS-graphics-desktop.md#gd15535)** — A malformed RGB image pen spec with two components can make MUI advance past the terminating NUL and call `strtoul()` out of bounds; external or future malformed `MUIA_Image_Spec` input is required. Source-only.
 
 **[GD15534](AROS-graphics-desktop.md#gd15534)** — The explicit BOOPSI benchmarks report throughput after test-object creation fails; the method benchmark then counts `DoMethod(NULL, ...)` calls that dispatch nothing. Conditional on allocation failure; developer benchmark target only. Source-only.
