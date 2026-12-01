@@ -14747,7 +14747,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 ## Other Drivers findings reconciled into the index (2026-11-02)
 
-**[OD1390](AROS-other-drivers.md#od1390) — LinuxInput can free a worker task's stack before its failed startup returns.** Conditional on event-buffer allocation failure and the creator resuming before the worker returns; the concurrency case applies to ExecSMP Linux targets. Source-only.
+**[OD1390](AROS-other-drivers.md#od1390) — LinuxInput can free a worker task's stack before its failed startup returns.** Conditional on event-buffer allocation failure and LinuxInput module initialization from a task above the worker's priority 50; no maintained in-tree trigger is established, and Linux does not select ExecSMP. Source-only.
 
 **[OD3509](AROS-other-drivers.md#od3509) — LinuxInput treats a failed Linux/i386 event read as an enormous event batch and walks past its 64-event buffer.** Conditional on a host read error with the optional Linux/i386 HIDD selected; source-only.
 
