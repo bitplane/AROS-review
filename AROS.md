@@ -21844,7 +21844,7 @@ The full selected installed `customclasses.h` helper header was read; all dispat
 **[EK11178](AROS-exec-kernel.md#ek11178)** — RAM handler can return before replying to DOS's startup packet on early initialization failure, leaving the synchronous `RunHandler()` caller blocked in `WaitPort()`. Conditional on starting RAM and a handler-state allocation or DOS-library open failure; source-only.
 **[EK11179](AROS-exec-kernel.md#ek11179)** — PFS3 can wait forever before consuming or replying to DOS's startup packet after handler allocation or required-library failure. Conditional on PFS3 being started; the selected RISC-V OpenSBI module set includes it; source-only.
 **[EK11180](AROS-exec-kernel.md#ek11180)** — SFS can fault or return before replying to DOS's startup packet after state allocation or DOS-library open failure, leaving `RunHandler()` waiting. Conditional on SFS startup; source-only.
-**[EK11181](AROS-exec-kernel.md#ek11181)** — Supervisor-mode `FindMem()` skips the `MemListSpinLock` on SMP; a concurrent `AddMemList()` publication can expose a transiently invalid link on weakly ordered AArch64 SMP. Conditional candidate; maintained concurrent caller not established; source-only.
+**[EK11181](AROS-exec-kernel.md#ek11181)** — Supervisor-mode `FindMem()` skips MemList synchronization on SMP. The package-enabled ARM32 Raspberry Pi SMP VideoCore HIDD publishes a GPU memory header using local interrupt masking only; overlap with a supervisor query on another core is conditional. AArch64 also has a weak-ordering risk for external/future runtime `AddMemList()` callers; no maintained AArch64 runtime caller was found. Source-only.
 
 ## Coverage status refresh — 2026-12-01 (Bluetooth SMP host test)
 
