@@ -1,3 +1,5 @@
+**[GD15542](AROS-graphics-desktop.md#gd15542-levelmeter-label-attribute-is-unimplemented)** — Levelmeter advertises `MUIA_Levelmeter_Label` as set/get but does not retain, return, or render it. Conditional on clients using the configurable Levelmeter class; no maintained in-tree caller found. Source-only.
+
 **[GD15541](AROS-graphics-desktop.md#gd15541-legacy-listtree-cannot-clear-active-node-with-null)** — Setting legacy `MUIA_Listtree_Active` to zero dereferences the no-active-node value instead of clearing it. Explicit Listtree target; no maintained in-tree caller found; source-only.
 
 **[GD15540](AROS-graphics-desktop.md#gd15540-legacy-listtree-active-get-returns-backing-node-pointer)** — Legacy `MUIA_Listtree_Active` get returns the backing NListtree node rather than the public Listtree wrapper. Explicit target; no maintained in-tree caller found; source-only.
