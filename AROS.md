@@ -21826,3 +21826,6 @@ The full selected installed `customclasses.h` helper header was read; all dispat
 **[EK11169](AROS-exec-kernel.md#ek11169)** — ReadMMUConfig drops valid multi-page aliases to one physical page. Conditional on such an MMU mapping; standalone legacy 68k tool; source-only.
 
 **[EK11170](AROS-exec-kernel.md#ek11170)** — VMMStat formats unsigned statistics with signed `%ld` conversions. Conditional on an accumulated counter exceeding `LONG_MAX`; standalone legacy VMM tool; source-only.
+
+**[EK9427](AROS-exec-kernel.md#ek9427)** — A failed usage-list allocation leaves both standalone legacy VMM usage clients waiting without a reply. Conditional on allocation failure with the legacy handler running; source-only.
+**[EK11171](AROS-exec-kernel.md#ek11171)** — VMMUsage `Init()` does not return success after successful initialization, leaving its caller's result undefined. Standalone legacy MUI utility; source-only.
