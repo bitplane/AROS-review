@@ -834,7 +834,7 @@ Strict local source credit is 785 / 785 `cloc 2.06` code lines (100%); the activ
 |---|---:|---|
 | `startup.c` | 61 | Full body read; traced input/display registration and rollback. |
 | `gdi_hostlib.c` | 114 | Full body read; traced all load/failure/expunge paths. Added GD5972. |
-| `wingdi_hiddclass.c` | 568 | Full body read; reviewed display/mode/bitmap creation, list switching, cursor, IRQ and lifecycle methods. OD4004: nested display-construction failure invokes an unmatched-Forbid disposer; OD11853: superclass allocation failure leaks the prior `CreateDC()` handle; OD11876: an `AddDisplayDriver()` error is ignored after the open-count pin. These paths are unreachable in the pinned startup because it exits on GD6317; the source census found no other invocation of the file-local init hook. |
+| `wingdi_hiddclass.c` | 568 | Full body read; reviewed display/mode/bitmap creation, list switching, cursor, IRQ and lifecycle methods. GD6317: the wrong mouse interface aborts startup and leaves the previously registered keyboard driver/IRQ handler behind; OD4004: nested display-construction failure invokes an unmatched-Forbid disposer; OD11853: superclass allocation failure leaks the prior `CreateDC()` handle; OD11876: an `AddDisplayDriver()` error is ignored after the open-count pin. The latter three paths are unreachable in the pinned startup because it exits on GD6317; the source census found no other invocation of the file-local init hook. |
 | `wingdi_bitmapclass.c` | 510 | Full body read; reviewed GDI bitmap creation/teardown, image conversion, drawing, position and redraw paths. |
 | `wingdi_kbdclass.c` | 123 | Full body read; traced key table bounds, IRQ acknowledgment and callback path. |
 | `wingdi_mouseclass.c` | 132 | Full body read; traced button/wheel/motion event conversion and callback path. |
@@ -20790,7 +20790,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD6309](AROS-graphics-desktop.md#gd6309) — HEIC image dimensions are narrowed into 16-bit Picture fields [conditional].**
 **[GD6310](AROS-graphics-desktop.md#gd6310) — HEIC RGBA pixels are not marked as alpha-masked in the Picture header [conditional].**
 **[GD6316](AROS-graphics-desktop.md#gd6316) — VESA and Raspberry Pi framebuffer reset callbacks clear the display without serializing active writers.**
-**[GD6317](AROS-graphics-desktop.md#gd6317) — X11 and WinGDI startup dispatch input methods on the wrong class objects.**
+**[GD6317](AROS-graphics-desktop.md#gd6317) — X11 and WinGDI startup dispatch input methods on the wrong class objects; WinGDI failure rollback also leaves its keyboard IRQ handler registered.**
 **[GD6321](AROS-graphics-desktop.md#gd6321) — VMM memory sliders understate the available limit when a selected memory class totals more than 4 GiB.**
 **[GD6342](AROS-graphics-desktop.md#gd6342) — ScreenMode preview dereferences a failed RastPort allocation.**
 **[GD6343](AROS-graphics-desktop.md#gd6343) — ScreenMode Test leaks its preview RastPort after each successful run.**
