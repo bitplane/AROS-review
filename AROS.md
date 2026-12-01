@@ -21861,6 +21861,10 @@ The SMP-crypto known-answer test and its runner header are now exact-path entrie
 
 The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/header code lines (93.7%)**, Exec/Kernel **319,774/377,172 (84.8%)**, and Other Drivers **2,228,914/2,259,459 (98.6%)**. Other Drivers has **5,525/5,694 represented paths (97.0%)**. Graphics/Desktop has no reconciled subsystem-wide file denominator. Exec/Kernel's **2,156/2,156 represented paths** describes only its current represented set and is not a complete subsystem denominator. The additive three-area measure is **3,100,716/3,225,843 C/header code lines (96.1%)**, with potential overlap between areas. These are source-body/path coverage proxies, not bug-hunt completeness: caller, configuration, platform, candidate-validation and runtime closure remain open. Source-only; no build or runtime verification.
 
-## Other Drivers finding restored — 2026-12-01
+## Other Drivers ATA SCSI findings restored — 2026-12-01
 
-**[OD3009](AROS-other-drivers.md#od3009)** — ATA SCSI emulation does not bound fixed responses or sector transfers by `SCSICmd.scsi_Length`; even an eight-byte INQUIRY allocation writes a 36-byte response. Conditional on a short buffer from a non-packet direct-access ATA request. Source-only.
+**[OD3008](AROS-other-drivers.md#od3008)** — ATA SCSI READ/WRITE(10/12) forwards 32-bit LBAs through an LBA28 command path, so high addresses alias low sectors. Conditional on a large direct-access ATA disk and a request above the 28-bit limit; source-only.
+
+**[OD3009](AROS-other-drivers.md#od3009)** — ATA SCSI emulation does not bound fixed responses or sector transfers by `SCSICmd.scsi_Length`; even an eight-byte INQUIRY allocation writes a 36-byte response. Conditional on a short buffer from a non-packet direct-access ATA request; source-only.
+
+**[OD3010](AROS-other-drivers.md#od3010)** — QuickPart's one-byte INQUIRY fallback reaches an ATA SCSI decoder that reads CDB bytes 1, 2 and 4. Conditional on its ATA Identify attempt failing on a non-packet direct-access ATA unit; source-only.
