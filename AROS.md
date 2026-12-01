@@ -21813,3 +21813,4 @@ The full selected installed `customclasses.h` helper header was read; all dispat
 **[OD11868](AROS-other-drivers.md#od11868)** — Hosted Ethernet and TAP narrow tracked EtherTypes to signed `WORD`, so RX/TX counters miss values with bit 15 set (including IPv6 `0x86dd`) on selected two’s-complement GCC targets. Conditional on tracking and traffic for such a type; Linux hosted targets; source-only.
 
 **[EK11159](AROS-exec-kernel.md#ek11159)** — Linux PPC32 hosted task switches omit AltiVec registers, VSCR, and VRSAVE. Conditional on a buildable PPC32 hosted target and a task using AltiVec; no in-tree AltiVec instruction caller was found. Source-only.
+**[EK11160](AROS-exec-kernel.md#ek11160)** — VMM cleanup frees only half of its 64-bit root table when a size-sensitive standard memory header is selected. Conditional on the optional VMM handler and x86-64 `notlsf`; source-only.
