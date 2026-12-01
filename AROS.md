@@ -14393,7 +14393,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **[OD4035](AROS-other-drivers.md#od4035) — — VMware IRQ teardown frees state used by queued threaded work [conditional]** Source-only.
 
-**[OD4070](AROS-other-drivers.md#od4070) — — eaudio can strand queued allocation requests after AbortIO counter wrap [optional target]** Source-only.
+**[OD4070](AROS-other-drivers.md#od4070) — — eaudio can strand queued allocation requests after AbortIO counter wrap** Source-only.
 
 **[OD4074](AROS-other-drivers.md#od4074) — — EAudio control wrappers share one unsynchronized completion-task slot** Source-only.
 
@@ -18248,7 +18248,7 @@ PSI CLI and application-construction failure recheck (2026-11-08; no new GD or b
 
 **[OD9477](AROS-other-drivers.md#od9477) — Bluetooth GATT CCCD rejection can leave notification-backed reads pending indefinitely.** After a peer rejects CCCD setup, the stack marks the endpoint configured and does not retry or fail queued reads. Conditional on a GATT peer returning an ATT error; optional Bluetooth stack/client path. Source-only.
 
-**[OD9392](AROS-other-drivers.md#od9392) — eaudio can abort a queued write while leaving its request node linked in the unit wait list.** The same intrusive node is posted to the worker port; after it is dequeued, abort cleanup cannot repair the original list. Later queue operations can encounter stale request links. Conditional on aborting a queued `CMD_WRITE`; optional eaudio target. Source-only.
+**[OD9392](AROS-other-drivers.md#od9392) — eaudio can abort a queued write while leaving its request node linked in the unit wait list.** The same intrusive node is posted to the worker port; after it is dequeued, abort cleanup cannot repair the original list. Later queue operations can encounter stale request links. Conditional on aborting a queued `CMD_WRITE`; selected eaudio target for full Workbench builds on i386, x86_64, PPC and ARM. Source-only.
 
 **[OD1005](AROS-other-drivers.md#od1005) — ACPI button HIDD can register successfully after ACPICA rejects its event-handler installation.** The button is counted and exposed without a working callback; conditional on handler installation failure. Optional acpibutton HIDD on i386-PC, x86-64-PC, and OpenSBI. Source-only.
 
@@ -18530,7 +18530,7 @@ The earlier dated Decoration checkpoints above are historical. The later source-
 
 **[GD9444](AROS-graphics-desktop.md#gd9444) — Setting MUIA_String_DisplayPos also moves the edit cursor and clears selection.** The explicitly buildable Zune debug program exposes separate cursor and display sliders, confirming these are distinct controls. No GUI interaction was run. Source-only.
 
-**[OD4070](AROS-other-drivers.md#od4070-eaudio-allocation-abort-counter-wrap) — eaudio can strand queued `ADCMD_ALLOCATE` requests after queued requests are aborted without decrementing the 16-bit waiter count.** With one waiter retained and 65,535 other queued allocations canceled, the count wraps to zero and `ReAllocateUnits()` skips the nonempty list. Conditional on extreme direct-client use of the optional eaudio target; no in-tree reproducer or runtime test. Source-only.
+**[OD4070](AROS-other-drivers.md#od4070-eaudio-allocation-abort-counter-wrap) — eaudio can strand queued `ADCMD_ALLOCATE` requests after queued requests are aborted without decrementing the 16-bit waiter count.** With one waiter retained and 65,535 other queued allocations canceled, the count wraps to zero and `ReAllocateUnits()` skips the nonempty list. Conditional on extreme direct-client use of the eaudio target selected by full Workbench builds on i386, x86_64, PPC and ARM; no in-tree reproducer or runtime test. Source-only.
 
 Graphics HIDD failed-init root ownership correction (GD9626 confirmed; 2026-11-13): the 2026-10-24 GD9393/GD9399 reconciliation and 2026-10-27 GD9399 detail incorrectly concluded `GfxRoot` was a per-library root lost with the freed graphics base, and consequently denied later stale-node traversal. Rechecking `graphics_init.c`, `graphics_driver.c`, `gfx_init.c`, and the HW root/list methods confirms `GfxRoot` is the globally retained `hw.gfx` singleton under permanent `CLID_HW_Root`. On post-registration display/cache failure, `driver_init()` directly disposes the software driver rather than calling `HW_RemoveDriver()`, which leaves its `DriverNode` in the globally reachable list. `HW_EnumDrivers()` passes that stored pointer to callbacks; the selected SysExplorer scan later queries it. The conditional stale-object traversal is GD9626; GD9625 remains limited to unreleased `gfx.hidd`/OOP references and separate allocations. Historical root/node resource-leak wording under GD9399 is superseded. No failure, retry, enumeration, or build was run; source-only.
 
@@ -19067,7 +19067,7 @@ Graphics HIDD failed-init root ownership correction (GD9626 confirmed; 2026-11-1
 
 **[GD15204](AROS-graphics-desktop.md#gd15204--external-imageadjust-entry-can-survive-a-failed-path-copy-and-apply-the-fallback-pattern)** — Imageadjust returns a partial external-list entry when copying its relative path fails; double-click can apply the default pattern instead of the displayed file. Conditional on pool allocation failure; AROS MUI/Popimage path; source-only.
 
-**[OD4074](AROS-other-drivers.md#od4074--eaudio-control-wrappers-share-one-unsynchronized-completion-task-slot)** — EAudio synchronous control wrappers share one unsynchronized waiter task slot; overlapping calls can wake the wrong caller. Conditional on external concurrent clients; optional EAudio target; no in-tree triggering pair found. Source-only.
+**[OD4074](AROS-other-drivers.md#od4074--eaudio-control-wrappers-share-one-unsynchronized-completion-task-slot)** — EAudio synchronous control wrappers share one unsynchronized waiter task slot; overlapping calls can wake the wrong caller. Conditional on external concurrent clients; EAudio is selected by full Workbench builds on i386, x86_64, PPC and ARM; no in-tree triggering pair found. Source-only.
 
 **[OD4472](AROS-other-drivers.md#od4472)** — NVMe returns success from AbortIO without cancelling the in-flight request. Conditional on clients relying on cancellation; no in-tree targeted caller established. Source-only.
 
