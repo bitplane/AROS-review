@@ -245,6 +245,7 @@ Reverse reconciliation found 191 active Exec/Kernel finding sections that were n
 | [EK8851](AROS-exec-kernel.md#ek8851) | DynModule bootstrap leaks its console path and leaves its asynchronous console handle open. |
 | [EK8852](AROS-exec-kernel.md#ek8852) | A missed final bootstrap poll can leave a late DynModule child running without a tracked handle. |
 | [EK8874](AROS-exec-kernel.md#ek8874) | Raspberry Pi boot dereferences empty initrd endpoint properties and accepts short values as complete cells. |
+| [EK8882](AROS-exec-kernel.md#ek8882) | ARM32 Raspberry Pi boot reads short memory and MMIO properties as complete address tuples. |
 | [EK8887](AROS-exec-kernel.md#ek8887) | Concurrent x86-64 PC global mappings can lose newly published page-table branches (conditional mapping failure). |
 | [EK8888](AROS-exec-kernel.md#ek8888) | x86-64 PC `KrnMapGlobal()` retains page-table state when mapping allocation fails (conditional rollback gap). |
 | [EK8889](AROS-exec-kernel.md#ek8889) | x86-64 PC `KrnMapGlobal()` invalidates changed mappings only on the calling CPU (conditional stale-TLB view). |
