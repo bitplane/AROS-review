@@ -21872,3 +21872,7 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 **[OD11871](AROS-other-drivers.md#od11871)** — QuickPart leaves `SCSICmd` autosense fields uninitialized; an ATA probe error can make the SCSI emulator use an indeterminate sense-buffer pointer. Conditional on stack contents selecting autosense; QuickPart is an optional explicit target; source-only.
 
 **[OD11872](AROS-other-drivers.md#od11872)** — PCI ATA aborts otherwise valid large LBA48 DMA requests when their PRD list exceeds the fixed table capacity; the failed request is not retried with a smaller chunk or PIO. Conditional on PCI DMA and LBA48 DMA selection; source-only.
+
+**[OD11873](AROS-other-drivers.md#od11873)** — keyboard.device's queued-read drain can advance its iterator to the pending-list sentinel, then treat that sentinel as an IORequest while clearing the per-open flag. Conditional on a queued request whose writeEvents path returns TRUE; source-only.
+
+**[OD11874](AROS-other-drivers.md#od11874)** — keyboard.device stops draining after one opener catches up, leaving another opener's already-satisfiable queued read waiting for a later key callback. Conditional on multiple direct opens; source-only.
