@@ -21814,3 +21814,8 @@ The full selected installed `customclasses.h` helper header was read; all dispat
 
 **[EK11159](AROS-exec-kernel.md#ek11159)** — Linux PPC32 hosted task switches omit AltiVec registers, VSCR, and VRSAVE. Conditional on a buildable PPC32 hosted target and a task using AltiVec; no in-tree AltiVec instruction caller was found. Source-only.
 **[EK11160](AROS-exec-kernel.md#ek11160)** — VMM cleanup frees only half of its 64-bit root table when a size-sensitive standard memory header is selected. Conditional on the optional VMM handler and x86-64 `notlsf`; source-only.
+**[EK11161](AROS-exec-kernel.md#ek11161)** — The legacy VMM `strchr()` returns `NULL` when searching for the string terminator. Only clients that build/link the standalone `libansi.a`; source-only.
+**[EK11162](AROS-exec-kernel.md#ek11162)** — The legacy VMM `strncmp()` can return nonzero for a zero-length comparison. Only clients that build/link the standalone `libansi.a`; source-only.
+**[EK11163](AROS-exec-kernel.md#ek11163)** — The legacy VMM `strncpy()` does not NUL-pad the remainder of a short fixed-width copy. Only clients that build/link the standalone `libansi.a`; source-only.
+**[EK11164](AROS-exec-kernel.md#ek11164)** — Legacy VMM string comparisons/searches mis-handle high-bit bytes when plain `char` is signed. Only clients that build/link `libansi.a` with signed plain `char`; source-only.
+**[EK11165](AROS-exec-kernel.md#ek11165)** — Legacy VMM string helpers narrow large `size_t` extents to `int`. Only clients that build/link the standalone `libansi.a` and handle objects above `INT_MAX`; source-only.
