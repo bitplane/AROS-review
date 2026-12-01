@@ -21872,6 +21872,10 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 
 **[OD2995](AROS-other-drivers.md#od2995)** — ATA bus-task creation failure leaves `DetectionSem` shared-locked; the later exclusive `ata_BootWait` can block boot. Conditional on task creation failure during selected ATA startup; source-only.
 
+## Other Drivers ATA worker timer finding restored — 2026-12-01
+
+**[OD3681](AROS-other-drivers.md#od3681)** — A failed timer open in the ATA bus worker can dereference a NULL timer request during device setup and prevent `DetectionSem` release, blocking the ATA boot wait. Conditional on a discovered device and worker timer-open failure; source-only.
+
 ## Other Drivers ATA DMA finding restored — 2026-12-01
 
 **[OD2996](AROS-other-drivers.md#od2996)** — On 64-bit x86 PCI ATA, failure to allocate a low-address DMA bounce buffer can submit a PRD for address zero instead of the caller's buffer. Conditional on a high-address request and bounce-pool allocation failure; source-only.
