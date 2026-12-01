@@ -21870,3 +21870,5 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 **[OD3010](AROS-other-drivers.md#od3010)** — QuickPart's one-byte INQUIRY fallback reaches an ATA SCSI decoder that reads CDB bytes 1, 2 and 4. Conditional on its ATA Identify attempt failing on a non-packet direct-access ATA unit; QuickPart is an optional explicit target; source-only.
 
 **[OD11871](AROS-other-drivers.md#od11871)** — QuickPart leaves `SCSICmd` autosense fields uninitialized; an ATA probe error can make the SCSI emulator use an indeterminate sense-buffer pointer. Conditional on stack contents selecting autosense; QuickPart is an optional explicit target; source-only.
+
+**[OD11872](AROS-other-drivers.md#od11872)** — PCI ATA aborts otherwise valid large LBA48 DMA requests when their PRD list exceeds the fixed table capacity; the failed request is not retried with a smaller chunk or PIO. Conditional on PCI DMA and LBA48 DMA selection; source-only.
