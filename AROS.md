@@ -14841,6 +14841,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **[OD11853](AROS-other-drivers.md#od11853-wingdi-display-dc-leak) — WinGDI leaks its `CreateDC()` handle when superclass instance allocation fails, then ignores the display-registration failure.** Conditional on the display-registration path, which current startup reaches only after GD6317 is fixed or through another caller; source-only.
 **[OD11876](AROS-other-drivers.md#od11876-wingdi-ignores-display-registration-error) — WinGDI pins itself as initialized and returns success when `AddDisplayDriver()` fails.** The current startup reaches that call only after GD6317 is fixed or through another caller; source-only.
+**[OD11877](AROS-other-drivers.md#od11877-androidgfx-ignores-display-registration-error) — AndroidGfx pins itself as initialized and returns success when display registration fails.** Conditional on AndroidGfx being enabled and graphics registration failing; source-only.
 **[OD11854](AROS-other-drivers.md#od11854-lowlevel-rejects-the-documented-null-tag-list-no-op) — LowLevel returns FALSE for a valid-port `SetJoyPortAttrsA()` call with a NULL list, contrary to the documented successful no-op. External API caller; source-only.**
 
 **[OD2417](AROS-other-drivers.md#od2417-pcipc-discards-acpi-pci-segment)** — PCIPC discards each host bridge’s ACPI segment and bus-range scope, scans BDFs without segment identity, and selects MCFG ECAM mappings by bus range alone. Conditional on a multi-segment ACPI system; source-only.
