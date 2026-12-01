@@ -37277,6 +37277,15 @@ Conditional on selected builds including BTHID and Preferences, a device present
 Sources: `rom/bluetooth/classes/bthid/bthid.class.c:224-277`; `rom/bluetooth/bluetooth/classes.c:288-301,414-440,873-879,917-920`; `rom/bluetooth/prefs/ActionClass.c:1625`. Source-only review.
 
 
+<a id="od2995"></a>
+## OD2995 — ATA bus-task creation failure leaves the detection semaphore held [conditional]
+
+`Hidd_ATABus_Start()` takes `ATABase->DetectionSem` shared before attempting to create the asynchronous bus-scanning task. If `NewCreateTask()` returns NULL, the function returns FALSE without releasing that shared acquisition; the normal `ReleaseSemaphore()` is only in the worker's post-scan path (`rom/devs/ata/ata_busclass.c:1015-1041`; `rom/devs/ata/ata.c:1133-1135`). The storage-controller `SetUpBus()` propagates the FALSE result (`rom/devs/ata/ata_controllerclass.c:125-160`), but that failure path has no matching semaphore release.
+
+The ATA module's selected `ata_BootWait` resident later looks up the device and obtains the same semaphore exclusively before allowing boot to continue (`rom/devs/ata/ata.conf:10`; `rom/devs/ata/bootwait.c:45-55,90-95`). The leaked shared count prevents that exclusive obtain from completing, so the coldstart boot barrier can wait indefinitely after task creation failed. The normal worker release does not run because no worker was created.
+
+**Trigger and consequence:** during ATA bus startup, `NewCreateTask()` fails after the shared semaphore acquisition. When `ata_BootWait` runs, it blocks on the unreleased shared lock and the boot sequence cannot pass the ATA detection barrier. **Affected configuration:** selected `kernel-ata` startup paths that include the `ata_BootWait` resident; i386-PC and x86-64-PC boot manifests include ATA (`arch/i386-pc/boot/mmakefile.src:73-79`; `arch/x86_64-pc/boot/mmakefile.src:66-69`). The trigger requires bus-task creation failure. **Confidence:** high for the unmatched acquire/release and exclusive waiter; conditional on task creation failure during boot. Release the shared semaphore on the failed create path before returning. No task allocation failure, bus start or boot was exercised; source-only. This is separate from OD3681, where a worker exists but timer setup fails before its release.
+
 <a id="od2996"></a>
 ## OD2996 — ATA DMA continues with a NULL bounce buffer after allocation failure [conditional]
 
