@@ -1,3 +1,4 @@
+**[GD15544](AROS-graphics-desktop.md#gd15544-pendisplay-pen-type)** — Pendisplay headers label its numeric Pen getter as `Object *`; following the comment can make callers treat a pen index as an object pointer. Conditional API documentation mismatch; source-only.
 **[GD15543](AROS-graphics-desktop.md#gd15543-penadjust-ignores-psimode)** — Penadjust declares PSIMode but does not consume it; PSI passes mode values to Poppen without forwarding them to the later-created Penadjust editor. Conditional API contract; intended mode behavior is not specified in source; source-only.
 **[GD15542](AROS-graphics-desktop.md#gd15542-scrollgroup-ignores-no-bar-settings)** — Scrollgroup ignores its public NoHorizBar/NoVertBar options, so overflowing content can still show the requested bar. Conditional API use; no maintained caller found; source-only.
 
