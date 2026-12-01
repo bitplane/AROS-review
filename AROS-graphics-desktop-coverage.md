@@ -24596,7 +24596,7 @@ MUI image/adjustment and meter header pass (2026-11-24; nine additional headers 
 | `workbench/libs/muimaster/classes/imagedisplay.h` | 29 | 14 | Conditional attributes checked against setter/getter/copy methods. |
 | `workbench/libs/muimaster/classes/imagedisplay_private.h` | 14 | 11 | Conditional spec/image/size fields checked against implementation. |
 | `workbench/libs/muimaster/classes/knob.h` | 17 | 5 | Full 17-line source read; public Knob class name and descriptor declaration matched to `knob.conf`, selected/built-in class registration and implementation. |
-| `workbench/libs/muimaster/classes/knob_private.h` | 12 | 9 | Conditional event/angle fields checked against drawing methods. |
+| `workbench/libs/muimaster/classes/knob_private.h` | 12 | 9 | Full 12-line private header read; `ehn` event-handler layout and `prevangle` drawing state matched to setup/cleanup/event and draw accesses, generated datatype and class instance size. |
 | `workbench/libs/muimaster/classes/levelmeter.h` | 21 | 6 | Conditional label API checked against accessors. |
 | `workbench/libs/muimaster/classes/levelmeter_private.h` | 10 | 8 | Conditional level/angle fields checked against drawing methods. |
 
@@ -26878,3 +26878,6 @@ Legacy Zune Listtree wrapper API and constructor tag pass (GD15539–GD15541 add
 
 
 MUI Knob descriptor-header full-body and selection crosswalk (2026-12-01; one previously partial selected/conditional header, 5 `cloc 2.06` C/header code lines; no new finding): read all 17 lines of `workbench/libs/muimaster/classes/knob.h`. Matched `MUIC_Knob` and `_MUI_Knob_desc` to the class descriptor/config (`classes/knob.conf`), the `knob.c` implementation, and both `MAKE_BUILTIN_KNOB` branches in the active `muimaster` manifest; it is compiled in the library when builtin and packaged as the optional external class otherwise. The header has no public methods or attributes beyond the class identity/descriptor, and no independent mismatch was found. No class build, registration or GUI operation was run; source-only.
+
+
+MUI Knob private-layout header full-body and instance-size crosswalk (2026-12-01; one previously partial conditional header, 9 `cloc 2.06` C/header code lines; no new finding): read all 12 lines of `workbench/libs/muimaster/classes/knob_private.h`, then matched `Knob_DATA` to `knob.conf` and the descriptor `sizeof(struct Knob_DATA)` (`classes/knob.c:598-603`). The event-handler node fields are initialized, registered, modified for mouse-move delivery, and removed along the selected Setup/Cleanup/HandleEvent paths (`knob.c:152-186,203,509-525`); `prevangle` is read and updated only by the drawing path (`:468-474`). The declaration and selected uses agree; no additional field-size or initialization defect was established. No class operation or build was run; source-only.
