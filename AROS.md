@@ -236,6 +236,7 @@ Reverse reconciliation found 191 active Exec/Kernel finding sections that were n
 | [EK765](AROS-exec-kernel.md#ek765) | Failed PosixC open leaves startup relative-library wrappers with NULL bases; external/future startup-relative client conditional. |
 | [EK8760](AROS-exec-kernel.md#ek8760) | Hosted ARM CPU-speed queries leave caller storage untouched. |
 | [EK8761](AROS-exec-kernel.md#ek8761) | HPET initialization succeeds after its unit-array allocation fails, leaving an invalid resource state. |
+| [EK8809](AROS-exec-kernel.md#ek8809) | Raspberry Pi phandle lookup dereferences an empty `phandle` property in malformed firmware DTBs. |
 | [EK8810](AROS-exec-kernel.md#ek8810) | Raspberry Pi AArch64 boot does not handle device-tree allocation failure |
 | [EK8833](AROS-exec-kernel.md#ek8833) | PC SMP continues after IPI hook-pool allocation failure, leaving cross-CPU `Signal()` stuck in an empty-list loop. |
 | [EK8834](AROS-exec-kernel.md#ek8834) | PC SMP publishes IPI hooks with NULL CPU masks after mask-allocation failure. |
