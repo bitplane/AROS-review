@@ -1,3 +1,5 @@
+**[GD15538](AROS-graphics-desktop.md#gd15538-vmware-svga-keeps-a-drm-file-open-when-display-selection-fails)** — VMware SVGA keeps the DRM file object and static descriptor slot when display selection fails after opening the device; the module remains resident. Optional target; source-only.
+
 **[GD15537](AROS-graphics-desktop.md#gd15537-short-image-spec-prefix-overread)** — MUI forms `s + 2` payload pointers without checking short image-spec prefixes; a one-character `"5"` passes an out-of-bounds pointer to `StrDup()`. Malformed external input required; source-only.
 
 **[GD15536](AROS-graphics-desktop.md#gd15536-image-ignores-invalid-mui-pen-setup)** — MUI Image and String ignore failed PenSpec setup and draw with pen 0; conditional on invalid image input or an invalid String preference, including `m-1` from the GD9581 Preferences path. Source-only.
