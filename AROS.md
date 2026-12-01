@@ -21918,4 +21918,4 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 
 **[EK11183](AROS-exec-kernel.md#ek11183)** — Several optional SMP tests count INVALID phases but exit `RETURN_OK` unless a phase reports FAIL: `test-smp-sem`, `test-smp-lists`, `test-smp-doio`, `test-smp-sched`, `test-smp-sigrace`, and `test-smp-preempt`. Conditional on setup/startup failure with no other failed phase; source-only.
 
-**[EK11184](AROS-exec-kernel.md#ek11184)** — SMP-Sem and SMP-Lists silently omit requested worker affinity when mask allocation fails; from a one-CPU-affined caller, workers inherit that CPU and can pass without cross-core contention. Conditional on the explicit targets, mask allocation failure, and caller affinity; source-only.
+**[EK11184](AROS-exec-kernel.md#ek11184)** — SMP-Sem, SMP-Lists, and SMP-Stress can report success without workers running across CPUs: the first two may omit requested affinity after mask-allocation failure, and all three permit a one-CPU run without validating CPU placement. Conditional on the explicit targets and CPU/affinity setup; source-only.
