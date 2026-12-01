@@ -24609,8 +24609,8 @@ MUI Group, Listview, menu, numeric and Panel API headers (2026-11-24; nine heade
 | `workbench/libs/muimaster/classes/mccprefs.h` | 12 | 5 | Full 12-line header read; class name and private descriptor declaration matched to the selected `mccprefs.c` descriptor and `support_classes.c` registration. |
 | `workbench/libs/muimaster/classes/menuitem.h` | 72 | 36 | Base Menu/Menuitem/Menustrip attributes checked against shared implementation. |
 | `workbench/libs/muimaster/classes/numeric.h` | 93 | 70 | Base method messages and attributes checked against Numeric dispatcher/accessors. |
-| `workbench/libs/muimaster/classes/numericbutton.h` | 17 | 5 | Conditional class descriptor header. |
-| `workbench/libs/muimaster/classes/numericbutton_private.h` | 25 | 23 | Conditional popup/knob state fields checked against Numericbutton implementation. |
+| `workbench/libs/muimaster/classes/numericbutton.h` | 17 | 5 | Full pinned public header read; class identity and descriptor declaration matched to config and conditional built-in/external registration. No public attribute API is declared here. |
+| `workbench/libs/muimaster/classes/numericbutton_private.h` | 25 | 23 | Full pinned private header read; event node, knob image spec, popup window/geometry, knob tracking/value, text sizing and invalidation state matched to constructor, popup, drawing and event paths. `Numericbutton_DATA` matches `numericbutton.conf`; all configured methods match dispatcher. |
 | `workbench/libs/muimaster/classes/panel.h` | 107 | 50 | Conditional Panel/PanelTitle public API checked against class implementation. |
 | `workbench/libs/muimaster/classes/panel_private.h` | 71 | 43 | Conditional Panel/PanelTitle state checked against implementation fields. |
 
@@ -26898,3 +26898,5 @@ MUI Framedisplay public/private header full-body and frame-spec roundtrip pass (
 MUI Crawling header completion (2026-12-01; 16 `cloc 2.06` C/header code lines newly credited): reread both pinned header bodies in full and matched the public descriptor to the optional external MCC selection and the private event/ticker fields and initial delay to `crawling.conf`, the selected manifest, build recipe, and previously reviewed implementation. No independent defect established. This closes these two header entries only; class callers and broader Graphics/Desktop inventory remain open. No build or GUI behavior was run.
 
 MUI Gauge header completion (2026-12-01; 34 `cloc 2.06` C/header code lines newly credited): read both pinned header bodies in full and reconciled all public attribute contracts and private storage with the configured class metadata, implementation and default/optional build selection. Header contract confirms zero is representable for `MUIA_Gauge_Max`; existing GD9645 remains, with its caller conditions unchanged. No separate header defect established. No build or GUI behavior was run.
+
+MUI Numericbutton header completion (2026-12-01; 28 `cloc 2.06` C/header code lines newly credited): reconciled both pinned headers with `numericbutton.conf`, the method dispatcher and the default built-in plus separately buildable external MCC selection. No separate interface mismatch established; existing GD9453 remains a body-level range sizing candidate. No build or GUI operation was run.
