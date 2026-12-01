@@ -1,4 +1,4 @@
-**[GD15536](AROS-graphics-desktop.md#gd15536-image-ignores-invalid-mui-pen-setup)** — MUI Image ignores an out-of-range MUI PenSpec setup failure and draws with pen 0; conditional on a client supplying an invalid image spec such as `2:m8`. Source-only.
+**[GD15536](AROS-graphics-desktop.md#gd15536-image-ignores-invalid-mui-pen-setup)** — MUI Image and String ignore failed PenSpec setup and draw with pen 0; conditional on invalid image input or an invalid String preference, including `m-1` from the GD9581 Preferences path. Source-only.
 
 **[GD15535](AROS-graphics-desktop.md#gd15535)** — A malformed RGB image pen spec with two components can make MUI advance past the terminating NUL and call `strtoul()` out of bounds; external or future malformed `MUIA_Image_Spec` input is required. Source-only.
 
