@@ -20889,7 +20889,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD9574](AROS-graphics-desktop.md#gd9574) — MUI accepts BOOPSI image specs but returns uninitialized size constraints for them.**
 **[GD9575](AROS-graphics-desktop.md#gd9575) — MUI image-spec parsing leaks the allocated spec structure when a follow-up filename duplication fails.**
 **[GD9576](AROS-graphics-desktop.md#gd9576) — An empty external brush filename underflows the filename index during image-spec parsing.**
-**[GD9577](AROS-graphics-desktop.md#gd9577) — Replacing a displayed MUI image spec can dereference NULL after the spec copy fails.**
+**[GD9577](AROS-graphics-desktop.md#gd9577) — MUI Image spec-copy failures can dereference NULL during replacement or silently omit an image during construction.**
 **[GD9578](AROS-graphics-desktop.md#gd9578) — Reading a Pendisplay RGB color with no valid pen reads outside the colormap.**
 **[GD9579](AROS-graphics-desktop.md#gd9579) — Disposing a Pendisplay leaves its reference object's notification targeting the disposed object.**
 **[GD9580](AROS-graphics-desktop.md#gd9580) — MUI accepts an out-of-range system-pen number and indexes beyond the DrawInfo pen table.**
