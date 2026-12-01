@@ -19812,7 +19812,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD15433](AROS-graphics-desktop.md#gd15433-say-wav-riff-size-wrap) — Say's WAV writer does not cap its cumulative sample count at RIFF's 32-bit size limit.** Very long streamed input can produce a large file with wrapped RIFF/data lengths while Say reports synthesis success. Conditional on multi-gigabyte output and filesystem support; source-only.
 
 
-**[GD15434](AROS-graphics-desktop.md#gd15434-scrollgroup-generated-class-omits-om-get) — The separately built, non-tiny Scrollgroup omits `OM_GET` from its generated dispatcher, so Contents/HorizBar/VertBar getter calls do not return the stored objects. The tiny built-in dispatcher handles them. Conditional on clients querying these attributes; source-only.
+**[GD15434](AROS-graphics-desktop.md#gd15434-scrollgroup-generated-class-omits-om-get) — The separately built, non-tiny Scrollgroup omits `OM_GET`, so its Contents/HorizBar/VertBar getters fail. The optional MiamiPanel caller reads VertBar and ignores failure; with its default Border Window preference, the bar pointer stays NULL and visibility changes are lost. The tiny built-in dispatcher handles the getter. Source-only.
 
 **[GD15435](AROS-graphics-desktop.md#gd15435-ahi-preferences-calls-application-sleep-as-a-method) — AHI Preferences calls `MUIA_Application_Sleep` through `DoMethod()`, so the attribute setter is never reached and the application windows are not slept during Open/Save As requesters. Applies to the selected AHI_MUI Preferences executable; source-only.
 
