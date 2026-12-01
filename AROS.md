@@ -21845,6 +21845,7 @@ The full selected installed `customclasses.h` helper header was read; all dispat
 **[EK11179](AROS-exec-kernel.md#ek11179)** — PFS3 can wait forever before consuming or replying to DOS's startup packet after handler allocation or required-library failure. Conditional on PFS3 being started; the selected RISC-V OpenSBI module set includes it; source-only.
 **[EK11180](AROS-exec-kernel.md#ek11180)** — SFS can fault or return before replying to DOS's startup packet after state allocation or DOS-library open failure, leaving `RunHandler()` waiting. Conditional on SFS startup; source-only.
 **[EK11181](AROS-exec-kernel.md#ek11181)** — Supervisor-mode `FindMem()` skips MemList synchronization on SMP. Its ARM32 Raspberry Pi SMP overlap with the VideoCore HIDD writer is the same conditional MemList race tracked from the driver side by [GD9803](AROS-graphics-desktop.md#gd9803), not a separate issue count; synchronous supervisor-alert formatting supplies a selected reader path, but exact cross-CPU timing remains unproven. AArch64 also has a weak-ordering risk for external/future runtime `AddMemList()` callers; no maintained AArch64 runtime caller was found. Source-only.
+**[EK11182](AROS-exec-kernel.md#ek11182)** — Concurrent synchronous ExecSMP alert fallbacks can overwrite the shared kernel `AlertBuffer`, mixing or losing diagnostic text. Conditional on overlapping direct fallback formatting on separate active CPUs; distinct from EK426’s queued alert-slot race. Source-only.
 
 ## Coverage status refresh — 2026-12-01 (Bluetooth SMP host test)
 
