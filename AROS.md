@@ -21876,3 +21876,5 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 **[OD11873](AROS-other-drivers.md#od11873)** — keyboard.device's queued-read drain can advance its iterator to the pending-list sentinel, then treat that sentinel as an IORequest while clearing the per-open flag. Conditional on a queued request whose writeEvents path returns TRUE; source-only.
 
 **[OD11874](AROS-other-drivers.md#od11874)** — keyboard.device stops draining after one opener catches up, leaving another opener's already-satisfiable queued read waiting for a later key callback. Conditional on multiple direct opens; source-only.
+
+**[OD11875](AROS-other-drivers.md#od11875)** — Optional iOS UIKit HIDD event task waits on `INTB_VERTB`, but the checked-in iOS/Unix kernel has no periodic VBlank producer. Its native run-loop pump therefore is not reached through this event task; visible event effects remain conditional. Source-only.
