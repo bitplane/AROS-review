@@ -21831,3 +21831,7 @@ The full selected installed `customclasses.h` helper header was read; all dispat
 **[EK11171](AROS-exec-kernel.md#ek11171)** — VMMUsage `Init()` does not return success after successful initialization, leaving its caller's result undefined. Standalone legacy MUI utility; source-only.
 
 **[EK11172](AROS-exec-kernel.md#ek11172)** — VMM usage queries can silently return incomplete task rows when per-entry allocation fails. Conditional on legacy active tracking and low memory; source-only.
+
+**[EK11173](AROS-exec-kernel.md#ek11173)** — ShowPageSize can report 4K usable on enabled 68030/68851 systems using 8K pages. Standalone legacy tool; source-only.
+**[EK11174](AROS-exec-kernel.md#ek11174)** — ShowPageSize tests the 68851 probe function address instead of calling it, then reads MMU state on 68020. Standalone legacy tool; source-only.
+**[EK11175](AROS-exec-kernel.md#ek11175)** — The legacy GNU makefile's `ShowPagesize` aggregate target does not match its `ShowPageSize` recipe. Source-only.
