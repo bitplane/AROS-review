@@ -7,6 +7,7 @@
 **[GD15534](AROS-graphics-desktop.md#gd15534)** — The explicit BOOPSI benchmarks report throughput after test-object creation fails; the method benchmark then counts `DoMethod(NULL, ...)` calls that dispatch nothing. Conditional on allocation failure; developer benchmark target only. Source-only.
 
 **[EK11151](AROS-exec-kernel.md#ek11151)** — ARM/AArch64 SMP CPU-load sampling can double-count an idle slice during a task switch, producing an incorrect load sample; conditional on a query overlapping a remote idle-core transition. Source-only.
+**[EK11152](AROS-exec-kernel.md#ek11152)** — ExecSMP LDDemon can self-deadlock under its LibList write lock when the optional BT Serial class expunge hook reopens Bluetooth. Requires non-NULL SPP registration and the two-pass expunge sequence; source-only.
 
 **[EK11150](AROS-exec-kernel.md#ek11150)** — Identify's numeric API reports FPU/MMU absent on x86-64 and PowerPC absent on PPC builds, despite the architecture and public result codes; conditional on explicit `identify.library` builds and numeric queries. Source-only.
 
