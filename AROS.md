@@ -21868,7 +21868,9 @@ The SMP-crypto known-answer test and its runner header are now exact-path entrie
 
 The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/header code lines (93.7%)**, Exec/Kernel **319,774/377,172 (84.8%)**, and Other Drivers **2,228,914/2,259,459 (98.6%)**. Other Drivers has **5,525/5,694 represented paths (97.0%)**. Graphics/Desktop has no reconciled subsystem-wide file denominator. Exec/Kernel's **2,156/2,156 represented paths** describes only its current represented set and is not a complete subsystem denominator. The additive three-area measure is **3,100,716/3,225,843 C/header code lines (96.1%)**, with potential overlap between areas. These are source-body/path coverage proxies, not bug-hunt completeness: caller, configuration, platform, candidate-validation and runtime closure remain open. Source-only; no build or runtime verification.
 
-## Other Drivers ATA PIO finding restored — 2026-12-01
+## Other Drivers ATA PIO findings restored — 2026-12-01
+
+**[OD2997](AROS-other-drivers.md#od2997)** — ATA selects multiple-sector PIO handlers even after `SET MULTIPLE` reports an error or times out. Conditional on PIO/multiple mode selection; source-only.
 
 **[OD2998](AROS-other-drivers.md#od2998)** — ATA PIO-write early failures leave the bus callback pointing at the completed request buffer; a later DRQ interrupt can send stale or invalid caller data to the device. Conditional on a late DRQ callback before another command replaces it; source-only.
 
