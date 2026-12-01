@@ -21876,6 +21876,10 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 
 **[OD3681](AROS-other-drivers.md#od3681)** — A failed timer open in the ATA bus worker can dereference a NULL timer request during device setup and prevent `DetectionSem` release, blocking the ATA boot wait. Conditional on a discovered device and worker timer-open failure; source-only.
 
+## Other Drivers ATA bounce-pool setup finding restored — 2026-12-01
+
+**[OD3682](AROS-other-drivers.md#od3682)** — Failed ATA bounce-pool creation leaves a NULL handle that a later high-address DMA request passes to `AllocPooled()`. Conditional on pool creation failure and 64-bit DMA use; source-only.
+
 ## Other Drivers ATA DMA finding restored — 2026-12-01
 
 **[OD2996](AROS-other-drivers.md#od2996)** — On 64-bit x86 PCI ATA, failure to allocate a low-address DMA bounce buffer can submit a PRD for address zero instead of the caller's buffer. Conditional on a high-address request and bounce-pool allocation failure; source-only.
