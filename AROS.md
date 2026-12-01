@@ -7,6 +7,7 @@
 **[GD15534](AROS-graphics-desktop.md#gd15534)** — The explicit BOOPSI benchmarks report throughput after test-object creation fails; the method benchmark then counts `DoMethod(NULL, ...)` calls that dispatch nothing. Conditional on allocation failure; developer benchmark target only. Source-only.
 
 **[EK11151](AROS-exec-kernel.md#ek11151)** — ARM/AArch64 SMP CPU-load sampling can double-count an idle slice during a task switch, producing an incorrect load sample; conditional on a query overlapping a remote idle-core transition. Source-only.
+**[EK11155](AROS-exec-kernel.md#ek11155)** — `logFinalise()` finds a provider but performs no cleanup, retaining its pool, provider handle, and remaining entries across client shutdowns. Optional logger clients; source-only.
 **[EK11154](AROS-exec-kernel.md#ek11154)** — `logInitialise()` dereferences a NULL provider-record allocation if its newly created pool cannot grow its first puddle. Conditional on the optional logger and memory pressure; source-only.
 **[EK11153](AROS-exec-kernel.md#ek11153)** — If the optional `kernel-log` resource cannot create its broadcaster task after registering its low-memory handler, failed initialization frees the base without unlinking the handler; a later reclaim walk dereferences the stale node. Source-only.
 **[EK11152](AROS-exec-kernel.md#ek11152)** — ExecSMP LDDemon can self-deadlock under its LibList write lock when the optional BT Serial class expunge hook reopens Bluetooth. Requires non-NULL SPP registration and the two-pass expunge sequence; source-only.
