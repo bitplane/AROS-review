@@ -214,6 +214,8 @@ Reverse reconciliation found 191 active Exec/Kernel finding sections that were n
 | [EK693](AROS-exec-kernel.md#ek693) | DynModule glue tests an uninitialized port-name pointer after ReadArgs fails. |
 | [EK694](AROS-exec-kernel.md#ek694) | Escaped quote port name can underflow the glue stack-copy length. |
 | [EK706](AROS-exec-kernel.md#ek706) | Cooked console input discards CSI key sequences split across device reads. |
+| [EK764](AROS-exec-kernel.md#ek764) | Startup relative-base provider leaks task tables, PosixC opens, and its storage-slot ID; startup-relative clients remain conditional. |
+| [EK765](AROS-exec-kernel.md#ek765) | Failed PosixC open leaves startup relative-library wrappers with NULL bases; external/future startup-relative client conditional. |
 | [EK8760](AROS-exec-kernel.md#ek8760) | Hosted ARM CPU-speed queries leave caller storage untouched. |
 | [EK8761](AROS-exec-kernel.md#ek8761) | HPET initialization succeeds after its unit-array allocation fails, leaving an invalid resource state. |
 | [EK8810](AROS-exec-kernel.md#ek8810) | Raspberry Pi AArch64 boot does not handle device-tree allocation failure |
