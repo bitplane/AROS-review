@@ -21838,3 +21838,5 @@ The full selected installed `customclasses.h` helper header was read; all dispat
 **[EK11175](AROS-exec-kernel.md#ek11175)** — The legacy GNU makefile's `ShowPagesize` aggregate target does not match its `ShowPageSize` recipe. Source-only.
 **[EK11176](AROS-exec-kernel.md#ek11176)** — ConvVMMCfg can delete the old configuration after an incomplete or failed replacement. Conditional on filesystem write/seek/replacement failure; standalone legacy utility; source-only.
 **[EK11177](AROS-exec-kernel.md#ek11177)** — ConvVMMCfg prints that conversion succeeded even when both input conversions failed. Standalone legacy utility; source-only.
+
+**[EK11178](AROS-exec-kernel.md#ek11178)** — RAM handler can return before replying to DOS's startup packet on early initialization failure, leaving the synchronous `RunHandler()` caller blocked in `WaitPort()`. Conditional on starting RAM and a handler-state allocation or DOS-library open failure; source-only.
