@@ -24605,7 +24605,7 @@ MUI Group, Listview, menu, numeric and Panel API headers (2026-11-24; nine heade
 | Source path | Physical lines | `cloc 2.06` code lines | Selection/review note |
 |---|---:|---:|---|
 | `workbench/libs/muimaster/classes/group.h` | 148 | 111 | Full header read; public/private method IDs, payloads, group attributes, active-page sentinels and custom layout-hook message match Group dispatcher, setters/getters and selected Scrollgroup layout hook. External layout-hook implementations remain open. |
-| `workbench/libs/muimaster/classes/listview.h` | 60 | 43 | Base class attributes/enums checked against Listview implementation. |
+| `workbench/libs/muimaster/classes/listview.h` | 60 | 43 | Full pinned public header read and previously credited in the 2026-11-25 pass; all nine attribute IDs/directions, three value enums and descriptor matched against Listview wrapper and List handlers. The ScrollerPos comment says BOOL while the published enum and implementation use positional values; tracked as a comment inconsistency, with no runtime API mismatch established. |
 | `workbench/libs/muimaster/classes/mccprefs.h` | 12 | 5 | Full 12-line header read; class name and private descriptor declaration matched to the selected `mccprefs.c` descriptor and `support_classes.c` registration. |
 | `workbench/libs/muimaster/classes/menuitem.h` | 72 | 36 | Base Menu/Menuitem/Menustrip attributes checked against shared implementation. |
 | `workbench/libs/muimaster/classes/numeric.h` | 93 | 70 | Base method messages and attributes checked against Numeric dispatcher/accessors. |
@@ -26902,3 +26902,5 @@ MUI Gauge header completion (2026-12-01; no new LOC credit): reread both pinned 
 MUI Numericbutton header completion (2026-12-01; 28 `cloc 2.06` C/header code lines newly credited): reconciled both pinned headers with `numericbutton.conf`, the method dispatcher and the default built-in plus separately buildable external MCC selection. No separate interface mismatch established; existing GD9453 remains a body-level range sizing candidate. No build or GUI operation was run.
 
 MUI Panel header completion (2026-12-01; 43 `cloc 2.06` C/header code lines newly credited): reread the private layout and rechecked the public interfaces for Panel, DragHandle and PanelTitle, including tag forwarding, title toggle method shape, descriptor declarations and private layout against the pinned implementation and selected built-in manifest configuration. The 50 code lines in `panel.h` were already credited by the 2026-11-26 public-header pass; this pass newly credits only `panel_private.h`. Existing GD9646 drag-image ownership candidate remains; no separate header defect established. No build, drag or GUI operation was run.
+
+MUI Listview header coverage-row reconciliation (2026-12-01; no new LOC credit): aligned the per-file row with the already completed and credited 2026-11-25 full-header pass. No new finding or coverage increment.
