@@ -24640,8 +24640,8 @@ MUI popup class API/private-layout headers (2026-11-24; ten additional headers r
 
 | Source path | Physical lines | `cloc 2.06` code lines | Selection/review note |
 |---|---:|---:|---|
-| `workbench/libs/muimaster/classes/popframe.h` | 33 | 17 | Conditional private window messages checked against dispatcher. |
-| `workbench/libs/muimaster/classes/popframe_private.h` | 15 | 11 | Conditional window/frameadjust/title fields checked against implementation. |
+| `workbench/libs/muimaster/classes/popframe.h` | 33 | 17 | Full pinned public header read; private OpenWindow/CloseWindow IDs and the `ok` message argument match implementation, config and dispatcher. `Popframe` subclasses Framedisplay; tiny targets build it in, non-tiny targets select the external module. Existing GD15437 queued-close lifetime scope includes this class. |
+| `workbench/libs/muimaster/classes/popframe_private.h` | 15 | 11 | Full pinned private header read; Window, Frameadjust, and title fields matched to construction, apply/cancel, hide/disconnect and disposal paths. |
 | `workbench/libs/muimaster/classes/popimage.h` | 33 | 17 | Full pinned public header read; both private open/close method IDs and the `ok` message argument match implementation and generated dispatcher. `Popimage` subclasses Imagedisplay as configured; built-in for tiny, external module for non-tiny. Existing Popimage-to-Imagedisplay caller path for GD9577 is confirmed. |
 | `workbench/libs/muimaster/classes/popimage_private.h` | 16 | 12 | Full pinned private header read; popup window, Imageadjust object, adjustment type and title fields matched to construction, close/apply, hide, disconnect and disposal paths. |
 | `workbench/libs/muimaster/classes/poplist.h` | 22 | 8 | Conditional Array attribute checked against constructor. |
@@ -26914,3 +26914,5 @@ MUI Notify public/internal header completion (2026-12-01; 180 `cloc 2.06` C/head
 MUI PanelGroup public/private header completion (2026-12-01; 72 `cloc 2.06` C/header code lines newly credited): reconciled the public API, all private fields and internal method messages with the configured superclass, method list, dispatcher and selected built-in/optional-module recipes. Existing GD9509-GD9511 remain unchanged; no additional header defect established. No panel action, drag, GUI behavior or build was exercised.
 
 MUI Popimage public/private header completion (2026-12-01; 29 `cloc 2.06` C/header code lines newly credited): reconciled both pinned headers with `popimage.conf`, superclass, dispatcher, and tiny/non-tiny built-in versus external-module selection. The close/apply message contract confirms the maintained Preferences caller route already added to GD9577. No additional header issue established. No image adjustment, popup or GUI operation and no build was run.
+
+MUI Popframe public/private header completion (2026-12-01; 28 `cloc 2.06` C/header code lines newly credited): reconciled popup messages and stored window/frameadjust/title fields with `popframe.conf`, the dispatcher and tiny/non-tiny built-in/module selection. The queued-close destination and method state are within existing GD15437 scope; no additional interface defect established. No popup, window, GUI operation or build was run.
