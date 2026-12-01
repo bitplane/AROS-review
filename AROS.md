@@ -21829,3 +21829,5 @@ The full selected installed `customclasses.h` helper header was read; all dispat
 
 **[EK9427](AROS-exec-kernel.md#ek9427)** — A failed usage-list allocation leaves both standalone legacy VMM usage clients waiting without a reply. Conditional on allocation failure with the legacy handler running; source-only.
 **[EK11171](AROS-exec-kernel.md#ek11171)** — VMMUsage `Init()` does not return success after successful initialization, leaving its caller's result undefined. Standalone legacy MUI utility; source-only.
+
+**[EK11172](AROS-exec-kernel.md#ek11172)** — VMM usage queries can silently return incomplete task rows when per-entry allocation fails. Conditional on legacy active tracking and low memory; source-only.
