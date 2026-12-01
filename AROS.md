@@ -1,3 +1,4 @@
+**[GD15542](AROS-graphics-desktop.md#gd15542-scrollgroup-ignores-no-bar-settings)** — Scrollgroup ignores its public NoHorizBar/NoVertBar options, so overflowing content can still show the requested bar. Conditional API use; no maintained caller found; source-only.
 
 **[GD15541](AROS-graphics-desktop.md#gd15541-legacy-listtree-cannot-clear-active-node-with-null)** — Setting legacy `MUIA_Listtree_Active` to zero dereferences the no-active-node value instead of clearing it. Explicit Listtree target; no maintained in-tree caller found; source-only.
 
