@@ -21892,6 +21892,9 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 
 **[OD3007](AROS-other-drivers.md#od3007)** — ATA completion handling can report DF-only or unrecorded polled ERR/DF status as success, sometimes with a full transferred-byte count. Conditional on device status and, for polling, no interrupt callback; source-only.
 
+
+**[OD2216](AROS-other-drivers.md#od2216)** — Hosted Ethernet first Open can wait forever when task creation or worker handshake setup fails; a failed sync-port allocation can fault in `WaitPort()`. Conditional on the optional hosted Ethernet module and first-open setup failure; source-only.
+
 ## Other Drivers ATA SCSI findings restored — 2026-12-01
 
 **[OD3008](AROS-other-drivers.md#od3008)** — ATA SCSI READ/WRITE(10/12) forwards 32-bit LBAs through an LBA28 command path, so high addresses alias low sectors. Conditional on a large direct-access ATA disk and a request above the 28-bit limit; source-only.
