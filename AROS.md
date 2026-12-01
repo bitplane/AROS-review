@@ -21921,7 +21921,7 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 **[EK11184](AROS-exec-kernel.md#ek11184)** — SMP-Sem, SMP-Lists, SMP-Stress, and SMP-Trace can report success without cross-CPU work. The first two may omit affinity after mask-allocation failure; SMP-Stress and SMP-Trace also allow one-CPU runs, and SMP-Trace records but does not verify worker placement. Conditional on the explicit targets and CPU/affinity setup; source-only.
 **[EK11185](AROS-exec-kernel.md#ek11185)** — Optional SMP-Trace prints `MISMATCH` when the semaphore-protected counter is wrong, but still exits `RETURN_OK`; conditional on a counter mismatch and a runner that uses exit status. Source-only.
 
-**[EK11186](AROS-exec-kernel.md#ek11186)** — `ObtainSemaphoreList()` can skip its wait phase when 32,768 contended entries wrap the signed 16-bit count; consistency-check builds alert, and builds without the check can return without owning every listed semaphore. Requires an unusually large caller-built list; source-only.
+**[EK11186](AROS-exec-kernel.md#ek11186)** — `ObtainSemaphoreList()` can skip its wait phase when 32,768 contended entries wrap the signed 16-bit count; consistency-check builds alert, and builds without the check can return with requests queued, later gaining locks asynchronously. Requires an unusually large caller-built list; source-only.
 
 ## Coverage status refresh — 2026-12-02 (Virtgroup public header)
 
