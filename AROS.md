@@ -15,7 +15,7 @@
 
 **[GD15539](AROS-graphics-desktop.md#gd15539-legacy-listtree-constructor-overruns-fixed-tag-arrays)** — Twenty or more repeated recognized constructor tags can overrun Listtree's fixed local tag arrays. Explicit target; no maintained in-tree caller found; source-only.
 
-**[GD15538](AROS-graphics-desktop.md#gd15538-vmware-svga-keeps-a-drm-file-open-when-display-selection-fails)** — VMware SVGA keeps the DRM file object and static descriptor slot when display selection fails after opening the device; the module remains resident. Optional target; source-only.
+**[GD15538](AROS-graphics-desktop.md#gd15538-vmware-svga-keeps-a-drm-file-open-when-display-selection-fails)** — VMware SVGA keeps the DRM file object and static descriptor slot when display selection fails after opening the device; the no-CRTC branch also leaks the selected connector and its arrays. The module remains resident. Optional target; source-only.
 
 **[GD15537](AROS-graphics-desktop.md#gd15537-short-image-spec-prefix-overread)** — MUI forms `s + 2` payload pointers without checking short image-spec prefixes; a one-character `"5"` passes an out-of-bounds pointer to `StrDup()`. Malformed external input required; source-only.
 
