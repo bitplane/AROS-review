@@ -1,4 +1,3 @@
-**[GD15542](AROS-graphics-desktop.md#gd15542-levelmeter-label-attribute-is-unimplemented)** — Levelmeter advertises `MUIA_Levelmeter_Label` as set/get but does not retain, return, or render it. Conditional on clients using the configurable Levelmeter class; no maintained in-tree caller found. Source-only.
 
 **[GD15541](AROS-graphics-desktop.md#gd15541-legacy-listtree-cannot-clear-active-node-with-null)** — Setting legacy `MUIA_Listtree_Active` to zero dereferences the no-active-node value instead of clearing it. Explicit Listtree target; no maintained in-tree caller found; source-only.
 
@@ -20312,7 +20311,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD5367](AROS-graphics-desktop.md#gd5367) — `WritePixelArray8()` cannot represent a clipped 32,768-pixel row width in its HIDD call.**
 **[GD5438](AROS-graphics-desktop.md#gd5438) — MUI Group reports success when a dynamically added child fails setup.**
 **[GD5440](AROS-graphics-desktop.md#gd5440) — MUI Gauge repeatedly scales its stored current value on every OM_SET.**
-**[GD5449](AROS-graphics-desktop.md#gd5449) — MUI Levelmeter ignores its public Label attribute.**
+**[GD5449](AROS-graphics-desktop.md#gd5449) — MUI Levelmeter advertises a set/get Label attribute but neither stores nor draws it. Conditional on clients using the configurable class; no maintained caller found.**
 **[GD5472](AROS-graphics-desktop.md#gd5472) — PanelGroup does not reconcile tracking after Group membership changes.**
 **[GD5521](AROS-graphics-desktop.md#gd5521) — `GetGBuffers()` does not check the size multiplication used for a Bob's save buffer.**
 **[GD5522](AROS-graphics-desktop.md#gd5522) — VMM can leave its main preferences window asleep when the task-selector window fails to open.**
