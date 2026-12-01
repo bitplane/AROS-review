@@ -21872,11 +21872,13 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 
 **[OD2996](AROS-other-drivers.md#od2996)** — On 64-bit x86 PCI ATA, failure to allocate a low-address DMA bounce buffer can submit a PRD for address zero instead of the caller's buffer. Conditional on a high-address request and bounce-pool allocation failure; source-only.
 
-## Other Drivers ATA PIO findings restored — 2026-12-01
+## Other Drivers ATA transfer/status findings restored — 2026-12-01
 
 **[OD2997](AROS-other-drivers.md#od2997)** — ATA selects multiple-sector PIO handlers even after `SET MULTIPLE` reports an error or times out. Conditional on PIO/multiple mode selection; source-only.
 
 **[OD2998](AROS-other-drivers.md#od2998)** — ATA PIO-write early failures leave the bus callback pointing at the completed request buffer; a later DRQ interrupt can send stale or invalid caller data to the device. Conditional on a late DRQ callback before another command replaces it; source-only.
+
+**[OD3007](AROS-other-drivers.md#od3007)** — ATA completion handling can report DF-only or unrecorded polled ERR/DF status as success, sometimes with a full transferred-byte count. Conditional on device status and, for polling, no interrupt callback; source-only.
 
 ## Other Drivers ATA SCSI findings restored — 2026-12-01
 
