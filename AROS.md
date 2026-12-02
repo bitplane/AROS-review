@@ -21939,6 +21939,7 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 **[EK11187](AROS-exec-kernel.md#ek11187)** — `NewCreateTask()` can accept an all-zero `TASKTAG_AFFINITY` mask, return success, and leave the task READY but ineligible on every CPU; callers waiting for startup can hang. No checked-in caller supplies an empty mask; public API trigger, medium confidence. Source-only.
 **[EK11188](AROS-exec-kernel.md#ek11188)** — the manual native RISC-V ExecSMP variant calls two-argument `KrnGetCPUMask()` with one argument and cannot compile. Not enabled by maintained configure variants; source-only.
 **[EK11189](AROS-exec-kernel.md#ek11189)** — native RISC-V SMP idle-task setup leaks its temporary task-name allocation. Conditional on the unsupported/manual configuration and a functioning startup path; source-only.
+**[EK11190](AROS-exec-kernel.md#ek11190)** — if native RISC-V SMP idle-task name allocation fails, `NewCreateTaskA()` passes NULL to `strlen()` and faults. Conditional on the manual configuration and allocation failure; source-only.
 
 ## Coverage status refresh — 2026-12-02 (Virtgroup public header)
 
