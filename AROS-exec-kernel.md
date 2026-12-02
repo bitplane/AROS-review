@@ -13077,3 +13077,13 @@ The guarded idle-task constructor in `Exec_RISCVCPUInit()` calls `KrnGetCPUMask(
 **Affected configuration:** a manually enabled native RISC-V ExecSMP variant of the SiFive U target. The pinned `configure.in` enables `__AROSEXEC_SMP__` for x86-64 PC and Raspberry Pi variants (`:1667-1670,2195-2199`), not native RISC-V; no current configured product path is claimed. The checked-in SiFive U boot path also stalls before kernel handoff (EK193/EK195), independently of this build-time failure.
 
 **Confidence:** high that the call has one argument while the selected generated interface requires two; no compile was run. Supply a valid mask argument using the two-argument interface and handle mask allocation/setup failure. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md#native-riscv-execsmp-mask-call-recheck-ek11188).
+
+
+<a id="ek11189"></a>
+## EK11189 — Native RISC-V SMP idle-task setup leaks each temporary name
+
+Inside the guarded native RISC-V SMP idle-task loop, `Exec_RISCVCPUInit()` allocates a 15-byte `taskName` for each CPU (`arch/riscv-native/exec/platform_init.c:54-59`). It passes that pointer as `TASKTAG_NAME` to `NewCreateTask()` (`:63-70`) and never frees it on either task-creation outcome. `NewCreateTaskA()` copies the name into its own `MemList` allocation (`rom/exec/newcreatetaska.c:190-203`), so it does not adopt or release the caller's temporary buffer. The `sprintf()` that would populate the name is disabled by `#if (0)`; that does not change the copy or free behavior.
+
+**Trigger and consequence:** after the independent compile blocker EK11188 is fixed, reach `Exec_RISCVCPUInit()` in a native RISC-V ExecSMP build and let the per-CPU idle-task loop run. Every successful `AllocVec()` leaks its buffer, whether or not the subsequent `NewCreateTask()` succeeds. This consumes a small amount of memory per CPU during startup.
+
+**Affected configuration:** manual/downstream native RISC-V ExecSMP; the pinned configure does not enable ExecSMP for this target, and the checked-in SiFive U boot path does not hand off to the kernel (EK193/EK195), so no current product runtime exposure is claimed. **Confidence:** high for the allocation, copying ownership, and missing free; reachability is conditional on unsupported/manual configuration, correcting EK11188, and a functioning startup handoff. Free the temporary name after `NewCreateTask()` returns, or avoid allocating it. No task, allocation, build, or boot was exercised; source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md#native-riscv-idle-task-name-ownership-ek11189).
