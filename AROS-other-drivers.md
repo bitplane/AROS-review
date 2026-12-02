@@ -47115,6 +47115,20 @@ The first `readline()` call assigns `malloc(256)` to the shared line buffer with
 
 **Trigger and consequence:** the selected host keymap generator encounters allocation failure while reading a descriptor, parsing an ID/node, or deriving a default input/output name. It can fault instead of returning a clean parse or build error, so the keymap generation step fails abruptly. **Affected configuration:** the selected host `tools-mkkeymap` dependency in the complete Workbench keymap target, or explicit invocation of that generator; failures are conditional on low host memory. **Confidence:** high for the unchecked results and immediate uses; no allocation failure was induced. Check each allocation and unwind the partially parsed descriptor. No generator, build, or runtime behavior was exercised; source-only.
 
+<a id="od2499-keymap-generator-hides-parse-and-output-failures"></a>
+## OD2499 — Keymap generator can report success after parse or output failure [conditional build-tool failure]
+
+`main()` only enters the writer when `parseKeyDescriptor()` returns TRUE; when parsing returns FALSE, it skips output and still returns process status zero (`tools/mkamikeymap/mkamikeymap.c:15-49`). The selected build recipe consumes that exit status as the generation result (`workbench/devs/keymaps/mmakefile.src:30-32`). In the writer, successful `fopen()` is followed by a sequence of unchecked `fwrite()` calls and an unchecked `fclose()`; `writeKeyMap()` is declared `BOOL` but reaches its closing brace without returning a value (`tools/mkamikeymap/writekeymap.c:58-59,193-234`). `main()` tests that indeterminate result only to print a success message, then returns zero in either case (`mkamikeymap.c:42-49`).
+
+**Trigger and consequence:** a selected custom descriptor has a recoverable parse failure, or the output file encounters a short write/close error after it has opened. The generator may leave the keymap target absent or incomplete while returning success, so the build rule treats generation as successful and downstream failure can be delayed or obscured. The writer explicitly exits nonzero when `fopen()` itself fails; that case is not included. **Affected configuration:** the selected host `tools-mkkeymap` rule for top-level `.akmd` descriptors and explicit generator use. **Confidence:** high for the ignored parse result, unchecked stream results, missing return and unconditional zero process status; the failure condition is required. Propagate parser/writer errors to a nonzero process status and check all writes and close. No parse/write failure or build was induced; source-only.
+
+<a id="od2861-keymap-writer-dereferences-failed-buffer-allocations"></a>
+## OD2861 — Keymap writer dereferences failed output-buffer allocations [low-memory host-tool failure]
+
+`writeKeyMap()` allocates the raw HUNK buffer and relocation array, then immediately writes through both results without checking for NULL (`tools/mkamikeymap/writekeymap.c:112-128`). The raw allocation is initialized at `:115-120`; the relocation allocation is written at `:123-126`. These allocations are separate from the parser and default-name allocation failures in OD2500.
+
+**Trigger and consequence:** host memory is exhausted during explicit keymap generation or the selected keymap build step, and either output-buffer allocation fails. The host generator dereferences NULL and aborts instead of reporting a clean generation failure. **Affected configuration:** the selected `tools-mkkeymap` host tool and explicit invocations. **Confidence:** high for the unchecked allocations and immediate writes; allocation failure is conditional. Check each allocation and release any earlier buffer on failure. No allocation failure or build was induced; source-only.
+
 <a id="od3913-usb-hid-report-size-narrows-and-underflows-input-decoder"></a>
 ## OD3913 — USB HID Report Size narrowing underflows decoding and report sizing [malformed descriptor; conditional target]
 
