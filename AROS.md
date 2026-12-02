@@ -20179,7 +20179,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD6286](AROS-graphics-desktop.md#gd6286) — Animation startup dereferences its private state after allocation failure.** Source-only; see the detailed finding and coverage ledger.
 **[GD6287](AROS-graphics-desktop.md#gd6287) — Animation startup waits forever when a worker fails before its startup flag is observed.** Source-only; see the detailed finding and coverage ledger.
 **[GD6288](AROS-graphics-desktop.md#gd6288) — Animation direct-render frames self-copy their cache and never become ready.** Source-only; see the detailed finding and coverage ledger.
-**[GD6289](AROS-graphics-desktop.md#gd6289) — Animation remapping dereferences an unchecked high-color output allocation.** Source-only; see the detailed finding and coverage ledger.
+**[GD6289](AROS-graphics-desktop.md#gd6289) — Animation remapping can dereference a failed output-buffer allocation in HAM and high-color conversions.** Source-only; see the detailed finding and coverage ledger.
 **[GD6290](AROS-graphics-desktop.md#gd6290) — Animation marks a frame ready even when remapping did no work.** Source-only; see the detailed finding and coverage ledger.
 **[GD6291](AROS-graphics-desktop.md#gd6291) — Animation preferences ignore the documented `MATCHCLASS` filter.** Source-only; see the detailed finding and coverage ledger.
 **[GD6292](AROS-graphics-desktop.md#gd6292) — Animation shuttle handling divides by zero for an accepted zero tick interval.** Source-only; see the detailed finding and coverage ledger.
