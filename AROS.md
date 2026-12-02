@@ -14858,6 +14858,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 **[OD9912](AROS-other-drivers.md#od9912)** — USB and Bluetooth HID parsers leave open collection trees unreachable on parse failure; USB can also accept a report after nested-collection allocation failure, silently dropping its input mappings. Conditional; source-only.
 
 **[OD11879](AROS-other-drivers.md#od11879)** — On a PFS3 volume formatted with the selected large-file-enabled handler, its legacy `ExamineFH()` size clamp makes DiskImage Generic advertise only 2 GiB minus one sector for larger raw images. Conditional on image size; source-only.
+**[OD11880](AROS-other-drivers.md#od11880-keyboard-abort-replies-before-setting-error)** — On ExecSMP, keyboard.device can reply an aborted queued read before setting `IOERR_ABORTED`, letting a remote waiter consume the old success value. Conditional on a separate task aborting while the request owner waits on another CPU; source-only.
 **[OD11877](AROS-other-drivers.md#od11877-androidgfx-ignores-display-registration-error) — AndroidGfx pins itself as initialized and returns success when display registration fails.** Conditional on AndroidGfx being enabled and graphics registration failing; source-only.
 **[OD11854](AROS-other-drivers.md#od11854-lowlevel-rejects-the-documented-null-tag-list-no-op) — LowLevel returns FALSE for a valid-port `SetJoyPortAttrsA()` call with a NULL list, contrary to the documented successful no-op. External API caller; source-only.**
 
