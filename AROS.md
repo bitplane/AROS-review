@@ -21930,6 +21930,7 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 **[EK11185](AROS-exec-kernel.md#ek11185)** — Optional SMP-Trace prints `MISMATCH` when the semaphore-protected counter is wrong, but still exits `RETURN_OK`; conditional on a counter mismatch and a runner that uses exit status. Source-only.
 
 **[EK11186](AROS-exec-kernel.md#ek11186)** — `ObtainSemaphoreList()` can skip its wait phase when 32,768 contended entries wrap the signed 16-bit count; without consistency checks, a paired `ReleaseSemaphoreList()` can then transfer ownership while the prior owner may still be active. The only maintained C caller is an explicit SMP test with a four-entry list; the finding remains conditional on a public caller providing a much larger list. Source-only.
+**[EK11187](AROS-exec-kernel.md#ek11187)** — `NewCreateTask()` can accept an all-zero `TASKTAG_AFFINITY` mask, return success, and leave the task READY but ineligible on every CPU; callers waiting for startup can hang. No checked-in caller supplies an empty mask; public API trigger, medium confidence. Source-only.
 
 ## Coverage status refresh — 2026-12-02 (Virtgroup public header)
 
