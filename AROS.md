@@ -22156,3 +22156,8 @@ Crediting the selected Nouveau `nvkm/subdev/i2c/bit.c` body (159 C code lines) a
 ## Coverage status refresh — 2026-12-03 (Nouveau I2C base full-body credit)
 
 Crediting the selected Nouveau `nvkm/subdev/i2c/base.c` body (324 C code lines) after tracing DCB construction, event dispatch, subdevice lifecycle, and error cleanup advances Graphics/Desktop to 560,570/589,956 (95.02%) and additive coverage to 3,112,585/3,229,444 (96.38%). Rechecked GD15586 and GD15588. Withdrew the apparent GD15590 pad-allocation cleanup issue: `pad` is set to NULL by `nvkm_i2c_pad_find()` before the constructor call, so failed allocation leaves the cleanup pointer NULL. Graphics/Desktop's file denominator and broader I2C backend/platform/caller closure remain open. Source-only; no allocation failure or runtime behavior was exercised.
+
+
+## Coverage status refresh — 2026-12-03 (Nouveau DCB I2C parser full-body credit)
+
+Crediting the selected Nouveau `nvkm/subdev/bios/i2c.c` body (125 C code lines) after tracing table formats, CCB entry decoding, BMP fallback, and the initializer callers advances Graphics/Desktop to 560,695/589,956 (95.04%) and additive coverage to 3,112,710/3,229,444 (96.39%). GD15586 was rechecked; no new finding was established. Graphics/Desktop's file denominator and broader BIOS/I2C caller closure remain open. Source-only; no BIOS image or runtime behavior was exercised.
