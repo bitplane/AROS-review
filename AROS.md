@@ -22005,4 +22005,6 @@ Revalidated GD6098 and GD6099 against the pinned MUI list, Intuition screen life
 
 **[GD15565](AROS-graphics-desktop.md#gd15565-sync-description-expansion-overwrites-sync-fields) — Generic GFX Sync description formatting can overwrite adjacent mode bounds through an unchecked raw copy or truncated numeric expansion. The selected m68k Picasso96 route depends on external BoardInfo containing a 32-character name; no such maintained producer was found. Source-only; see the [provider census](AROS-graphics-desktop-coverage.md#generic-sync-description-provider-census-continuation-gd15565-qualified-no-new-finding-or-source-bodypathloc-credit-2026-12-03).
 
+**[GD15566](AROS-graphics-desktop.md#gd15566-sysmon-cpu-display-mode-state-can-diverge-after-group-creation-failure) — SysMon records the requested CPU display class/mode before constructing its replacement; if outer object creation fails, the old display remains and repeated selection can be suppressed. Conditional on replacement construction failure and retrying that menu mode. Source-only.**
+
 **[OD9956](AROS-other-drivers.md#od9956)** — In DEBUG builds, SimpleMIDI's Note On/Off log reads `note` and/or `velocity` before initialization; ordinary builds discard those expressions and MIDI mapping is unaffected. Source-only.
