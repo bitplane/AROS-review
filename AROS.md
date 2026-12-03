@@ -14389,7 +14389,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **[OD2883](AROS-other-drivers.md#od2883) — — Input and Controller HIDD fanout can race consumer disposal** Source-only.
 
-**[OD3064](AROS-other-drivers.md#od3064) — — PCNet32 never decrements its per-unit open count [conditional]** Source-only.
+**[OD3064](AROS-other-drivers.md#od3064) — withdrawn: final-close expunge unloads PCNet32 and resets the unit count; failed-Open count effects are covered by OD3066.** Source-only recheck.
 
 **[OD3065](AROS-other-drivers.md#od3065) — — PCNet32 replaces and leaks its DMA rings on every shared Open [conditional]** Source-only.
 
@@ -15264,7 +15264,7 @@ Coverage-link repair: GD10288's coverage link now resolves to the explicit `setr
 
 **OD11115 — Hosted Unix parallel HIDD failure cleanup treats its zero-cleared descriptor as open when UnixIO object allocation fails, then calls cleanup methods through a NULL object.** Conditional on hosted Unix parallel HIDD unit construction and the UnixIO-object allocation failure. See [OD11115](AROS-other-drivers.md#od11115) and the [constructor failure trace](AROS-other-drivers-coverage.md#hosted-parallel-hidd-unixio-allocation-failure-od11115). Source-only; no allocation failure or runtime operation was induced.
 
-**OD3064 — PCNet32 never decrements its per-unit open count, so closing an exclusive opener leaves future opens permanently busy; rejected busy opens also increment the count.** Selected by standard i386-PC and x86_64-PC workbench builds through the active network aggregate. See [OD3064](AROS-other-drivers.md#od3064-pcnet32-open-count-never-decreases) and the [Open/Close count trace](AROS-other-drivers-coverage.md#pcnet32-open-close-count-reconciliation-od3064). Source-only; no device operation was run.
+**OD3064 — withdrawn.** The claimed stale count after final Close is reset when the selected dynamic module is expunged and reloaded. Failed-Open effects are covered by [OD3066](AROS-other-drivers.md#od3066-pcnet32-close-stops-the-device-for-every-opener). See the [final-close lifecycle recheck](AROS-other-drivers-coverage.md#pcnet32-od3064-final-close-lifecycle-recheck-withdrawn-2026-12-03). Source-only; no device lifecycle was run.
 
 **OD3065 — PCNet32 overwrites and leaks its RX/TX DMA rings each time another shared opener starts the already-open unit.** Selected by standard i386-PC and x86_64-PC workbench builds through the active network aggregate. See [OD3065](AROS-other-drivers.md#od3065-pcnet32-restarts-and-leaks-dma-rings-on-every-shared-open) and the [shared-open allocation trace](AROS-other-drivers-coverage.md#pcnet32-shared-open-dma-ring-replacement-od3065). Source-only.
 
