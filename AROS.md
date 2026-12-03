@@ -21963,6 +21963,7 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 **[EK11193](AROS-exec-kernel.md#ek11193)** — Android hosted-bootstrap incremental builds can retain the Unix `kickstart.o`, which omits the JNI `Kick()` and `Kill()` exports Java invokes; startup then fails native-method lookup. Timestamp-dependent overlay selection; source-only.
 **[EK11194](AROS-exec-kernel.md#ek11194)** — an explicit iOS hosted-bootstrap incremental build can retain the Unix fork-based kicker instead of the iOS in-process entry path. Conditional on timestamp ordering; iOS packaging is separately blocked by EK11103; source-only.
 **[EK11195](AROS-exec-kernel.md#ek11195)** — the explicit iOS hosted-bootstrap target chain also selects the macOS Cocoa/AppKit bridge and Darwin framework flags. Likely SDK compile/link failure after the earlier iOS Objective-C blocker EK11103 is corrected; source-only.
+**[EK11196](AROS-exec-kernel.md#ek11196)** — when an unnamed task requests `TASKTAG_TASKMSGPORT`, a later ETask/context allocation failure can leak `NewAddTask()`’s synthesized name allocation. No maintained tag-port-only caller found; external/custom API path; source-only.
 
 ## Coverage status refresh — 2026-12-02 (Virtgroup public header)
 
