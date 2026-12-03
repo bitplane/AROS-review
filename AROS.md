@@ -22193,3 +22193,8 @@ The selected ICCSense BIOS parser, headers, generation constructor, and consumer
 ## Coverage status refresh — 2026-12-03 (Nouveau GK110 AUX callback)
 
 Crediting the full GK110 automatic-DPCD callback body, after rechecking GD15591, advances Graphics/Desktop to **561,917/589,956 C/header code lines (95.25%)** and additive three-area line coverage to **3,114,022/3,229,444 (96.43%)**. Graphics/Desktop path denominator and the broader caller/platform closure remain open. Source-only.
+
+
+## Scope checkpoint — 2026-12-03 (Nouveau NVKM I2C)
+
+Pinned-tree reconciliation confirms all **32/32** files in Nouveau's `nvkm/subdev/i2c/` directory have full source/header review (28 C files and four headers). The public I2C header, BIOS DCB I2C parser and ICCSense caller were tracked separately. This closes only the local I2C directory inventory; external clients, firmware/device contracts and the overall Graphics/Desktop, Exec/Kernel and Other Drivers audits remain open. Graphics/Desktop line coverage is **561,917/589,956 (95.25%)**; additive three-area line coverage is **3,114,022/3,229,444 (96.43%)**.
