@@ -18341,7 +18341,7 @@ Datatype aggregate scope correction (2026-11-09; no source-body/LOC credit): con
 
 **[OD2531](AROS-other-drivers.md#od2531) — A rejected exclusive SiS900 Open stops the NIC beneath existing shared clients and inflates the open count.** Conditional on a direct SANA-II client requesting `SANA2OPF_MINE` while the unit is shared; the checked AROSTCP caller opens shared. Standard i386-PC and x86-64-PC workbench targets select SiS900. Source-only.
 
-**[OD2532](AROS-other-drivers.md#od2532) — RTL8139 and SiS900 reject a short SANA-II Open by calling Close with `io_Unit` still NULL; their Close hooks dereference it.** Conditional on a malformed short request against an existing unit; no maintained short-request caller was found. Standard i386-PC and x86-64-PC workbench targets select both. Source-only.
+**[OD2532](AROS-other-drivers.md#od2532) — SANA-II short-Open cleanup is invalid in RTL8139, SiS900 and LPe32002.** RTL8139 and SiS900 dispatch Close with `io_Unit` still NULL and fault; LPe32002 assigns the unit but decrements opener/reference counts that were never acquired, poisoning the registered unit. Conditional on a malformed short request against an existing unit; no maintained short-request caller was found. Standard i386-PC and x86-64-PC workbench targets select these drivers. Source-only.
 
 **[OD3089](AROS-other-drivers.md#od3089) — SiS900 expunge signals its worker with a signal number instead of a mask and frees shared state without joining it.** The worker does not recognize the shutdown signal; expunge can leave it running against freed unit memory and an unmapped PCI BAR. Applies to selected i386-PC/x86-64-PC SiS900 targets; source-only.
 
