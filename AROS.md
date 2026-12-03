@@ -20724,8 +20724,8 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD6095](AROS-graphics-desktop.md#gd6095) — C:Unpack divides progress by zero when its input does not support seeking.**
 **[GD6096](AROS-graphics-desktop.md#gd6096) — C:Unpack retries forever when a destination write returns zero bytes.**
 **[GD6097](AROS-graphics-desktop.md#gd6097) — WBRun dereferences a failed tag-list allocation when arguments are supplied.**
-**[GD6098](AROS-graphics-desktop.md#gd6098) — ScreenGrabber keeps public-screen node pointers after releasing Intuition's list lock.**
-**[GD6099](AROS-graphics-desktop.md#gd6099) — ScreenGrabber leaves Save enabled after disposing its image and failing to create a replacement.**
+**[GD6098](AROS-graphics-desktop.md#gd6098) — ScreenGrabber retains raw public-screen nodes after releasing Intuition's list lock; closing a listed screen can leave freed nodes for later MUI redraw/selection callbacks.**
+**[GD6099](AROS-graphics-desktop.md#gd6099) — After a failed second PNG capture, ScreenGrabber leaves Save enabled; saving opens with `MODE_NEWFILE` then calls `DoMethodA(NULL)`, which returns without writing and can leave an overwritten screenshot empty.**
 **[GD6100](AROS-graphics-desktop.md#gd6100) — CPUInfo's verbose x86 probe executes CPUID without checking that the processor supports it.**
 **[GD6102](AROS-graphics-desktop.md#gd6102) — The AMD CPUInfo parser leaks its temporary buffer when the extended CPUID range is absent.**
 **[GD6103](AROS-graphics-desktop.md#gd6103) — The Cyrix CPUInfo parser leaks its temporary buffer when extended CPUID is absent.**
@@ -21984,3 +21984,8 @@ Re-read `unit.h` and `e1000_82543.h` and matched their declarations to definitio
 ## Graphics/Desktop m68k RGB conversion coverage update — 2026-12-03
 
 Completed the full 35 `cloc 2.06` C-line body review of the architecture-selected `arch/m68k-amiga/hidd/gfx/rgbconv.c`, including its four registered endian-specific conversions and generic `ConvertPixels` dispatch. No distinct defect was established. The coverage note is in [AROS-graphics-desktop-coverage.md](AROS-graphics-desktop-coverage.md#m68k-amiga-graphics-rgb-conversion-source-pass-2026-12-03). Updated represented-source line measures: Graphics/Desktop **552,078/589,247 (93.69%)**, Exec/Kernel **319,851/377,249 (84.79%)**, and Other Drivers **2,230,928/2,261,473 (98.65%)**. The additive three-area measure is **3,102,857/3,227,969 (96.12%)**, with shared paths potentially counted in more than one area. This small path addition does not resolve the missing subsystem-wide Graphics/Desktop or deduplicated file denominators. These are body-read measures, not bug-hunt completeness; caller, configuration, platform and candidate-validation closure remain open. Source-only; no build or conversion was run.
+
+
+## ScreenGrabber selected-caller findings rechecked — 2026-12-03
+
+Revalidated GD6098 and GD6099 against the pinned MUI list, Intuition screen lifetime, `DoMethodA()` null handling and DOS `MODE_NEWFILE` contract. The `#MM-` dependency selects ScreenGrabber through the full Workbench tools aggregate. GD6099's failure consequence is an empty/truncated output file, rather than a method dispatch through NULL: the selected `DoMethodA()` guard returns before dispatch after the save path has opened the destination. All 19 selected translation catalogs match the 22 default message IDs and placeholder signatures; translation wording remains unreviewed. No body-line credit changed, and no build, screen transition, datatype allocation failure, file save or catalog generation was run; source-only. See the [ScreenGrabber coverage and caller recheck](AROS-graphics-desktop-coverage.md#L2116).
