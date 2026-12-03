@@ -22123,3 +22123,10 @@ Crediting the selected Nouveau `nvkm/subdev/i2c/auxch.c` body (163 C code lines)
 ## Coverage status refresh — 2026-12-03 (Nouveau G94/GF119 AUX full-body credit)
 
 Crediting the selected Nouveau `auxg94.c`, `auxgf119.c`, `padg94.c`, `padgf119.c` and `g94.c` bodies (270 C code lines total) after tracing DCB channel parsing, constructor selection, transfer callers, register polling and interrupt mapping advances Graphics/Desktop to 559,463/589,956 (94.83%) and additive coverage to 3,111,478/3,229,444 (96.35%). GD15585 was rechecked; no independent finding was added. The Graphics/Desktop file denominator and broader AUX backend/platform/caller closure remain open. Source-only; no device or runtime behavior was exercised.
+
+
+**[GD15586](AROS-graphics-desktop.md#gd15586-nouveau-i2c-bios-aux-channel-not-range-checked)** — Nouveau accepts DCB BIOS AUX channel indices beyond the selected G94/GM200 channel count and uses them in register-offset calculations. Requires inconsistent firmware metadata and an optional Nouveau DP path; hardware consequence is conditional. Source-only.
+
+## Coverage status refresh — 2026-12-03 (Nouveau GM200 AUX full-body credit)
+
+Crediting the selected Nouveau `auxgm200.c`, `padgm200.c` and `gm200.c` bodies (207 C code lines total) after reviewing the AUX transfer/error path and tracing BIOS channel values through object construction to DP output use advances Graphics/Desktop to 559,670/589,956 (94.87%) and additive coverage to 3,111,685/3,229,444 (96.35%). Added GD15586 for parsed channel indices beyond G94/GM200 channel counts being used in register-offset calculations. The Graphics/Desktop file denominator and broader AUX backend/platform/caller closure remain open. Source-only; no device or runtime behavior was exercised.
