@@ -21951,7 +21951,7 @@ The latest coverage-ledger checkpoints are Graphics/Desktop **552,028/589,212 C/
 **[EK11189](AROS-exec-kernel.md#ek11189)** — native RISC-V SMP idle-task setup leaks its temporary task-name allocation. Conditional on the unsupported/manual configuration and a functioning startup path; source-only.
 **[EK11190](AROS-exec-kernel.md#ek11190)** — if native RISC-V SMP idle-task name allocation fails, `NewCreateTaskA()` passes NULL to `strlen()` and faults. Conditional on the manual configuration and allocation failure; source-only.
 **[EK11191](AROS-exec-kernel.md#ek11191)** — `NewCreateTaskA()` reads `ml_ME[2]` beyond its two-entry `MemList` when both task name and task message port are omitted; a selected ARM32 Raspberry Pi SMP processor caller takes this path. Later name-based lookup may fault; source-only.
-**[EK11192](AROS-exec-kernel.md#ek11192)** — timestamp-sensitive Linux hosted-bootstrap incremental builds can reuse the Unix no-op `preboot.o`, leaving the Linux allocator wrappers without their AROS-thread `Forbid()`/`Permit()` guard. The shared object path and overlay order are source-traced; observable allocator failure is conditional; source-only.
+**[EK11192](AROS-exec-kernel.md#ek11192)** — timestamp-sensitive Linux hosted-bootstrap incremental builds can reuse the Unix no-op `preboot.o`; the selected Linux `malloc.o` then has an unresolved `arostid` reference and the bootstrap link fails. The shared path and overlay order are source-traced; the timestamp trigger is conditional; source-only.
 
 ## Coverage status refresh — 2026-12-02 (Virtgroup public header)
 
