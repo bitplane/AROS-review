@@ -22188,3 +22188,8 @@ The public/private I2C headers and selected ICCSense caller were reviewed; GD155
 ## Coverage status refresh — 2026-12-03 (Nouveau ICCSense BIOS parser)
 
 The selected ICCSense BIOS parser, headers, generation constructor, and consumer paths were reviewed; no additional parser defect was established, and GD15592 remains conditional because `nvkm_iccsense_read_all()` has no checked-in caller. Graphics/Desktop advances to **561,895/589,956 C/header code lines (95.24%)** and additive three-area line coverage to **3,114,000/3,229,444 (96.43%)**. Its file denominator and external caller/platform closure remain open; the three-area goal is incomplete. Source-only.
+
+
+## Coverage status refresh — 2026-12-03 (Nouveau GK110 AUX callback)
+
+Crediting the full GK110 automatic-DPCD callback body, after rechecking GD15591, advances Graphics/Desktop to **561,917/589,956 C/header code lines (95.25%)** and additive three-area line coverage to **3,114,022/3,229,444 (96.43%)**. Graphics/Desktop path denominator and the broader caller/platform closure remain open. Source-only.
