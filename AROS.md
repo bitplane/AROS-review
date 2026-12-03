@@ -22130,3 +22130,10 @@ Crediting the selected Nouveau `auxg94.c`, `auxgf119.c`, `padg94.c`, `padgf119.c
 ## Coverage status refresh — 2026-12-03 (Nouveau GM200 AUX full-body credit)
 
 Crediting the selected Nouveau `auxgm200.c`, `padgm200.c` and `gm200.c` bodies (207 C code lines total) after reviewing the AUX transfer/error path and tracing BIOS channel values through object construction to DP output use advances Graphics/Desktop to 559,670/589,956 (94.87%) and additive coverage to 3,111,685/3,229,444 (96.35%). Added GD15586 for parsed channel indices beyond G94/GM200 channel counts being used in register-offset calculations. The Graphics/Desktop file denominator and broader AUX backend/platform/caller closure remain open. Source-only; no device or runtime behavior was exercised.
+
+
+**[GD15587](AROS-graphics-desktop.md#gd15587-nouveau-anx9805-aux-reply-read-errors-hidden)** — Nouveau converts failed ANX9805 AUX reply-byte I2C reads to `0xFB` and reports the transfer as successful. Optional bridge configuration and a reply-read failure required; source-only.
+
+## Coverage status refresh — 2026-12-03 (Nouveau ANX9805 bridge full-body credit)
+
+Crediting the selected Nouveau `anx9805.c` body (218 C code lines) after tracing bridge construction, I2C result handling, and the DP AUX caller advances Graphics/Desktop to 559,888/589,956 (94.90%) and additive coverage to 3,111,903/3,229,444 (96.36%). Added GD15587 for failed reply-byte reads being returned as data with a success status; GD15585 was rechecked. Graphics/Desktop's file denominator and broader AUX backend/platform/caller closure remain open. Source-only; no bridge or runtime behavior was exercised.
