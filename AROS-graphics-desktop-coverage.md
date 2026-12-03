@@ -27402,3 +27402,14 @@ Read the complete pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/disp/h
 ## Nouveau connector wrapper body pass (GD15562 added; 2026-12-03)
 
 Read the complete pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/disp/uconn.c` body (258 physical lines; 188 `cloc 2.06` C code lines), selected by `workbench/hidds/nouveau/sources.drm.mak:252`. Reviewed event source selection and event-bit translation for GSP/AUX/GPIO, connector/output matching, DP-DMS IRQ exception, connector type classification, shared-object ownership and locking, constructor validation, and teardown. Traced the `-EINVAL` overwrite in the unsupported-type default through `nvif_conn_ctor()` and the maintained DRM connector creation caller; added GD15562 because a DCB connector type explicitly called unimplemented is returned as a successful VGA-type connector. The trigger depends on an affected firmware DCB table; no ROM or runtime behavior was examined. This closes only the UCONN wrapper body and cited caller slices; the selected Nouveau inventory and wider Graphics/Desktop caller/configuration/platform scope remain open. Nouveau is not enabled by the default aggregate edges, and Graphics/Desktop's aggregate denominator remains unreconciled, so no subsystem percentage is recalculated. No display, connector, build or runtime behavior was exercised; source-only.
+
+## Nouveau optional display-manifest body inventory (pinned manifest lines 225-255; 2026-12-03)
+
+Compared the `engine/disp` source entries in `workbench/hidds/nouveau/sources.drm.mak` at the pinned snapshot with the body-review entries above. All 31 selected bodies have been read in full and are represented as reviewed here (the generation wrappers' entries are not claims that their shared callers or device behavior are fully closed):
+
+| Status | Pinned manifest source bodies |
+| --- | --- |
+| Full body reviewed | `base.c`, `chan.c`, `conn.c`, `dp.c`, `g84.c`, `g94.c`, `ga102.c`, `gf119.c`, `gk104.c`, `gk110.c`, `gm107.c`, `gm200.c`, `gp100.c`, `gp102.c`, `gt200.c`, `gt215.c`, `gv100.c`, `hdmi.c`, `head.c`, `ior.c`, `mcp77.c`, `mcp89.c`, `nv04.c`, `nv50.c`, `outp.c`, `tu102.c`, `uconn.c`, `udisp.c`, `uhead.c`, `uoutp.c`, `vga.c` |
+| Remaining full bodies in this manifest slice | None |
+
+This closes only the file-body pass for the 31 optional Nouveau display-engine sources. NVKM shared dependencies outside this manifest slice, BIOS/DCB data and callers, other Nouveau directories, target/configuration/platform selection and the Graphics/Desktop subsystem remain open. The Nouveau aggregate edges are disabled at this revision; this inventory does not change the reconciled subsystem denominator or percentage. Source-only; no device, build or runtime behavior was exercised.
