@@ -22231,3 +22231,5 @@ Pinned V3D sysinfo header update (2026-12-03): reviewed `drm-stubs/sys/sysinfo.h
 Pinned V3D Valgrind base-header update (2026-12-03): reviewed `drm-stubs/valgrind.h` (5 code lines); the V3D build undefines `HAVE_VALGRIND`, and no enabled Valgrind operation was identified. Graphics/Desktop coverage is **565,009/589,956 (95.77%)** and additive coverage **3,117,114/3,229,444 (96.52%)**. Source-only.
 
 Pinned V3D Valgrind memcheck-header update (2026-12-03): reviewed `drm-stubs/valgrind/memcheck.h` (7 code lines); its annotation macros are no-ops under the selected `HAVE_VALGRIND`-disabled build. Graphics/Desktop coverage is **565,016/589,956 (95.77%)** and additive coverage **3,117,121/3,229,444 (96.52%)**. Source-only.
+
+Pinned V3D DRM mode-header update (2026-12-03): reviewed the 3-line include-guard-only `drm-stubs/xf86drmMode.h`; no local `drmMode*` caller exists. Graphics/Desktop coverage is **565,019/589,956 (95.77%)** and additive coverage **3,117,124/3,229,444 (96.52%)**. External Mesa build closure remains open. Source-only.
