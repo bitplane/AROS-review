@@ -22172,3 +22172,8 @@ Crediting the selected Nouveau `nvkm/subdev/i2c/pad.c` body (84 C code lines) af
 ## Coverage status refresh — 2026-12-03 (Nouveau chipset I2C bus backend credit)
 
 Crediting the selected Nouveau `busnv04.c`, `busnv4e.c`, `busnv50.c`, and `busgf119.c` bodies (257 C code lines total) after reviewing GPIO/register operations, channel addressing, and constructor calls advances Graphics/Desktop to 561,036/589,956 (95.10%) and additive coverage to 3,113,051/3,229,444 (96.40%). GD15588 was rechecked; no additional finding was established. Graphics/Desktop's file denominator and broader I2C backend/platform/caller closure remain open. Source-only; no device or runtime behavior was exercised.
+
+
+## Coverage status refresh — 2026-12-03 (Nouveau AUX helper and generation wrappers)
+
+The `auxch.h` helper and its G94/GF119/GM200 transfer callers exposed GD15591: the callback's `enable` argument is ignored, so automatic DPCD reads remain disabled after callback-enabled manual AUX transfers. The header and nine generation/constructor bodies were reviewed; Graphics/Desktop advances to **561,182/589,956 C/header code lines (95.12%)**, and additive three-area line coverage to **3,113,197/3,229,444 (96.40%)**. Graphics/Desktop's path denominator remains unreconciled; broader I2C caller/platform closure and the other two area audits remain open. Source-only; no hardware or runtime behavior was exercised.
