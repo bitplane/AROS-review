@@ -22044,3 +22044,10 @@ Current full-body review-credit totals, reconciled from the newest explicit subs
 **[GD15578](AROS-graphics-desktop.md#gd15578-ga100-copy-engine-unhandled-interrupt-masks-vector)** — The GA100/GA102 legacy CE interrupt callback always returns `IRQ_NONE`; if no other pending handler returns `IRQ_HANDLED`, NVKM blocks the pending vector. Hardware event and copy-request consequences are unverified. Source-only; see the [coverage trace](AROS-graphics-desktop-coverage.md#nouveau-ga100-ce-full-body-and-interrupt-caller-pass-gd15578-added-2026-12-03).
 
 **[GD15579](AROS-graphics-desktop.md#gd15579-gt215-gf100-tiled-copy-offset-truncation)** — GT215/GF100 CE microcode calculates tiled offsets in 32-bit registers and loses high multiplication/shift bits before programming the address. Conditional on a valid tiled offset exceeding 4 GiB; hardware extent reachability remains unverified. Source-only; see the [coverage trace](AROS-graphics-desktop-coverage.md#gt215-gf100-tiled-offset-arithmetic-review-gd15579-2026-12-03).
+
+
+**[GD15580](AROS-graphics-desktop.md#gd15580-nouveau-clock-user-state-empty-list)** — A numeric Nouveau PSTATE_USER request on a reclocking-enabled clock with no parsed performance states can make clock-state validation read the empty-list sentinel as a pstate and conditionally falsely accept the request. Optional Nouveau/BIOS-state condition; no crash or hardware change claimed. Source-only; see the [coverage trace](AROS-graphics-desktop-coverage.md#nouveau-device-control-and-clock-state-review-gd15580-2026-12-03).
+
+## Coverage status refresh — 2026-12-03 (Nouveau device control full-body credit)
+
+Crediting the complete selected `nvkm/engine/device/ctrl.c` body (163 `cloc 2.06` C code lines) advances Graphics/Desktop to **552,950/589,956 (93.73%)** and the additive three-area measure to **3,104,965/3,229,444 (96.15%)**. GD15580 records a conditional empty-list state-validation candidate, with false acceptance and device reachability qualified. The Graphics/Desktop file denominator remains unreconciled; these are source-body credits, not subsystem completion. No build or runtime operation was run; source-only.
