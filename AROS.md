@@ -22014,3 +22014,5 @@ Revalidated GD6098 and GD6099 against the pinned MUI list, Intuition screen life
 **[GD15568](AROS-graphics-desktop.md#gd15568-vmm-reads-maxtransfer-beyond-short-dosenvec)** — VMM reads `de_MaxTransfer` beyond a legal short `DosEnvec`; the adjacent value can cause invalid paging chunk sizes, including a zero-progress write loop. Conditional on VMM using a device with an allocated vector shorter than 14 entries. Source-only.
 
 **[GD15569](AROS-graphics-desktop.md#gd15569-vmm-assumes-512-byte-sectors-on-4kn-ahci-nvme)** — Optional VMM direct-partition paging hard-codes 512-byte sectors; selected AHCI/NVMe 4Kn devices reject its 512-byte marker write and unaligned page offsets. Conditional on `PD_PART` with a 4 KiB disk/namespace. Source-only.
+
+**[GD15570](AROS-graphics-desktop.md#gd15570-vmware-generic-show-does-not-bound-bitmap-copy-to-framebuffer)** — Generic display `Show()` can copy a displayable bitmap wider than the VMware framebuffer pitch; the VMware CPU copy does not clip the destination, so the last row can write past framebuffer storage. Conditional on a direct VMwareSVGA HIDD client and hardware-cursor-capable configuration. Source-only.
