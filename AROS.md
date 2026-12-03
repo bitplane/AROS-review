@@ -22144,3 +22144,10 @@ Crediting the selected Nouveau `anx9805.c` body (218 C code lines) after tracing
 ## Coverage status refresh — 2026-12-03 (Nouveau I2C bus full-body credit)
 
 Crediting the selected Nouveau `nvkm/subdev/i2c/bus.c` body (199 C code lines) after tracing bus and pad lock paths, adapter setup, probe callbacks, and chipset constructor callers advances Graphics/Desktop to 560,087/589,956 (94.94%) and additive coverage to 3,112,102/3,229,444 (96.37%). Added GD15588 for NV04/NV4E/NV50/GF119 wrappers discarding common bus-constructor failures. Graphics/Desktop's file denominator and broader I2C backend/platform/caller closure remain open. Source-only; no I2C bus or runtime behavior was exercised.
+
+
+**[GD15589](AROS-graphics-desktop.md#gd15589-nouveau-bit-i2c-message-length-narrows)** — Nouveau's optional internal bit-banged I2C path narrows 16-bit message lengths to eight bits and reports truncated transfers as successful. Requires `CONFIG_NOUVEAU_I2C_INTERNAL` and a message longer than 255 bytes; source-only.
+
+## Coverage status refresh — 2026-12-03 (Nouveau internal I2C bit-engine full-body credit)
+
+Crediting the selected Nouveau `nvkm/subdev/i2c/bit.c` body (159 C code lines) after tracing bit-level protocol sequencing, error exits, and chipset bus callers advances Graphics/Desktop to 560,246/589,956 (94.96%) and additive coverage to 3,112,261/3,229,444 (96.37%). Added GD15589 for message-length narrowing in the conditional internal bit-bang implementation. Graphics/Desktop's file denominator and broader I2C backend/platform/caller closure remain open. Source-only; no device or runtime behavior was exercised.
