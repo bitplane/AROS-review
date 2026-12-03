@@ -22042,3 +22042,5 @@ Current full-body review-credit totals, reconciled from the newest explicit subs
 
 
 **[GD15578](AROS-graphics-desktop.md#gd15578-ga100-copy-engine-unhandled-interrupt-masks-vector)** — The GA100/GA102 legacy CE interrupt callback always returns `IRQ_NONE`; if no other pending handler returns `IRQ_HANDLED`, NVKM blocks the pending vector. Hardware event and copy-request consequences are unverified. Source-only; see the [coverage trace](AROS-graphics-desktop-coverage.md#nouveau-ga100-ce-full-body-and-interrupt-caller-pass-gd15578-added-2026-12-03).
+
+**[GD15579](AROS-graphics-desktop.md#gd15579-gt215-gf100-tiled-copy-offset-truncation)** — GT215/GF100 CE microcode calculates tiled offsets in 32-bit registers and loses high multiplication/shift bits before programming the address. Conditional on a valid tiled offset exceeding 4 GiB; hardware extent reachability remains unverified. Source-only; see the [coverage trace](AROS-graphics-desktop-coverage.md#gt215-gf100-tiled-offset-arithmetic-review-gd15579-2026-12-03).
