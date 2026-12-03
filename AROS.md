@@ -22056,3 +22056,12 @@ Crediting the complete selected `nvkm/engine/device/ctrl.c` body (163 `cloc 2.06
 ## Coverage status refresh — 2026-12-03 (Nouveau user-device interface full-body credit)
 
 Crediting the complete selected `nvkm/engine/device/user.c` body (288 `cloc 2.06` C code lines) advances Graphics/Desktop to **553,238/589,956 (93.78%)** and the additive three-area measure to **3,105,253/3,229,444 (96.15%)**. The pass found no additional candidate; the potential unreferenced device-lookup lifetime race remains unpromoted because no supported teardown overlap was established. The Graphics/Desktop file denominator remains unreconciled. These are source-body credits, not subsystem completion; no build or runtime operation was run.
+
+
+**[GD15581](AROS-graphics-desktop.md#gd15581-nouveau-pci-probe-failure-cleanup)** — If NVKM device construction fails after registry insertion, Nouveau's PCI probe returns without removing the partial device; it stays enabled and registered, blocking a retry for the same handle. Conditional on a post-registration probe failure. Source-only; see the [coverage trace](AROS-graphics-desktop-coverage.md#nouveau-pci-device-full-body-and-probe-unwind-pass-2026-12-03).
+
+**[GD15582](AROS-graphics-desktop.md#gd15582-nouveau-pci-dma-mask-failure-ignored)** — Nouveau ignores failure to establish the requested DMA mask and still reports device creation success, including when the 32-bit fallback fails. Conditional on platform DMA-mask rejection. Source-only; see the [coverage trace](AROS-graphics-desktop-coverage.md#nouveau-pci-device-full-body-and-probe-unwind-pass-2026-12-03).
+
+## Coverage status refresh — 2026-12-03 (Nouveau PCI full-body credit)
+
+Crediting the complete selected Nouveau `nvkm/engine/device/pci.c` body (1,611 `cloc 2.06` C code lines) advances Graphics/Desktop to **554,849/589,956 (94.05%)** and the additive three-area measure to **3,106,864/3,229,444 (96.20%)**. GD15581 records partial device/PCI cleanup omission after NVKM construction errors; GD15582 records unchecked DMA-mask setup failure. Graphics/Desktop's file denominator remains unreconciled. These are source-body credits, not subsystem completion. No PCI or DMA operation/build was run; source-only.
