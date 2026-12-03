@@ -12972,6 +12972,8 @@ GD5421 security.library removal-entrypoint recheck (2026-10-31): the selected ro
 
 **EK9067 — generic MMU absolute allocations leave free-byte accounting too high:** `mm_AllocAbs()` marks pages allocated but does not reduce `mh_Free`, while `KMS_Free` reports that field and `mm_Free()` adds freed bytes. This can misreport free memory and mislead later prechecks; the page map still guards actual allocation. Conditional on initialized generic `USE_MMU` use. See [EK9067](AROS-exec-kernel.md#ek9067) and the [linear allocator trace](AROS-exec-kernel-coverage.md#L3984). Source-only; no allocation or statistics query was run.
 
+**EK637 — generic MMU initialization reserves too much space for its byte-per-page map:** `mm_Init()` divides reserved map bytes by `sizeof(ULONG)` before comparing with the one-byte-per-page count, reducing allocatable memory. Roughly 768 KiB is lost in a 1 GiB/4 KiB-page example. Conditional on external/future initialization of the generic allocator; no checked-in startup enables it. See [EK637](AROS-exec-kernel.md#ek637) and the [linear allocator trace](AROS-exec-kernel-coverage.md#L17988). Source-only; no allocator initialization was run.
+
 
 **EK9068 — the shared RISC-V FDT reader does not bound header blocks or token payloads:** `FDT_Open()` trusts magic-valid offsets and sizes, while node/property traversal scans token and string data without checking those extents. Malformed firmware DTBs can disrupt boot or hardware discovery. Limited to selected OpenSBI consumers; the optional DWMAC target is not in the default network aggregate. See [EK9068](AROS-exec-kernel.md#ek9068) and the [shared FDT caller trace](AROS-exec-kernel-coverage.md#L3991). Source-only; no malformed DTB or boot was used.
 
