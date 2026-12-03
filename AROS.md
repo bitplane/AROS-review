@@ -22235,3 +22235,5 @@ Pinned V3D Valgrind memcheck-header update (2026-12-03): reviewed `drm-stubs/val
 Pinned V3D DRM mode-header update (2026-12-03): reviewed the 3-line include-guard-only `drm-stubs/xf86drmMode.h`; no local `drmMode*` caller exists. Graphics/Desktop coverage is **565,019/589,956 (95.77%)** and additive coverage **3,117,124/3,229,444 (96.52%)**. External Mesa build closure remains open. Source-only.
 
 Pinned V3D ioctl override update (2026-12-03): reviewed the 8 code lines in `v3d_aros_override.h`, matching its forced include to the shim definition; no caller-side error-contract claim is made without imported Mesa callers. Graphics/Desktop coverage is **565,027/589,956 (95.77%)** and additive coverage **3,117,132/3,229,444 (96.52%)**. Source-only.
+
+Pinned V3D class-config review (2026-12-03): checked `v3d.conf` against its five method definitions; no method-list mismatch was found. This configuration path adds no C/header line credit. V3D remains an optional explicit target, and external Mesa/build closure remains open. Source-only.
