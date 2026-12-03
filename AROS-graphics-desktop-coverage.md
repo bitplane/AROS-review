@@ -433,7 +433,7 @@ Strict local source credit is 785 / 785 `cloc 2.06` code lines (100%); the activ
 | `cocoa_intern.h` | 40 | Full body read; instance and host state checked against selected classes. |
 | `arch/all-unix/kernel/hostinterface.h` | 34 | Full body read; ring layout and event constants reconciled with producer/consumer. |
 | `cocoagfx_init.c` | 34 | Full body read; not selected by the current monitor target. |
-| `arch/all-darwin/bootstrap/cocoa_display.m` | 193 Objective-C | Full body read; selected by `arch/all-darwin/bootstrap/make.opts`. Traced fixed framebuffer initialization, resizable/scaled window, event coordinate conversion, ring publication through the Cocoa input HIDD, and IOSurface CPU access. Added GD10117 for unscaled mouse coordinates after resize, GD15374 for missing tertiary-button down/up producers, GD15375 for missing scroll-wheel producer/consumer support, and GD15473 for framebuffer writes without an IOSurface writer lock. |
+| `arch/all-darwin/bootstrap/cocoa_display.m` | 193 Objective-C | Full body read; selected by `arch/all-darwin/bootstrap/make.opts`. Traced fixed framebuffer initialization, resizable/scaled window, event coordinate conversion, ring publication through the Cocoa input HIDD, and IOSurface CPU access. Added GD10117 for unscaled mouse coordinates after resize, GD15374 for missing tertiary-button down/up producers, GD15375 for missing scroll-wheel producer/consumer support, and GD15473 for framebuffer writes without an IOSurface writer lock. The generated iOS hosted-bootstrap variant chain also reaches the Darwin target and Cocoa object; see Exec/Kernel EK11195 for the qualified cross-target build consequence. |
 | `mmakefile.src` | — | Target selection read; `cocoa.conf` is not present in this directory. |
 
 
