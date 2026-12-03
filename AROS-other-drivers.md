@@ -41015,11 +41015,9 @@ The selected Nouveau build includes `nvkm/subdev/i2c/bit.c` but its `USER_CPPFLA
 
 <a id="od11525-nouveau-iccsense-oneinit-leaks-parsed-bios-rail-table"></a>
 <a id="od11525"></a>
-## OD11525 — Nouveau ICCSense one-init leaks its parsed BIOS rail table
+## OD11525 — withdrawn duplicate of OD11246
 
-`nvbios_iccsense_parse()` allocates `cnt` rail records with `kmalloc_array()` and stores the pointer in the caller's `struct nvbios_iccsense` (`workbench/hidds/nouveau/drm/nouveau/nvkm/subdev/bios/iccsense.c:75-79`). The only caller, `nvkm_iccsense_oneinit()`, places that structure on its stack, iterates the records, and returns without freeing `stbl.rail` (`workbench/hidds/nouveau/drm/nouveau/nvkm/subdev/iccsense/base.c:221-243,259-294`). The ICCSense destructor frees the separately allocated sensor and live-rail list nodes, but has no pointer to this temporary parsed array (`base.c:131-145`). For every successful parse with at least one entry, the array becomes unreachable at return and remains allocated for the device lifetime.
-
-**Trigger and consequence:** initialize an optional Nouveau device whose BIOS has a supported, nonempty ICCSENSE table. One rail-array allocation is permanently leaked per ICCSense one-init; it is bounded by the BIOS entry count but is not released on normal completion or the later `-ENOMEM` exit. **Affected configuration:** optional Nouveau HIDD on supported devices with a populated ICCSENSE BIOS table. **Confidence:** high for the allocation, sole caller, and missing release; no device or allocation failure was exercised. Free the parsed rail array after the consumer loop and on every post-parse return. Source-only.
+Withdrawn after the ICCSENSE parser and its sole one-init consumer were re-read in full. OD11525 describes the same lost `stbl.rail` allocation and lifetime as canonical finding [OD11246](#od11246); no independent root cause or consequence remains under this ID.
 
 <a id="od11526-nouveau-iccsense-power-calculation-overflows-signed-int"></a>
 <a id="od11526"></a>
