@@ -38,8 +38,8 @@ The PC post-initialization path calls `acpi_Init()` before `ictl_Initialize()` (
 The earlier candidate misread `0x4000` as enabling the Paula master interrupt. `INTENA` uses bit 15 as SET/CLR and bit 14 as master enable (`compiler/include/hardware/intbits.h:40-43`), so `0x4000` clears master interrupts and `0xC000` sets them. `m68k_VoluntarySwitch()` disables Paula master interrupts at `arch/m68k-all/exec/switch.S:54` before rechecking `tc_SigRecvd`, then sets `TS_WAIT` and links the task into `TaskWait` (`:60-75`); it re-enables interrupts only after those list writes (`:76-80`). The signal-check and queue-publication window claimed by the finding is therefore protected. EK10937 is withdrawn; no bug is established by that transition. Source-only.
 
 
-<a id="ek11198"></a>
-### EK11198 — Generic Exec can use a failed interrupt allocation after a dead-end alert returns [conditional]
+<a id="ek11201"></a>
+### EK11201 — Generic Exec can use a failed interrupt allocation after a dead-end alert returns [conditional]
 
 During generic Exec initialization, each interrupt-vector record is allocated at `rom/exec/exec_init.c:226-227` (or `:247-249` for the soft-interrupt vector). On allocation failure the code calls `Alert(AT_DeadEnd | ...)`, but if that call returns it immediately computes the embedded `SoftIntList` and writes through `is` (`:229-241,250-259`). The failure branch therefore does not prevent a null dereference or invalid vector installation.
 
