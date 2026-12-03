@@ -22151,3 +22151,10 @@ Crediting the selected Nouveau `nvkm/subdev/i2c/bus.c` body (199 C code lines) a
 ## Coverage status refresh — 2026-12-03 (Nouveau internal I2C bit-engine full-body credit)
 
 Crediting the selected Nouveau `nvkm/subdev/i2c/bit.c` body (159 C code lines) after tracing bit-level protocol sequencing, error exits, and chipset bus callers advances Graphics/Desktop to 560,246/589,956 (94.96%) and additive coverage to 3,112,261/3,229,444 (96.37%). Added GD15589 for message-length narrowing in the conditional internal bit-bang implementation. Graphics/Desktop's file denominator and broader I2C backend/platform/caller closure remain open. Source-only; no device or runtime behavior was exercised.
+
+
+**[GD15590](AROS-graphics-desktop.md#gd15590-nouveau-anx9805-pad-failure-uninitialized-cleanup)** — ANX9805 pad allocation failure leaves the output pointer unset, then Nouveau cleanup deletes that uninitialized pointer. Optional Nouveau bridge path and allocation failure required; source-only.
+
+## Coverage status refresh — 2026-12-03 (Nouveau I2C base full-body credit)
+
+Crediting the selected Nouveau `nvkm/subdev/i2c/base.c` body (324 C code lines) after tracing DCB construction, event dispatch, subdevice lifecycle, and error cleanup advances Graphics/Desktop to 560,570/589,956 (95.02%) and additive coverage to 3,112,585/3,229,444 (96.38%). Rechecked GD15586 and GD15588, and added GD15590 for the ANX9805 pad-allocation cleanup path. Graphics/Desktop's file denominator and broader I2C backend/platform/caller closure remain open. Source-only; no allocation failure or runtime behavior was exercised.
