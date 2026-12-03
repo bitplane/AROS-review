@@ -22107,3 +22107,9 @@ Crediting the selected Nouveau `nvkm/core/firmware.c` body (230 C code lines) af
 ## Coverage status refresh — 2026-12-03 (Nouveau GPU-object-core full-body credit)
 
 Crediting the selected Nouveau `nvkm/core/gpuobj.c` body (212 C code lines) advances Graphics/Desktop to 559,030/589,956 (94.76%) and additive coverage to 3,111,045/3,229,444 (96.33%). Rechecked the existing memcpy-from destination defect as OD10048 in Other Drivers; no callsite was found and no duplicate GD finding was added. Graphics/Desktop's file denominator and broader caller/platform closure remain open. Source-only; no build or runtime behavior was exercised.
+
+## Review update — 2026-12-03 (Nouveau DisplayPort full-body revisit)
+
+**[GD15584](AROS-graphics-desktop.md#gd15584-nouveau-dp-pattern-aux-error-uses-uninitialized-byte)** — Nouveau ignores AUX errors while setting DisplayPort training patterns; a failed read leaves the local sink-pattern byte uninitialized, and a failed write is not reported to the training loop. Conditional on AUX failure during training; possible source/sink pattern mismatch and failed link training. Source-only; see the [coverage trace](AROS-graphics-desktop-coverage.md#nouveau-dp-full-body-aux-pattern-error-revisit-gd15584-2026-12-03).
+
+The DP source body already had full-body credit, so this revisit adds no lines or paths to the aggregate percentages. GD15556 and GD15557 were also rechecked and retained with their existing trigger conditions. No AUX transaction, link training, build, or runtime behavior was exercised.
