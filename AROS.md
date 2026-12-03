@@ -22233,3 +22233,5 @@ Pinned V3D Valgrind base-header update (2026-12-03): reviewed `drm-stubs/valgrin
 Pinned V3D Valgrind memcheck-header update (2026-12-03): reviewed `drm-stubs/valgrind/memcheck.h` (7 code lines); its annotation macros are no-ops under the selected `HAVE_VALGRIND`-disabled build. Graphics/Desktop coverage is **565,016/589,956 (95.77%)** and additive coverage **3,117,121/3,229,444 (96.52%)**. Source-only.
 
 Pinned V3D DRM mode-header update (2026-12-03): reviewed the 3-line include-guard-only `drm-stubs/xf86drmMode.h`; no local `drmMode*` caller exists. Graphics/Desktop coverage is **565,019/589,956 (95.77%)** and additive coverage **3,117,124/3,229,444 (96.52%)**. External Mesa build closure remains open. Source-only.
+
+Pinned V3D ioctl override update (2026-12-03): reviewed the 8 code lines in `v3d_aros_override.h`, matching its forced include to the shim definition; no caller-side error-contract claim is made without imported Mesa callers. Graphics/Desktop coverage is **565,027/589,956 (95.77%)** and additive coverage **3,117,132/3,229,444 (96.52%)**. Source-only.
