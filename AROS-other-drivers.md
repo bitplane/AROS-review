@@ -266,6 +266,16 @@ The producer is selected for real-time status bytes (`msg >= 0xf8000000`) in `Mi
 
 **Trigger and consequence:** an open new-format CAMD port sends enough real-time MIDI messages over time to cross the 1,025-byte ring boundary. Both cursors then continue beyond the allocated buffer because their end pointer is never set. **Affected configuration:** AROS builds using the CAMD library and a selected MIDI driver with real-time output; the checked EMU10kx companion is built for m68k when the EMU10kx driver target is selected. `workbench-libs-camd` is explicitly buildable but is not selected by the checked-in `workbench-libs-complete` edge. **Confidence:** high for the constructor and cursor logic; no MIDI traffic or runtime corruption was exercised. Set `bufferend_rt = buffer_rt + OUTBUFFERSIZE_RT` and retain separate read/write wrap checks. Source-only.
 
+<a id="od1469"></a>
+## OD1469 — CAMD three-byte SysEx filters compare the first ID byte three times [conditional API use]
+
+`PutSysEx2Link()` collects a completed SysEx message's first three ID bytes into `msg2.status`, `msg2.data1`, and `msg2.data2`, then calls `PutMidi2Link()` (`workbench/libs/camd/sysexdistr.c:61-69`). When the receiver link's filter mode includes `SXFM_3Byte`, the filter branch in `PutMidi2Link()` compares `sxf_ID1` against `msg2.status` three times; it never compares `sxf_ID2` or `sxf_ID3` with the second and third message bytes (`workbench/libs/camd/mididistr.c:49-59`). The public header defines separate ID fields and the `SXFM_3Byte` mode bit (`compiler/include/midi/camd.h:69-89,118-122`). `SetMidiLinkAttrsA()` accepts the `MLINK_SysExFilterX` tag and stores its packed data in this filter union (`workbench/libs/camd/setmidilinkattrsa.c:125-130`). The ordinary `MLINK_SysExFilter` tag zeroes the mode byte and does not select this branch; this finding is limited to a packed X-tag value that selects three-byte mode.
+
+**Trigger and consequence:** an external CAMD client configures a receiver link with a packed three-byte X filter and a MidiNode with a SysEx receive buffer, then delivers a completed SysEx message. If the first ID byte differs from the configured first ID, the code rejects the message; if it matches, the code accepts it regardless of the configured second and third IDs. Thus valid matching messages can be dropped and nonmatching messages can be delivered. A repository-wide search found no checked-in `MLINK_SysExFilterX` caller, and the packed X-tag encoding has no checked-in usage example, so practical reachability remains conditional on external API use.
+
+**Affected configuration:** builds that include the explicitly buildable `workbench-libs-camd` target; its aggregate edge is not selected by the pinned default workbench-libraries target. No architecture-specific branch was identified. **Confidence:** high that the selected three-byte branch compares the wrong fields and has the stated result; medium for supported API reachability because the packed X-tag encoding is not documented in this tree and no maintained caller was found. Compare `sxf_ID1/2/3` with `status/data1/data2` respectively. No MidiNode, filter, SysEx input, or build was exercised; source-only.
+
+
 <a id="od1470"></a>
 ## OD1470 — CAMD receive queue advertises more capacity than its full check permits [conditional API use]
 
