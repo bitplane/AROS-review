@@ -14393,7 +14393,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **[OD3065](AROS-other-drivers.md#od3065) — — PCNet32 replaces and leaks its DMA rings on every shared Open [conditional]** Source-only.
 
-**[OD3066](AROS-other-drivers.md#od3066) — — PCNet32 stops the NIC on every Close; nested failed-Open Close can expunge and unload the code still executing in Open [shared-open conditional]** Source-only.
+**[OD3066](AROS-other-drivers.md#od3066) — — PCNet32 stops the NIC on every Close; failed-Open Close can unload executing code with a live opener or underflow the open count and strand the loaded device without one** Source-only.
 
 **[OD3423](AROS-other-drivers.md#od3423) — — USB printer class trusts short GET_DEVICE_ID responses [conditional]** Source-only.
 
@@ -15268,7 +15268,7 @@ Coverage-link repair: GD10288's coverage link now resolves to the explicit `setr
 
 **OD3065 — PCNet32 overwrites and leaks its RX/TX DMA rings each time another shared opener starts the already-open unit.** Selected by standard i386-PC and x86_64-PC workbench builds through the active network aggregate. See [OD3065](AROS-other-drivers.md#od3065-pcnet32-restarts-and-leaks-dma-rings-on-every-shared-open) and the [shared-open allocation trace](AROS-other-drivers-coverage.md#pcnet32-shared-open-dma-ring-replacement-od3065). Source-only.
 
-**OD3066 — PCNet32 stops the NIC on every Close, including failed Opens; a nested failed-Open Close can consume an existing device reference, expunge the module and synchronously unload code still executing in `Open()`.** Selected by standard i386-PC and x86_64-PC workbench builds through the active network aggregate. See [OD3066](AROS-other-drivers.md#od3066-pcnet32-close-stops-the-device-for-every-opener), the [shared-close/rejected-Open trace](AROS-other-drivers-coverage.md#pcnet32-shared-close-rejected-open-od3066), and the [segment-unload trace](AROS-other-drivers-coverage.md#pcnet32-failed-open-synchronous-segment-unload-trace-od3066-expanded-2026-12-03). The expunge path requires a live shared opener and failed Open; source-only, no request or device was run.
+**OD3066 — PCNet32 stops the NIC on every Close; failed-Open cleanup can expunge and unload code still executing in `Open()` when a successful opener exists, or underflow the open count and strand the loaded device when no opener exists.** Selected by standard i386-PC and x86_64-PC workbench builds through the active network aggregate. See [OD3066](AROS-other-drivers.md#od3066-pcnet32-close-stops-the-device-for-every-opener), the [shared-close/rejected-Open trace](AROS-other-drivers-coverage.md#pcnet32-shared-close-rejected-open-od3066), and the [segment-unload trace](AROS-other-drivers-coverage.md#pcnet32-failed-open-synchronous-segment-unload-trace-od3066-expanded-2026-12-03). Requires an initialized PCNet32 unit and one of the stated Open/Close paths; source-only, no request or device was run.
 
 
 **OD11116 — Nouveau USERD offset range validation can wrap:** on the generic NVIF path with a no-BAR USERD backend, `ouserd + USERD_size` can wrap and pass the memory-size check, after which the offset is used for USERD initialization and RAMFC setup. The checked-in Nouveau client uses offset zero; this remains conditional on a generic caller supplying a wrapping nonzero offset. See [OD11116](AROS-other-drivers.md#od11116) and the [source trace](AROS-other-drivers-coverage.md#nouveau-userd-offset-range-check-od11116). Source-only; no request or hardware was run.
