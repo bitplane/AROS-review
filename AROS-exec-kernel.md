@@ -13215,7 +13215,7 @@ When `KernelArgs` is still NULL and the configuration contains a nonempty `argum
 
 <a id="ek11198-kernel-cpumask-free-api-return-type-mismatch"></a>
 <a id="ek11198"></a>
-## EK11198 — `KrnFreeCPUMask()` has inconsistent configured and implemented return types
+## EK11202 — `KrnFreeCPUMask()` has inconsistent configured and implemented return types
 
 The public kernel function list declares `void *KrnFreeCPUMask(void *)` (`rom/kernel/kernel.conf:81`). The generated clib prototype preserves that return type (`tools/genmodule/writeincclib.c:39-48`), and the AROS vector-call macro casts the vector entry to a function pointer returning the configured type (`compiler/arossupport/include/libcall.h:588-593`). The generic implementation and the all-PC override instead define `AROS_LH1(void, KrnFreeCPUMask, ...)` and return without a value (`rom/kernel/freecpumask.c:17-23,44-49`; `arch/all-pc/kernel/freecpumask.c:15-17,25-40`). The ARM-native and AArch64-native overrides use `void *` and return `NULL` (`arch/arm-native/kernel/freecpumask.c:16-26`; `arch/aarch64-native/kernel/freecpumask.c:16-26`).
 
