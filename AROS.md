@@ -22113,4 +22113,9 @@ Crediting the selected Nouveau `nvkm/core/gpuobj.c` body (212 C code lines) adva
 **[GD15584](AROS-graphics-desktop.md#gd15584-nouveau-dp-pattern-aux-error-uses-uninitialized-byte)** — Nouveau ignores AUX errors while setting DisplayPort training patterns; a failed read leaves the local sink-pattern byte uninitialized, and a failed write is not reported to the training loop. Conditional on AUX failure during training; possible source/sink pattern mismatch and failed link training. Source-only; see the [coverage trace](AROS-graphics-desktop-coverage.md#nouveau-dp-full-body-aux-pattern-error-revisit-gd15584-2026-12-03).
 
 The DP source body already had full-body credit, so this revisit adds no lines or paths to the aggregate percentages. GD15556 and GD15557 were also rechecked and retained with their existing trigger conditions. No AUX transaction, link training, build, or runtime behavior was exercised.
+
 **[GD15585](AROS-graphics-desktop.md#gd15585-nouveau-dp-aux-length-exceeds-fixed-backend-buffers)** — A raw Nouveau DP AUX method request can set a length above its 16-byte payload; selected G94, GM200 and ANX9805 backends copy that length through fixed stack buffers. Requires optional Nouveau and a raw/custom NVIF caller; source-only.
+
+## Coverage status refresh — 2026-12-03 (Nouveau NVKM AUX channel full-body credit)
+
+Crediting the selected Nouveau `nvkm/subdev/i2c/auxch.c` body (163 C code lines) after reviewing AUX transfer chunking, lock ownership, adapter setup/teardown, and direct transfer callers advances Graphics/Desktop to 559,193/589,956 (94.79%) and additive coverage to 3,111,208/3,229,444 (96.34%). No new finding beyond GD15585 was established. The Graphics/Desktop file denominator and broader AUX backend/platform/caller closure remain open. Source-only; no I2C/AUX operation or runtime behavior was exercised.
