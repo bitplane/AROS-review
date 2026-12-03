@@ -22243,3 +22243,6 @@ Pinned V3D class-config review (2026-12-03): checked `v3d.conf` against its five
 Pinned V3D build graph update (2026-12-03): reviewed `v3d/mmakefile.src` and checked the local source list, generated-file rules, include order, override, module link inputs, and default Pi manifest. `v3d` is absent from `PKG_HIDDS`; this optional target is not claimed in the default image. The pinned local source inventory contains five C bodies; post-pin `v3d_dt.c` is excluded. External Mesa 26 bodies and full upstream source-list parity remain open. No build/generation was run; source-only.
 
 Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 against the exact pinned implementation blobs; all six reported code paths remain present, with their optional-target and caller qualifications intact. Their five local C bodies and internal header have matching pinned code-line counts. The post-pin `v3d_dt.c` credit alone was withdrawn. External Mesa caller closure and runtime/hardware behavior remain open; source-only.
+
+
+**[EK11198](AROS-exec-kernel.md#ek11198)** — `KrnFreeCPUMask()` is declared pointer-returning in the public kernel configuration, but generic and PC implementations return `void`; ARM-native and AArch64-native return `NULL`. In-tree callers discard the result; consequence is conditional on external callers consuming it. Source-only.
