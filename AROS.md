@@ -1,3 +1,4 @@
+**[GD15591](AROS-graphics-desktop.md#gd15591-nouveau-autodpcd-never-reenabled)** — Nouveau AUX transfers always pass `false` to the automatic-DPCD callback, so callback-enabled GK110/GF119 and GM200 paths fail to restore automatic reads after manual transfers; optional target, conditional hardware impact, source-only.
 **[EK11197](AROS-exec-kernel.md#ek11197)** — A stalled CIA TOD counter makes selected m68k-Amiga kernel initialization spin forever; hardware-conditional, source-only.
 **[GD15562](AROS-graphics-desktop.md#gd15562-nouveau-unsupported-connector-reported-as-vga)** — Nouveau turns explicitly unsupported DCB connector types into successful VGA connectors because its `-EINVAL` is overwritten; firmware and Mesa/toolchain/CPU target conditional. Source-only.
 **[GD15563](AROS-graphics-desktop.md#gd15563)** — MUI Window alternate MinMax zoom percentages omit scaling and clamp to the maximum; selected Window class, caller-tag conditional. Source-only.
