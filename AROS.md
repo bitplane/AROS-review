@@ -1,4 +1,4 @@
-**[GD15599](AROS-graphics-desktop.md#gd15599-v3d-null-screen-destroy-decrements-live-count)** — Optional V3D screen teardown decrements its live-screen count for a documented NULL destroy; an external caller can trigger premature BO sweep or count underflow. Source-only.
+**[GD15599](AROS-graphics-desktop.md#gd15599-v3d-null-screen-destroy-decrements-live-count)** — Optional V3D screen teardown decrements its live-screen count for a documented NULL destroy; an external caller can trigger premature BO sweep while another screen is live. Source-only.
 **[GD15598](AROS-graphics-desktop.md#gd15598-v3d-32-bit-sequence-wrap-breaks-job-ordering)** — Optional V3D 32-bit job sequence wraps into ordinary unsigned ordering; a wrapped render can be dispatched before its own bin completes. Requires 2^32 accepted submissions and timing, source-only.
 
 **[GD15597](AROS-graphics-desktop.md#gd15597-v3d-submit-ioctl-hides-submit-failure)** — Optional BCM2711 V3D shim reports submit success after the GPU rejected the job; subsequent wait may also succeed without work. Recovery-conditional, source-only.
