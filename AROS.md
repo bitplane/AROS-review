@@ -14902,7 +14902,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 **[OD9900](AROS-other-drivers.md#od9900) — PCIUSB EHCI leaves PCI memory decode enabled if its selected x86-64 PCIPC BAR mapping fails.** The driver enables MEM decode before mapping, and its failure path releases ownership without restoring the PCI command bit. Conditional on an above-128-GiB BAR mapping failure and memory decode initially being clear. Source-only.
 
 
-**[EK10599](AROS-exec-kernel.md#ek10599-kernel-clocksource-generated-header-disconnected) — Kernel clocksource header generation is disconnected from normal kernel and SDK include targets; a clean generated-header state can leave `registerclocksource.c` without `proto/clocksource.h`, and edits to `clocksource.conf` do not invalidate the custom stamp.**
+**[EK10599](AROS-exec-kernel.md#ek10599-kernel-clocksource-stamp-omits-config-dependency) — The clocksource include generator is correctly connected to kernel/SDK include targets, but its stamp omits `rom/kernel/clocksource.conf`; editing the API config without changing `GENMODULE` can leave generated headers stale in incremental builds.**
 
 **[EK10600](AROS-exec-kernel.md#ek10600-riscv64-backtrace-scans-past-task-stack) — RISC-V64 OpenSBI backtrace scans up to 4 KiB from saved SP without checking task-stack bounds; invalid or near-boundary SP can make fatal diagnostics read outside the stack.**
 
