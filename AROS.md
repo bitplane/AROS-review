@@ -1,3 +1,4 @@
+**[GD15592](AROS-graphics-desktop.md#gd15592-nouveau-iccsense-hides-config-write-failure)** — Nouveau ICCSense ignores failed sensor configuration writes and still initializes; a later external `read_all()` caller may receive measurements based on stale/default sensor settings. Optional target, conditional, source-only.
 **[GD15591](AROS-graphics-desktop.md#gd15591-nouveau-autodpcd-never-reenabled)** — Nouveau AUX transfers always pass `false` to the automatic-DPCD callback, so callback-enabled GK110/GF119 and GM200 paths fail to restore automatic reads after manual transfers; optional target, conditional hardware impact, source-only.
 **[EK11197](AROS-exec-kernel.md#ek11197)** — A stalled CIA TOD counter makes selected m68k-Amiga kernel initialization spin forever; hardware-conditional, source-only.
 **[GD15562](AROS-graphics-desktop.md#gd15562-nouveau-unsupported-connector-reported-as-vga)** — Nouveau turns explicitly unsupported DCB connector types into successful VGA connectors because its `-EINVAL` is overwritten; firmware and Mesa/toolchain/CPU target conditional. Source-only.
@@ -22177,3 +22178,8 @@ Crediting the selected Nouveau `busnv04.c`, `busnv4e.c`, `busnv50.c`, and `busgf
 ## Coverage status refresh — 2026-12-03 (Nouveau AUX helper and generation wrappers)
 
 The `auxch.h` helper and its G94/GF119/GM200 transfer callers exposed GD15591: the callback's `enable` argument is ignored, so automatic DPCD reads remain disabled after callback-enabled manual AUX transfers. The header and nine generation/constructor bodies were reviewed; Graphics/Desktop advances to **561,221/589,956 C/header code lines (95.13%)**, and additive three-area line coverage to **3,113,236/3,229,444 (96.40%)**. Graphics/Desktop's path denominator remains unreconciled; broader I2C caller/platform closure and the other two area audits remain open. Source-only; no hardware or runtime behavior was exercised.
+
+
+## Coverage status refresh — 2026-12-03 (Nouveau I2C headers and ICCSense caller)
+
+The public/private I2C headers and selected ICCSense caller were reviewed; GD15592 records ignored sensor configuration-write failures, with no checked-in caller of `nvkm_iccsense_read_all()` established. Graphics/Desktop advances to **561,742/589,956 C/header code lines (95.22%)** and additive three-area line coverage to **3,113,757/3,229,444 (96.42%)**. Graphics/Desktop path coverage remains unreconciled; caller/platform closure and the wider three-area audit remain open. Source-only.
