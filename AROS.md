@@ -22018,3 +22018,5 @@ Revalidated GD6098 and GD6099 against the pinned MUI list, Intuition screen life
 **[GD15570](AROS-graphics-desktop.md#gd15570-vmware-generic-show-does-not-bound-bitmap-copy-to-framebuffer)** — Generic display `Show()` can copy a displayable bitmap wider than the VMware framebuffer pitch; the VMware CPU copy does not clip the destination, so the last row can write past framebuffer storage. Conditional on a direct VMwareSVGA HIDD client and hardware-cursor-capable configuration. Source-only.
 
 **[GD15571](AROS-graphics-desktop.md#gd15571-vmware-mode-switch-ignores-failed-framebuffer-remap)** — VMware `SetMode()` ignores a failed post-migration CPU remap and reports success, allowing OnBM to publish a stale framebuffer pointer. Conditional on successful CRTC change, VRAM migration and remap failure. Source-only.
+
+**[GD15572](AROS-graphics-desktop.md#gd15572-vmware-wide-hardware-cursor-uses-clipped-row-stride)** — VMware clips cursor width to 64 but uses that clipped width to index source rows, distorting wide multirow hardware cursors. Conditional on hardware cursor support and a cursor bitmap wider than 64 pixels. Source-only.
