@@ -1,3 +1,6 @@
+**[GD15597](AROS-graphics-desktop.md#gd15597-v3d-submit-ioctl-hides-submit-failure)** — Optional BCM2711 V3D shim reports submit success after the GPU rejected the job; subsequent wait may also succeed without work. Recovery-conditional, source-only.
+**[GD15596](AROS-graphics-desktop.md#gd15596-v3d-bo-handle-allocation-skips-cursor-slot)** — Optional BCM2711 V3D BO allocator skips its current cursor slot, falsely reporting handle exhaustion when that slot is the only free handle. Near-capacity conditional, source-only.
+
 **[GD15595](AROS-graphics-desktop.md#gd15595-v3d-reset-proceeds-after-quiesce-or-reset-timeout)** — Optional BCM2711 V3D recovery ignores expired ASB stop-ACK and PM reset-bit waits, so recovery can continue without confirming quiescence/reset; hardware-conditional, source-only.
 
 **[GD15594](AROS-graphics-desktop.md#gd15594-zero-sized-v3d-bo-allocation-retains-empty-arena)** — A zero-sized V3D BO request can retain a fresh 32 MiB arena for each rejected request until session cleanup; optional AArch64 Raspberry Pi target, source-only.
