@@ -22183,3 +22183,8 @@ The `auxch.h` helper and its G94/GF119/GM200 transfer callers exposed GD15591: t
 ## Coverage status refresh — 2026-12-03 (Nouveau I2C headers and ICCSense caller)
 
 The public/private I2C headers and selected ICCSense caller were reviewed; GD15592 records ignored sensor configuration-write failures, with no checked-in caller of `nvkm_iccsense_read_all()` established. Graphics/Desktop advances to **561,742/589,956 C/header code lines (95.22%)** and additive three-area line coverage to **3,113,757/3,229,444 (96.42%)**. Graphics/Desktop path coverage remains unreconciled; caller/platform closure and the wider three-area audit remain open. Source-only.
+
+
+## Coverage status refresh — 2026-12-03 (Nouveau ICCSense BIOS parser)
+
+The selected ICCSense BIOS parser, headers, generation constructor, and consumer paths were reviewed; no additional parser defect was established, and GD15592 remains conditional because `nvkm_iccsense_read_all()` has no checked-in caller. Graphics/Desktop advances to **561,895/589,956 C/header code lines (95.24%)** and additive three-area line coverage to **3,114,000/3,229,444 (96.43%)**. Its file denominator and external caller/platform closure remain open; the three-area goal is incomplete. Source-only.
