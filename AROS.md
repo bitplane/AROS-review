@@ -22020,3 +22020,5 @@ Revalidated GD6098 and GD6099 against the pinned MUI list, Intuition screen life
 **[GD15571](AROS-graphics-desktop.md#gd15571-vmware-mode-switch-ignores-failed-framebuffer-remap)** — VMware `SetMode()` ignores a failed post-migration CPU remap and reports success, allowing OnBM to publish a stale framebuffer pointer. Conditional on successful CRTC change, VRAM migration and remap failure. Source-only.
 
 **[GD15572](AROS-graphics-desktop.md#gd15572-vmware-wide-hardware-cursor-uses-clipped-row-stride)** — VMware clips cursor width to 64 but uses that clipped width to index source rows, distorting wide multirow hardware cursors. Conditional on hardware cursor support and a cursor bitmap wider than 64 pixels. Source-only.
+
+**[GD15573](AROS-graphics-desktop.md#gd15573-vmware-render-task-startup-failure-disables-damage-flush)** — VMware KMS reports ready even if its render/dirty-flush task cannot start; later damage may remain unflushed. Conditional on task, timer request, or timer-device startup failure. Source-only.
