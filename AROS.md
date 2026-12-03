@@ -22010,3 +22010,5 @@ Revalidated GD6098 and GD6099 against the pinned MUI list, Intuition screen life
 **[GD15567](AROS-graphics-desktop.md#gd15567-sysmon-single-graph-constructor-leaks-child-when-group-init-fails) — In SysMon single-graph mode, a successfully created Graph child leaks if the parent Group fails while creating its Family, before attaching the child. Conditional on parent construction failure. Source-only.**
 
 **[OD9956](AROS-other-drivers.md#od9956)** — In DEBUG builds, SimpleMIDI's Note On/Off log reads `note` and/or `velocity` before initialization; ordinary builds discard those expressions and MIDI mapping is unaffected. Source-only.
+
+**[GD15568](AROS-graphics-desktop.md#gd15568-vmm-reads-maxtransfer-beyond-short-dosenvec)** — VMM reads `de_MaxTransfer` beyond a legal short `DosEnvec`; the adjacent value can cause invalid paging chunk sizes, including a zero-progress write loop. Conditional on VMM using a device with an allocated vector shorter than 14 entries. Source-only.
