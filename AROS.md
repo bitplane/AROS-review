@@ -21492,7 +21492,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[OD11842](AROS-other-drivers.md#od11842) — Prism2 accepts non-hex digits in firmware S-records.** Invalid characters are decoded as address or data nibbles and the malformed record is programmed; conditional on a malformed local firmware image.
 **[OD11843](AROS-other-drivers.md#od11843) — Efika ATA BestComm initialization indexes an invalid task when firmware data is absent.** Missing firmware properties can leave the task ID at `0xffffffff` or required register pointers unset; latent until the independent Efika ATA build blocker OD11427 is fixed. Source-only.
 **[OD11844](AROS-other-drivers.md#od11844) — xHCI can truncate translated DMA addresses for a non-64-bit controller.** On BCM2711, the DMA offset can push payloads or controller-owned rings and contexts above the controller limit; non-AC64 address encoding zeros the high word. Conditional on offset, capability and allocation placement; source-only.
-**[OD11845](AROS-other-drivers.md#od11845) — Poseidon USB HID and bootkeyboard reset paths pass input.device’s -128 reset-handler priority to Exec Cause(), which indexes outside the five soft-interrupt queues.** Conditional on a default-enabled reset-handler path and input.device registration; distinct from OD4245’s registry-link corruption. Source-only.
+**[OD11845](AROS-other-drivers.md#od11845) — Poseidon USB HID and bootkeyboard reset paths pass input.device’s -128 reset-handler priority to Exec Cause(), which indexes outside the five soft-interrupt queues.** Conditional on a default-enabled reset-handler path and input.device registration; distinct from [OD4245](AROS-other-drivers.md#od4245-lowlevel-keyboard-interrupt-node-reused), the LowLevel callback-list link corruption. Source-only.
 
 **[OD2302](AROS-other-drivers.md#od2302) — USB HID mouse converts a relative axis as an absolute tablet coordinate.** When X/Y report fields have different Relative flags, movement on the relative axis can jump the pointer to a screen coordinate; conditional on such a HID descriptor. Source-only.
 
@@ -21767,6 +21767,8 @@ After completing the local Virtgroup public-header, implementation, history and 
 **[OD2256](AROS-other-drivers.md#od2256)** — LinuxInput dereferences a NULL event-handler record if allocation fails during event enumeration. Conditional; variant-less hosted Linux target. Source-only.
 
 **[OD4253](AROS-other-drivers.md#od4253)** — Sam440 `ReadBattClock()` converts an uninitialized date after RTC probe/object failure and ignores the RTC read result. Conditional on the Sam440 I²C/clock path; source-only.
+
+**[OD4245](AROS-other-drivers.md#od4245-lowlevel-keyboard-interrupt-node-reused)** — LowLevel passes an `AddKBInt()` registration node to `Cause()` while it remains linked in its callback list. Key events can skip later callbacks; removal after an event can leave a freed node linked in the list. External API use is conditional; source-only.
 
 
 **[OD9454](AROS-other-drivers.md#od9454) — RP1 DesignWare I²C `WriteRead()` never programs `DW_IC_TAR` from the selected device, so explicit-module clients cannot reliably address their requested slave. Conditional on optional `i2cdw.hidd` use; source-only.**
