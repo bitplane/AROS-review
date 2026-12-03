@@ -47195,8 +47195,8 @@ Both device `abortio()` methods remove a still-pending request and call `ReplyMs
 
 **Trigger and consequence:** one task queues a keyboard or gameport event read while that unit has no events, and a separate task calls `AbortIO()` while the request remains queued. If the request owner waits on another CPU and consumes the reply before the aborting CPU stores the error, `WaitIO()` can return the old status (normally zero) even though the request was aborted. Store `IOERR_ABORTED` before `ReplyMsg()`. **Affected configuration:** ExecSMP builds with the baseline keyboard.device/gameport.device set (`rom/mmakefile.src:143-149`). The checked-in input.device reader does not abort its event reads, and no checked-in shared-port consumer was found for these event requests; the triggering cross-task use is therefore conditional on public/external clients. **Confidence:** high for the write/reply order and cross-CPU wake mechanism; the stale-status outcome requires the receiver to consume the reply in that interval. No request, abort, cross-CPU schedule, or runtime behavior was exercised. Source-only.
 
-<a id="od11880"></a>
-## OD11880 — Console pending-CSI concatenation size wraps before copying a large write [very large request; conditional]
+<a id="od11881"></a>
+## OD11881 — Console pending-CSI concatenation size wraps before copying a large write [very large request; conditional]
 
 When a previous `CMD_WRITE` ends with an incomplete CSI sequence, `writeToConsole()` stores it in the fixed 64-byte `pendingCSI` array and records its length (`rom/devs/console/support.c:164-170,216-219`). On the next write, it allocates `pl + towrite` bytes, then copies `pl` saved bytes and all `towrite` caller bytes into that allocation (`support.c:116-127`). Both operands are 32-bit unsigned values: `io_Length` is `ULONG` in `IOStdReq` (`compiler/include/exec/io.h:29-40`), and `ULONG` is defined as an unsigned 32-bit type (`compiler/include/exec/types.h:37-43`). The addition can therefore wrap before `AllocMem()` receives the size.
 
