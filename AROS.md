@@ -22051,3 +22051,8 @@ Current full-body review-credit totals, reconciled from the newest explicit subs
 ## Coverage status refresh — 2026-12-03 (Nouveau device control full-body credit)
 
 Crediting the complete selected `nvkm/engine/device/ctrl.c` body (163 `cloc 2.06` C code lines) advances Graphics/Desktop to **552,950/589,956 (93.73%)** and the additive three-area measure to **3,104,965/3,229,444 (96.15%)**. GD15580 records a conditional empty-list state-validation candidate, with false acceptance and device reachability qualified. The Graphics/Desktop file denominator remains unreconciled; these are source-body credits, not subsystem completion. No build or runtime operation was run; source-only.
+
+
+## Coverage status refresh — 2026-12-03 (Nouveau user-device interface full-body credit)
+
+Crediting the complete selected `nvkm/engine/device/user.c` body (288 `cloc 2.06` C code lines) advances Graphics/Desktop to **553,238/589,956 (93.78%)** and the additive three-area measure to **3,105,253/3,229,444 (96.15%)**. The pass found no additional candidate; the potential unreferenced device-lookup lifetime race remains unpromoted because no supported teardown overlap was established. The Graphics/Desktop file denominator remains unreconciled. These are source-body credits, not subsystem completion; no build or runtime operation was run.
