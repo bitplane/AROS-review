@@ -1,3 +1,5 @@
+**[GD15598](AROS-graphics-desktop.md#gd15598-v3d-32-bit-sequence-wrap-breaks-job-ordering)** — Optional V3D 32-bit job sequence wraps into ordinary unsigned ordering; a wrapped render can be dispatched before its own bin completes. Requires 2^32 accepted submissions and timing, source-only.
+
 **[GD15597](AROS-graphics-desktop.md#gd15597-v3d-submit-ioctl-hides-submit-failure)** — Optional BCM2711 V3D shim reports submit success after the GPU rejected the job; subsequent wait may also succeed without work. Recovery-conditional, source-only.
 **[GD15596](AROS-graphics-desktop.md#gd15596-v3d-bo-handle-allocation-skips-cursor-slot)** — Optional BCM2711 V3D BO allocator skips its current cursor slot, falsely reporting handle exhaustion when that slot is the only free handle. Near-capacity conditional, source-only.
 
