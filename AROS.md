@@ -22007,4 +22007,6 @@ Revalidated GD6098 and GD6099 against the pinned MUI list, Intuition screen life
 
 **[GD15566](AROS-graphics-desktop.md#gd15566-sysmon-cpu-display-mode-state-can-diverge-after-group-creation-failure) — SysMon records the requested CPU display class/mode before constructing its replacement; if outer object creation fails, the old display remains and repeated selection can be suppressed. Conditional on replacement construction failure and retrying that menu mode. Source-only.**
 
+**[GD15567](AROS-graphics-desktop.md#gd15567-sysmon-single-graph-constructor-leaks-child-when-group-init-fails) — In SysMon single-graph mode, a successfully created Graph child leaks if the parent Group fails while creating its Family, before attaching the child. Conditional on parent construction failure. Source-only.**
+
 **[OD9956](AROS-other-drivers.md#od9956)** — In DEBUG builds, SimpleMIDI's Note On/Off log reads `note` and/or `velocity` before initialization; ordinary builds discard those expressions and MIDI mapping is unaffected. Source-only.
