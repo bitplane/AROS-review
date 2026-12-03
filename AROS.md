@@ -22137,3 +22137,10 @@ Crediting the selected Nouveau `auxgm200.c`, `padgm200.c` and `gm200.c` bodies (
 ## Coverage status refresh — 2026-12-03 (Nouveau ANX9805 bridge full-body credit)
 
 Crediting the selected Nouveau `anx9805.c` body (218 C code lines) after tracing bridge construction, I2C result handling, and the DP AUX caller advances Graphics/Desktop to 559,888/589,956 (94.90%) and additive coverage to 3,111,903/3,229,444 (96.36%). Added GD15587 for failed reply-byte reads being returned as data with a success status; GD15585 was rechecked. Graphics/Desktop's file denominator and broader AUX backend/platform/caller closure remain open. Source-only; no bridge or runtime behavior was exercised.
+
+
+**[GD15588](AROS-graphics-desktop.md#gd15588-nouveau-i2c-bus-constructor-failures-discarded)** — Several Nouveau chipset wrappers report success after common I2C bus setup fails, leaving an unusable adapter in the bus list. Conditional on optional Nouveau bit-bus setup and allocation/HIDD creation failure; source-only.
+
+## Coverage status refresh — 2026-12-03 (Nouveau I2C bus full-body credit)
+
+Crediting the selected Nouveau `nvkm/subdev/i2c/bus.c` body (199 C code lines) after tracing bus and pad lock paths, adapter setup, probe callbacks, and chipset constructor callers advances Graphics/Desktop to 560,087/589,956 (94.94%) and additive coverage to 3,112,102/3,229,444 (96.37%). Added GD15588 for NV04/NV4E/NV50/GF119 wrappers discarding common bus-constructor failures. Graphics/Desktop's file denominator and broader I2C backend/platform/caller closure remain open. Source-only; no I2C bus or runtime behavior was exercised.
