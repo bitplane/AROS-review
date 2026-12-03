@@ -22166,3 +22166,8 @@ Crediting the selected Nouveau `nvkm/subdev/bios/i2c.c` body (125 C code lines) 
 ## Coverage status refresh — 2026-12-03 (Nouveau I2C pad full-body credit)
 
 Crediting the selected Nouveau `nvkm/subdev/i2c/pad.c` body (84 C code lines) after reviewing pad mode changes, locking, ownership, and the constructor cleanup path advances Graphics/Desktop to 560,779/589,956 (95.05%) and additive coverage to 3,112,794/3,229,444 (96.39%). No new finding was established. Graphics/Desktop's file denominator and broader I2C backend/platform/caller closure remain open. Source-only; no mode change or runtime behavior was exercised.
+
+
+## Coverage status refresh — 2026-12-03 (Nouveau chipset I2C bus backend credit)
+
+Crediting the selected Nouveau `busnv04.c`, `busnv4e.c`, `busnv50.c`, and `busgf119.c` bodies (257 C code lines total) after reviewing GPIO/register operations, channel addressing, and constructor calls advances Graphics/Desktop to 561,036/589,956 (95.10%) and additive coverage to 3,113,051/3,229,444 (96.40%). GD15588 was rechecked; no additional finding was established. Graphics/Desktop's file denominator and broader I2C backend/platform/caller closure remain open. Source-only; no device or runtime behavior was exercised.
