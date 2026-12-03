@@ -20435,7 +20435,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD5719](AROS-graphics-desktop.md#gd5719) — Source and trigger.**
 **[GD5720](AROS-graphics-desktop.md#gd5720) — Source and trigger.**
 **[GD5721](AROS-graphics-desktop.md#gd5721) — SDL startup failure after input registration leaves drivers linked to disposed classes.**
-**[GD5722](AROS-graphics-desktop.md#gd5722) — SDL startup leaks a graphics.library reference when input setup fails.**
+**[GD5722](AROS-graphics-desktop.md#gd5722) — SDL startup leaves graphics.library’s open count elevated when input setup fails (low impact).**
 **[GD5723](AROS-graphics-desktop.md#gd5723) — SDL startup failure cleanup omits the display HIDD class.**
 **[GD5724](AROS-graphics-desktop.md#gd5724) — Unmapped SDL key symbols retain a release-bit sentinel (currently masked by GD10087).**
 **[GD5725](AROS-graphics-desktop.md#gd5725) — SDL mouse wheel button events are emitted as button transitions with no button code.**
