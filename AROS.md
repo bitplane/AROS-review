@@ -22119,3 +22119,7 @@ The DP source body already had full-body credit, so this revisit adds no lines o
 ## Coverage status refresh — 2026-12-03 (Nouveau NVKM AUX channel full-body credit)
 
 Crediting the selected Nouveau `nvkm/subdev/i2c/auxch.c` body (163 C code lines) after reviewing AUX transfer chunking, lock ownership, adapter setup/teardown, and direct transfer callers advances Graphics/Desktop to 559,193/589,956 (94.79%) and additive coverage to 3,111,208/3,229,444 (96.34%). No new finding beyond GD15585 was established. The Graphics/Desktop file denominator and broader AUX backend/platform/caller closure remain open. Source-only; no I2C/AUX operation or runtime behavior was exercised.
+
+## Coverage status refresh — 2026-12-03 (Nouveau G94/GF119 AUX full-body credit)
+
+Crediting the selected Nouveau `auxg94.c`, `auxgf119.c`, `padg94.c`, `padgf119.c` and `g94.c` bodies (270 C code lines total) after tracing DCB channel parsing, constructor selection, transfer callers, register polling and interrupt mapping advances Graphics/Desktop to 559,463/589,956 (94.83%) and additive coverage to 3,111,478/3,229,444 (96.35%). GD15585 was rechecked; no independent finding was added. The Graphics/Desktop file denominator and broader AUX backend/platform/caller closure remain open. Source-only; no device or runtime behavior was exercised.
