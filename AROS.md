@@ -17887,7 +17887,7 @@ USB class aggregate/package selection correction (OD USB class scope; 2026-11-06
 
 **OD11524 — [Nouveau `NvI2C=1` selects a transfer callback compiled as unavailable](AROS-other-drivers.md#od11524-nouveau-nvi2c-selects-unavailable-transfer-callback).**
 
-**OD11525 — [Nouveau ICCSense one-init leaks its parsed BIOS rail table](AROS-other-drivers.md#od11525-nouveau-iccsense-oneinit-leaks-parsed-bios-rail-table).**
+**OD11525 — withdrawn duplicate of [OD11246](AROS-other-drivers.md#od11246).**
 
 **OD11526 — [Nouveau ICCSense power calculation can overflow signed arithmetic](AROS-other-drivers.md#od11526-nouveau-iccsense-power-calculation-overflows-signed-int).** Intermediate per-rail multiplication and aggregate accumulation are unchecked; the internal API has no in-tree caller, so use remains conditional on a direct client. Optional Nouveau target; source-only.
 
@@ -19001,7 +19001,7 @@ Graphics HIDD failed-init root ownership correction (GD9626 confirmed; 2026-11-1
 
 **[OD2436](AROS-other-drivers.md#od2436) — e1000 shutdown passes a signal number where Exec needs a mask; source-only.**
 **[OD11524](AROS-other-drivers.md#od11524) — Nouveau `NvI2C=1` selects a transfer callback compiled as unavailable; source-only.**
-**[OD11525](AROS-other-drivers.md#od11525) — Nouveau ICCSense one-init leaks its parsed BIOS rail table; source-only.**
+**[OD11525](AROS-other-drivers.md#od11525) — withdrawn duplicate of [OD11246](AROS-other-drivers.md#od11246).**
 **[OD11526](AROS-other-drivers.md#od11526) — Nouveau ICCSense power calculation can overflow signed arithmetic; source-only.**
 **[OD1574](AROS-other-drivers.md#od1574) — Efika timer can count a delayed whole-second remainder twice [latent behind OD9941]; source-only.**
 **[OD9876](AROS-other-drivers.md#od9876) — BWFM scan-start failure is reported as a successful empty scan [conditional]; source-only.**
