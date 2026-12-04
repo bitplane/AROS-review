@@ -11,6 +11,15 @@ Nouveau's aliases are conditional: its module target selects a Mesa-version-spec
 
 ---
 
+<a id="od11894"></a>
+## OD11894 — Virtual USB handler ignores failed queue-lock attempts [optional module; contention]
+
+The virtual USB handler task checks each `*_pending` flag, calls `AttemptSemaphore()` for the corresponding control, interrupt, bulk, or isochronous request queue, then enters the traversal block regardless of the return value and unconditionally calls `ReleaseSemaphore()` afterward (`rom/usb/vusbhc/vusbhci_device.c:58-102`). The comment says to move on when the attempt fails, but there is no conditional around any traversal. The matching submission paths acquire the same queue locks before `AddTail()` (`vusbhci_commands.c:1062-1067,1101-1106,1136-1141,1171-1176`); abort paths also obtain them (`:44-66,86-93`).
+
+If a producer holds a queue semaphore when the handler reaches its pass, the failed attempt does not grant ownership. The handler nevertheless walks/removes that shared queue and starts transfer processing concurrently with the lock owner. It then releases a semaphore it never acquired. Exec's `ReleaseSemaphore()` decrements nesting and queue counts before its optional wrong-owner diagnostic (`rom/exec/releasesemaphore.c:83-104`); with a single exclusive owner and no waiters, this can clear ownership while that producer is still in its critical section. Later queue operations then lose mutual exclusion, and a subsequent unmatched release may drive nesting negative.
+
+**Trigger and consequence:** an active virtual USB unit has a non-pending transfer queue while another task is adding or aborting a request under that queue's semaphore, and the handler task reaches its pass during the contention. The handler mutates a queue without owning its lock and releases the other task's lock; request-list corruption, overlapping transfer handling, or semaphore-state corruption can follow. **Affected configuration:** explicitly build and load `kernel-usb-vusbhci`; its standalone module target selects these sources, but the checked-in `kernel-usb` aggregate omits it (`rom/usb/vusbhc/mmakefile.src:4-14`; `rom/usb/mmakefile.src:7-16`). No default-image or in-tree parent dependency is claimed. **Confidence:** high for the ignored result and unconditional release; medium for the resulting overlap because it requires a request/abort producer to hold the lock during the handler pass. Check the return before entering the block and release only after a successful acquisition. This is separate from OD1814's control-queue iterator use after synchronous reply. No request, transfer, semaphore contention, build or runtime behavior was exercised; source-only.
+
 <a id="od11893"></a>
 ## OD11893 — BCM GENET AbortIO can reply a dequeued request that the worker still executes [optional driver; conditional race]
 
