@@ -22273,3 +22273,5 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[EK11208](AROS-exec-kernel.md#ek11208)** — Efika continues idle-task initialization after low-memory alert handling can return, then dereferences failed task allocations. Explicit CHRP Efika target; source-only.
 
 **[EK11209](AROS-exec-kernel.md#ek11209)** — Efika bootstrap can publish an uninitialized RTAS entry when handler size is zero; the selected `ShutdownA()` cold-reboot path reaches `system-reboot` if firmware exposes its token. The required zero-size/no-entry firmware combination remains unverified; low practical-reach confidence. Source-only.
+
+**[EK11210](AROS-exec-kernel.md#ek11210)** — `IsDosEntryA(name, 0)` follows the DOS list without acquiring a list lock, so concurrent removal may leave the walk reading a freed node. The documented “any combination” permits an empty category mask, though no maintained caller passes zero; external/future caller trigger, medium contract confidence. Source-only.
