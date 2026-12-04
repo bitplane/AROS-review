@@ -22265,4 +22265,4 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[EK11207](AROS-exec-kernel.md#ek11207)** — i386-PC never accumulates `iet_CpuTime`, so `TaskTag_CPUTime` remains zero for tasks despite checked-in TaskList/SysMon displays. Explicit pc-i386 build; source-only.
 **[EK11208](AROS-exec-kernel.md#ek11208)** — Efika continues idle-task initialization after low-memory alert handling can return, then dereferences failed task allocations. Explicit CHRP Efika target; source-only.
 
-**[EK11209](AROS-exec-kernel.md#ek11209)** — Efika bootstrap can publish an uninitialized RTAS entry when the firmware RTAS size is zero, allowing a later method call to enter through an invalid address. Requires a firmware node with callable methods but no handler entry; low practical-reach confidence. Source-only.
+**[EK11209](AROS-exec-kernel.md#ek11209)** — Efika bootstrap can publish an uninitialized RTAS entry when handler size is zero; the selected `ShutdownA()` cold-reboot path reaches `system-reboot` if firmware exposes its token. The required zero-size/no-entry firmware combination remains unverified; low practical-reach confidence. Source-only.
