@@ -19474,7 +19474,7 @@ Graphics HIDD failed-init root ownership correction (GD9626 confirmed; 2026-11-1
 
 
 
-**[OD1160](AROS-other-drivers.md#od1160)** — Efika `ReadBattClock()` ignores a missing RTAS `get-time-of-day` token result and converts uninitialized stack output. An invalid month can read outside `Date2Amiga()`'s month table, and `SetClock LOAD` can install the resulting time. Conditional on the Efika RTAS token being absent; source-only. See the [caller trace](AROS-other-drivers-coverage.md#efika-rtas-clock-result-od1160).
+**[OD1160](AROS-other-drivers.md#od1160)** — Efika `ReadBattClock()` ignores a missing RTAS `get-time-of-day` token result and converts uninitialized stack output. An invalid month can read outside `Date2Amiga()`'s month table; SetClock and Locale GMT-clock synchronization may install the result, and Identify may report a false positive. Conditional on the Efika RTAS token being absent and a maintained caller running; source-only. See the [caller trace](AROS-other-drivers-coverage.md#efika-rtas-clock-result-od1160).
 
 **[OD11755](AROS-other-drivers.md#od11755)** — Nouveau device removal ignores VRAM/GTT eviction errors, clears and frees the managers, then a surviving failed-to-evict BO can dereference the NULL manager slot during final release. Conditional on eviction failure plus a surviving BO reference. Source-only; no device removal was run.
 
