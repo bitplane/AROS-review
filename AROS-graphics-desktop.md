@@ -29726,6 +29726,17 @@ Both recovery routes use this routine. A GPU job timeout reaches `v3d_recover()`
 
 Sources: `arch/arm-native/soc/broadcom/2708/hidd/v3d/v3d_init.c:137-193`; `v3d_hw.c:106-137,538-585,593-615`; `v3d_galliumclass.c:489-523`; `arch/aarch64-raspi/boot/mmakefile.src:226`.
 
+<a id="gd15601-android-jni-bitmap-update-does-not-clip"></a>
+## GD15601 — Android JNI bitmap updates copy unchecked rectangles past bitmap bounds [conditional]
+
+The Android bitmap `UpdateRect()` forwards `msg->x`, `msg->y`, `msg->width`, and `msg->height` unchanged in a `cmd_Update` packet (`arch/all-android/hidd/androidgfx/androidgfx_bitmapclass.c:179-198`). The public `UpdateBitMap()` vector accepts unsigned 16-bit coordinates and extents and forwards them without a bounds check (`rom/graphics/graphics.conf:247`; `rom/graphics/updatebitmap.c:14-39`). The Java display server dispatches the packet to `BitmapView.Update()`, which passes the same rectangle to `UpdateBitmap()` and invalidates the corresponding rectangle (`arch/all-android/bootstrap/app/src/org/aros/bootstrap/AROSBootstrap.java:257-265`; `AROSActivity.java:362-372`).
+
+When native Android graphics is available, `UpdateBitmap()` calls the JNI `GetBitmap()` method; the fallback instead copies the whole mapped bitmap (`AROSBootstrap.java:149-166,201-203`; `main.c:157-162`). `GetBitmap()` locks the Java bitmap, computes source and destination pointers from the unchecked x/y offsets, multiplies width by four, then copies that many bytes for every requested row without comparing the rectangle to either bitmap's dimensions (`arch/all-android/bootstrap/main.c:105-140`). The Java bitmap is created at the AROS bitmap's dimensions (`AROSActivity.java:327-359`).
+
+**Trigger and consequence:** an Android displayable bitmap is updated through `UpdateBitMap()`/`HIDD_BM_UpdateRect()` with a rectangle extending beyond its right or bottom edge, while the native `libjnigraphics` path is selected. The JNI loop can read beyond the AROS bitmap buffer and write beyond the locked Java bitmap pixels; the display update can fault or corrupt adjacent bitmap/native memory. The checked-in `UnLockBitMapTagList()` caller forwards caller-provided rectangle-list bounds directly, but this review did not establish a maintained in-tree caller that supplies an out-of-bounds rectangle. **Affected configuration:** hosted Android `androidgfx.hidd` with `HaveNativeGraphics()` true (the code's native bitmap path; the fallback uses a full-buffer copy instead). **Confidence:** high for the unchecked pointer arithmetic and row copies; medium for reachability because the trigger requires an out-of-bounds update rectangle and no such maintained caller was established. Clip the update to the AROS and Java bitmap bounds before JNI copying, and reject empty or invalid rectangles. No bitmap update, JNI call, build, or runtime behavior was exercised; source-only.
+
+Sources: `arch/all-android/hidd/androidgfx/androidgfx_bitmapclass.c:179-198`; `rom/graphics/graphics.conf:247`; `rom/graphics/updatebitmap.c:14-39`; `arch/all-android/bootstrap/app/src/org/aros/bootstrap/AROSBootstrap.java:149-166,201-203,257-265`; `AROSActivity.java:327-372`; `arch/all-android/bootstrap/main.c:105-140`.
+
 <a id="gd15596-v3d-bo-handle-allocation-skips-cursor-slot"></a>
 ## GD15596 — V3D BO handle allocation skips the cursor's free slot
 
