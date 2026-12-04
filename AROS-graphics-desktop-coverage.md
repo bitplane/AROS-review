@@ -27951,3 +27951,7 @@ Checked the next allocation in the pinned `RETURNID_SCANSIZE` setup (`workbench/
 ### Wanderer Info recursive path allocation failure recheck (GD15613 added; no body/path/LOC credit; 2026-12-04)
 
 Re-read the `ST_USERDIR` branch of pinned `calculateDirectorySize()` (`workbench/system/Wanderer/Tools/Info/main.c:227-234`). It allocates a child path with `AllocVec(subdirlen + 1, MEMF_CLEAR)`, then immediately uses the result as `CopyMem()`'s destination and as `AddPart()`'s buffer without checking it. Exec documents NULL as the `AllocVec()` failure result (`rom/exec/allocvec.c:33-35`); for a nonempty parent path, `CopyMem()` performs a positive-length write through NULL. Added GD15613, separate from GD15611's initial root path and GD6047's missing free after a successful recursive path allocation. The Info body and path were already credited; no coverage totals change. No scan, allocation failure, or build was exercised; source-only.
+
+### GD15613 duplicate recheck and withdrawal (2026-12-04)
+
+Rechecked the new recursive path allocation candidate against the full existing finding list and found it duplicates GD9641, which already covers the same unchecked `AllocVec()` in `calculateDirectorySize()` and includes the same recursive-path write failure. GD15613 has been withdrawn from the active index and its report entry now points to GD9641; do not count it as an additional bug. No body/path/LOC credit changes. This is a candidate reconciliation, not a new source-body review.
