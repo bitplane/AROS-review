@@ -22262,3 +22262,4 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[EK11205](AROS-exec-kernel.md#ek11205)** — On generic-scheduler targets, each ready task with an invalid saved stack can trigger a returning stack alert followed by recursive dispatch retry. A sufficiently long sequence can exhaust the finite dispatch stack before reaching runnable work; conditional, medium confidence. Source-only.
 
 **[EK11206](AROS-exec-kernel.md#ek11206)** — MinGW32 maps `MAP_WriteThrough` to Windows `PAGE_WRITECOMBINE`, which coalesces writes rather than implementing write-through. The trigger requires a direct or external MinGW32 kernel client; no checked-in MinGW32 caller was found. Source-only.
+**[EK11207](AROS-exec-kernel.md#ek11207)** — i386-PC never accumulates `iet_CpuTime`, so `TaskTag_CPUTime` remains zero for tasks despite checked-in TaskList/SysMon displays. Explicit pc-i386 build; source-only.
