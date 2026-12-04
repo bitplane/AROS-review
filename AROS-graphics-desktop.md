@@ -29868,3 +29868,10 @@ The selected BHFormat GUI builds its device chooser by calling `VolumesToList()`
 ## GD15609 (withdrawn duplicate)
 
 This candidate duplicates [GD9731](AROS-graphics-desktop.md#gd9731), which already covers the NList and NListtree clipboard-worker startup branches that fail to reply after IFFParse/interface/message-port setup failure, along with the same issue in BetterString and TextEditor. Keep GD9731 as the canonical finding; GD15609 is not active and is omitted from the master index. This duplicate was created during the 2026-12-04 WaitPort caller recheck and withdrawn after ledger reconciliation.
+
+<a id="gd15610"></a>
+## GD15610 — Wanderer Info dereferences the scan-state pointer after allocation failure [low memory]
+
+The Info tool's `RETURNID_SCANSIZE` handler lazily allocates `scanStruct` when it is NULL, but does not check the `AllocMem()` result before writing `scanStruct->scanState` (`workbench/system/Wanderer/Tools/Info/main.c:1371-1382`). If the allocation fails, the first state assignment dereferences NULL. The checked Exec allocator returns NULL on failure (`rom/exec/allocmem.c:48-63`).
+
+**Trigger and consequence:** use the selected Wanderer Info tool's directory-size scan when `scanStruct` has not yet been allocated and the `AllocMem()` request fails. The Info task faults at the immediate `scanState` write instead of reporting or abandoning the scan; later scan-buffer handling is not reached. **Affected configuration:** the Info program selected through the Workbench Wanderer tools target (`workbench/system/Wanderer/Tools/Info/mmakefile.src:5,8-18`; parent chain `Wanderer/mmakefile.src:23-27`, `workbench/mmakefile.src:9-25`). **Confidence:** high for the unchecked allocation and immediate NULL dereference; the allocation failure was not induced. Check the allocation and return through normal scan/UI cleanup before using the state record. Source-only; no scan, allocation failure, GUI, or build was performed; see the [coverage ledger](AROS-graphics-desktop-coverage.md#wanderer-info-scan-state-allocation-failure-gd15610).
