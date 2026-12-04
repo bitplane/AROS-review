@@ -22289,7 +22289,6 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[GD15610](AROS-graphics-desktop.md#gd15610)** — Wanderer Info dereferences its directory-scan state pointer immediately after an unchecked `AllocMem()` failure when the user starts a size scan. Source-only.
 **[GD15611](AROS-graphics-desktop.md#gd15611)** — Wanderer Info copies a nonempty directory path to an unchecked `AllocVec()` result while starting a size scan; allocation failure faults the UI task. Source-only.
 **[GD15612](AROS-graphics-desktop.md#gd15612)** — Wanderer Info formats the scan-process name through an unchecked allocation; allocation failure faults the UI task before worker creation. Source-only.
-**[GD15613](AROS-graphics-desktop.md#gd15613)** — Wanderer Info copies recursive directory paths into an unchecked allocation; failure faults the scan worker. Source-only.
 
 **[EK11212](AROS-exec-kernel.md#ek11212)** — Generic `AllocMem()` ignores `MEMF_HWALIGNED` for ordinary memory headers, despite the public header's physical-page alignment contract. No checked-in ordinary-memory caller was found; external/future caller trigger, source-only.
 **[EK11213](AROS-exec-kernel.md#ek11213)** — `CONST_WSTRPTR` is mutable despite its documented const contract; no maintained AROS writer was found. Low practical reach; public API type-safety issue, source-only.
