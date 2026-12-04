@@ -8651,8 +8651,11 @@ The RISC-V64 `KrnBacktraceFromFrame()` aligns the supplied stack pointer and may
 
 <a id="ek10605-managed-inbounds-callback-null"></a>
 <a id="ek8800-valid-signal-bit-31-is-shifted-through-signed-integer-expressions"></a>
+
+The same expression appears in the public cache-control flags: `CACRF_CopyBack` is defined as `(1L << 31)` in the generated ExecBase header source (`compiler/include/exec/execbase.inc:156-168`). On 32-bit-`long` m68k, the explicitly buildable `workbench-c-m68k-setpatch` utility uses this flag in `CacheControl(0, CACRF_EnableD | CACRF_CopyBack | CACRF_DBE)` when invoked with its `NOCACHE` option (`arch/m68k-amiga/c/SetPatch.c:222-231`; target `arch/m68k-amiga/c/mmakefile.src:70-75`). This adds a cache-mode caller to EK8800's signed high-bit-shift root cause; the program target is explicit and its aggregate dependency is commented out, so default-image inclusion is not claimed. The effect still depends on compiler behavior for the undefined shift; no SetPatch invocation or build was run.
+
 <a id="ek8800"></a>
-## EK8800 — Valid signal bit 31 is shifted through signed integer expressions
+## EK8800 — Valid bit-31 masks are formed with signed left shifts
 
 A task may validly allocate signal bit 31. New tasks start with bits 0–15 reserved (`rom/exec/prepareexecbase.c:319`; `rom/exec/newaddtask.c:249-251`), and `AllocSignal(-1)` chooses the lowest free bit, so it returns 31 after bits 16–30 have been allocated (`rom/exec/allocsignal.c:76-104,121`). `CreateMsgPort()` accepts that result and stores it in `mp_SigBit` (`rom/exec/createmsgport.c:52-69`). Several signal consumers then form the bit mask using signed shifts: `WaitPort()` and `PutMsg()` use `1 << mp_SigBit` (`rom/exec/waitport.c:79`; `rom/exec/putmsg.c:103-105`), `WaitIO()` uses `1 << mp_SigBit` (`rom/exec/waitio.c:63`), DOS `internal_WaitPkt()` uses `1 << msgPort->mp_SigBit` (`rom/dos/waitpkt.c:84-92`), and `FreeSignal()` uses `1 << signalNum` (`rom/exec/freesignal.c:52-56`). `DoPkt()` reaches this DOS wait helper for process reply ports and for a temporary `CreateMsgPort()` when called from a non-Process task (`rom/dos/dopkt.c:101-117,132-149`). On 32-bit-int targets, the `1 << 31` result is not representable in signed `int`; C through C17 defines that left shift as undefined behavior ([WG14 C17 ballot N2176 §6.5.7p4](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n2176.pdf)). `AllocSignal()` also uses `1L << signalNum` for an explicit bit allocation (`allocsignal.c:104-107`), which has the same issue on targets with 32-bit `long`.
 
