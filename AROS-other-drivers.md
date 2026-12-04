@@ -11,6 +11,16 @@ Nouveau's aliases are conditional: its module target selects a Mesa-version-spec
 
 ---
 
+<a id="od11900"></a>
+## OD11900 — OHCI RTIso divides by a zero endpoint maximum packet size [malformed USB descriptor]
+
+Poseidon extracts `wMaxPacketSize & 0x07ff` into `pep_MaxPktSize` (`rom/usb/poseidon/poseidon.library.c:8476`). For full-, high-, and SuperSpeed isochronous endpoints it repairs values above the supported maximum and normalizes invalid intervals, but does not reject or repair a zero packet size (`:8494-8512,8525-8553,8574-8604`). `psdAllocRTIsoHandler()` checks that the endpoint is isochronous and that the controller advertises RTIso, then allocates a pipe without requiring a nonzero packet size (`:5566-5585`). The pipe copies the endpoint maximum into `iouh_MaxPktSize` (`:4626`), and PCIUSB copies it into the RTIso request without a zero check (`rom/usb/pciusb/uhwcmd.c:1463-1481`).
+
+When OHCI starts a queued buffer with nonzero length, `ohciStartIsochIO()` divides that length by `iouh_MaxPktSize` to compute the packet count (`rom/usb/pciusb/ohci/ohci_isoch.c:405-437`). Its preceding guard skips only missing buffers or zero-length buffers (`:423-425`); it does not protect the division for a nonzero buffer and zero endpoint maximum. Poseidon USB Audio has an in-tree RTIso route: `nSelectAudioMode()` finds the endpoint, reads its maximum packet size, merely reduces the advertised maximum frequency to zero when bandwidth is zero, and continues allocating the RTIso handler (`rom/usb/classes/audio/usbaudio.class.c:3148-3173,3207-3234`). Its output request hook can produce a positive frame buffer length from the selected audio mix rate (`:2635-2672`), which is passed through `cmdStartRTIso()` to the OHCI start path (`rom/usb/pciusb/uhwcmd.c:1598-1663`).
+
+**Trigger and consequence:** a USB Audio device descriptor advertises an isochronous endpoint with zero `wMaxPacketSize`; the device is enumerated, the corresponding audio mode is opened, and a positive-length output buffer is queued on PCIUSB OHCI. The HCD executes integer division by zero while starting the stream; the start operation can fault before the handler is scheduled, interrupting the audio/USB task path. **Affected configuration:** PCIUSB OHCI targets with Poseidon USB Audio, including the Sam440 image's selected PCIUSB/OHCI route; requires the malformed endpoint descriptor and a started output stream. This finding is specific to the OHCI start arithmetic; it does not claim UHCI/EHCI behavior. **Confidence:** high that zero survives the checked parser and reaches the divide, conditional on the described stream being started; exact fault handling is platform/compiler dependent and was not reproduced. Reject zero-sized isochronous endpoints during descriptor parsing and validate `iouh_MaxPktSize` before HCD arithmetic. Source-only; no device, descriptor, stream or runtime was used; see the [coverage ledger](AROS-other-drivers-coverage.md).
+
+
 <a id="od11895"></a>
 ## OD11895 — ACPICA OSL spinlocks do not serialize acquisitions across CPUs [x86-64 PC ExecSMP]
 
