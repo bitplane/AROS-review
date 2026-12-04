@@ -20352,3 +20352,30 @@ Public Exec resident-tag ABI header full-body and consumer pass (35 C/header cod
 Disk-resident module non-executable entry stub full-body/build-edge pass (5 C code lines newly credited; 2026-12-04): read the complete `compiler/libinit/libentry.c` body and traced its explicit object rule and role as `RESIDENT_BEGIN` for disk-based residents (`compiler/libinit/mmakefile.src:23-28`; `config/make.cfg.in:195`; `config/make.tmpl:2694-2698`). The entry deliberately returns `-1` so a resident object is not accepted as an executable; this file contains no resource acquisition or caller-owned state to unwind. No independent defect was established. Module-loader treatment of every external or malformed disk image is outside this stub-only pass. Added the previously absent path. Exec/Kernel body-credit total advances to 320,797/377,771 lines (84.92%) and represented-path tally to 2,179. No object was linked or loaded; source-only.
 
 Kickstart entry stub and absolute `SysBase` symbol pass (7 C code lines newly credited; 2026-12-04): read all 17 lines of `compiler/libinit/kickentry.c` (7 `cloc 2.06` C code lines), including its intentionally failing `__startup` entry and global absolute symbol definition `SysBase = 4`. Traced `KICKSTART_BEGIN` through generic configuration, the Exec resident setup, and the `link_kickstart` callers; selected PC, Unix, and MinGW kickstart links provide a platform-specific `kernel_resource.o` startup override. AArch64 and RISC-V native boot manifests link `exec_library.o` into their core images, but the generic module recipe does not add `RESIDENT_BEGIN` to ordinary module/kobj objects unless `nostartup=yes`; no maintained target was found that links this exact kickentry object into those core images. The absolute-address contract is therefore conditional on a caller explicitly selecting this special entry object and any bootstrap relocation policy; no independent defect is established for current selected boot links. No linker or bootstrap ran. Added this previously absent source path. Exec/Kernel body-credit total advances to 320,804/377,771 lines (84.92%) and represented-path tally to 2,180. Source-only.
+
+### Explicit active-layout path reconciliation
+
+| File | Status | Notes |
+|---|---|---|
+| `compiler/include/exec/devices.h` | Full header and selected field consumers reviewed | 22 `cloc` lines; Device/Unit ABI fields traced across generic, hosted, USB/Bluetooth, ATA and m68k trackdisk paths. No separate finding. |
+| `compiler/include/exec/errors.h` | Full header and selected status-code uses reviewed | 10 `cloc` lines; error values are distinct; driver-specific error semantics remain with driver rows. No separate finding. |
+| `compiler/include/exec/exec.h` | Full umbrella and included-header guards reviewed | 54 `cloc` lines; include set reconciled with child headers and consumers. No separate finding. |
+| `compiler/include/exec/io.h` | Full request ABI and core callers reviewed | 42 `cloc` lines; request prefix, command values and quick-I/O flag checked against generic APIs and selected drivers. No separate finding. |
+| `compiler/include/exec/resident.h` | Full resident ABI and selected scanner/initializer consumers reviewed | 35 `cloc` lines; extension guard and plain-layout target checked. No separate finding. |
+| `compiler/libinit/kickentry.c` | Full special-entry stub and link selection reviewed | 7 `cloc` lines; exact use depends on selecting the kickstart entry object; current PC/Unix/MinGW kickstart links override it. No independent finding. |
+| `compiler/libinit/libentry.c` | Full disk-resident non-executable entry stub and build edge reviewed | 5 `cloc` lines; intentionally returns failure if entered as an executable. No separate finding. |
+| `compiler/include/exec/alerts.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+| `compiler/include/exec/avl.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+| `compiler/include/exec/interrupts.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+| `compiler/include/exec/libraries.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+| `compiler/include/exec/lists.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+| `compiler/include/exec/memheaderext.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+| `compiler/include/exec/nodes.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+| `compiler/include/exec/pm.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+| `compiler/include/exec/ports.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+| `compiler/include/exec/rawfmt.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+| `compiler/include/exec/semaphores.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+| `compiler/include/exec/tasks.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+| `compiler/include/exec/types.h` | Pending full-body and caller review | Active-layout candidate; not yet credited. |
+
+This table closes the current exact-path reconciliation for 20 public Exec headers and libinit entry sources that lacked explicit rows at the pinned revision. Seven are now recorded as reviewed; 13 remain pending. It is not the full subsystem denominator: architecture manifests, generated objects, optional variants, and caller/behavior closure still require reconciliation.
