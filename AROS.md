@@ -17396,7 +17396,7 @@ Vulkan-Hpp RAII video-format query error-path follow-up (GD10223 expanded; targe
 **[EK10897](AROS-exec-kernel.md#ek10897) — `Rename()` uses an unchecked `strcpy()` for long destination paths containing a parent reference.** Conditional on a volume-qualified path longer than 255 bytes; source-only.
 **[EK10898](AROS-exec-kernel.md#ek10898) — `ScanVars()` returns without scanning global variables requested by its flags.** Selected in-tree callers use local-only; conditional external API impact; source-only.
 **[EK10899](AROS-exec-kernel.md#ek10899) — `StrToDate()` can index outside its month table for an out-of-range numeric month and accepts impossible dates.** Conditional on invalid date input; source-only.
-**[EK10900](AROS-exec-kernel.md#ek10900) — `SplitName()` treats a zero destination size as unbounded.** Conditional on a zero-size call; source-only.
+**[EK10900](AROS-exec-kernel.md#ek10900) — `SplitName()` treats a zero destination size as unbounded.** No checked-in caller passes zero; external/future caller trigger, source-only.
 **[EK10901](AROS-exec-kernel.md#ek10901) — `VFWritef()` ignores `FPutC()` errors and returns a success count.** Conditional on an output failure; source-only.
 **[EK10902](AROS-exec-kernel.md#ek10902) — duplicate report identifier for EK9303, covering the same i386 optional-command-line NULL dereference. No separate defect is counted; see [EK9303](AROS-exec-kernel.md#ek9303) for the finding and the native PC target correction note for overlay reachability.**
 
