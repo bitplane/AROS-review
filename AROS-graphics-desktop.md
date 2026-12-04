@@ -29748,6 +29748,15 @@ The P96 bitmap constructor accepts the supplied width and height from the generi
 
 Sources: `arch/m68k-amiga/hidd/p96gfx/p96gfx_bitmapclass.c:292-367,445-480,537-551`; `p96gfx_rtg.c:116-135`; `p96gfx_card.c:183-200`; `p96gfx_hiddclass.c:739-741,897-907`; `rom/hidds/gfx/gfx_bitmapclass.c:1008-1018`; `arch/m68k-amiga/boot/mmakefile.src:187,375`.
 
+<a id="gd15606-saga-cursor-hotspot-is-omitted-when-reenabled-or-restored"></a>
+## GD15606 — SAGA cursor hotspot is omitted when the pointer is re-enabled or restored [conditional]
+
+`SAGAGfxDisplay::SetCursorShape()` saves Intuition's `xoffset`/`yoffset` as the hardware-sprite hotspot (`arch/m68k-amiga/hidd/sagagfx/sagagfx_hiddclass.c:580-581`). `SetCursorPos()` stores the mode-scaled mouse coordinates plus SAGA's hardware delta in `cursorX`/`cursorY`, then adds the hotspot only when writing sprite registers (`:440-473`). The other write paths omit that addition: `SetCursorVisible(TRUE)` writes the saved unadjusted coordinates (`:478-494`), and `Show()` does the same when restoring an already visible sprite after a display bitmap/mode switch (`:767-776`).
+
+Intuition supplies the pointer hotspot to `SetCursorShape()` and refreshes the pointer position afterward (`rom/intuition/monitorclass.c:1916-1960`); its `MA_PointerVisible` path calls `HIDD_Display_SetCursorVisible()` (`:1055-1056`). With a nonzero hotspot, hiding and re-enabling the pointer, or changing the shown bitmap while the pointer remains visible, places the hardware sprite at the stored mouse point instead of the hotspot-adjusted position. The pointer can remain shifted until the next position update. **Affected configuration:** the m68k SAGA graphics HIDD on supported Vampire hardware, with a pointer shape having nonzero hotspot coordinates. **Confidence:** high for the inconsistent register values and caller propagation; user-visible persistence depends on whether another position event follows. Apply the saved hotspot consistently in every sprite-position write path. No pointer, display, or build operation was run; source-only.
+
+Sources: `arch/m68k-amiga/hidd/sagagfx/sagagfx_hiddclass.c:440-494,496-583,682-790`; `rom/intuition/monitorclass.c:102,1055-1056,1895-1962`; `arch/m68k-amiga/hidd/sagagfx/mmakefile.src:1-15`.
+
 <a id="gd15605-radeon-bitmap-constructor-dereferences-failed-row-table-allocation"></a>
 ## GD15605 — Radeon bitmap construction dereferences an unallocated row table [conditional]
 
