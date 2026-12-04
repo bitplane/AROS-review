@@ -29746,6 +29746,15 @@ The P96 bitmap constructor accepts the supplied width and height from the generi
 
 Sources: `arch/m68k-amiga/hidd/p96gfx/p96gfx_bitmapclass.c:292-367,445-480,537-551`; `p96gfx_rtg.c:116-135`; `p96gfx_card.c:183-200`; `p96gfx_hiddclass.c:739-741,897-907`; `rom/hidds/gfx/gfx_bitmapclass.c:1008-1018`; `arch/m68k-amiga/boot/mmakefile.src:187,375`.
 
+<a id="gd15605-radeon-bitmap-constructor-dereferences-failed-row-table-allocation"></a>
+## GD15605 — Radeon bitmap construction dereferences an unallocated row table [conditional]
+
+`ATIOnBM::Root::New()` obtains a framebuffer area and then allocates `bm->addresses`, a system-pool array of one row pointer per bitmap row (`workbench/hidds/radeon/ati_bitmap.c:102-112`). When the VRAM allocation succeeds, it immediately writes `height` entries through `bm->addresses` without checking the `AllocVecPooled()` result (`:114-119`). A failure to allocate this independent row table therefore dereferences NULL during bitmap construction. The table is subsequently used as the backing row address by selected drawing methods (`ati_bitmap.c:740,778,851,1029,1395,1481,1552`), confirming that it is required state rather than an optional cache.
+
+The display class routes displayable bitmap creation to `OnBMClass` (`workbench/hidds/radeon/ati_class.c:132-160`), and graphics.library's `MakeVPort()` creates such a bitmap for ordinary planar viewports using their dimensions and ModeID (`rom/graphics/makevport.c:144-154`). Thus memory pressure can trigger the fault in the maintained screen/viewport creation path when Radeon framebuffer allocation succeeds but the row-table allocation fails. **Affected configuration:** optional Radeon HIDD on a supported device, during displayable bitmap creation. **Consequence:** NULL write during `Root::New()` instead of a clean bitmap-creation failure; the request cannot unwind through the constructor's existing disposal path. **Confidence:** high for the unchecked pointer write and conditional allocator-failure trigger. Check `bm->addresses` before filling it and unwind the framebuffer allocation and superclass bitmap on failure. No allocation failure, bitmap, display, or build was exercised; source-only.
+
+Sources: `workbench/hidds/radeon/ati_class.c:132-160`; `ati_bitmap.c:102-119,259-291,740,778,851,1029,1395,1481,1552`; `rom/graphics/makevport.c:144-154`; `workbench/hidds/radeon/mmakefile.src:1-12`.
+
 <a id="gd15604-nvidia-show-does-not-bound-scanout-to-bitmap-storage"></a>
 ## GD15604 — NVIDIA Show can program a mode larger than its bitmap allocation [conditional]
 
