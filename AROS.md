@@ -22288,3 +22288,4 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[GD15608](AROS-graphics-desktop.md#gd15608)** — BHFormat's one-shot DOS-list read attempt returns an empty device list under writer contention; the modal selector then leaves OK disabled with no retry, so the user must cancel and reopen. Low-impact GUI availability issue; source-only.
 
 **[EK11212](AROS-exec-kernel.md#ek11212)** — Generic `AllocMem()` ignores `MEMF_HWALIGNED` for ordinary memory headers, despite the public header's physical-page alignment contract. No checked-in ordinary-memory caller was found; external/future caller trigger, source-only.
+**[EK11213](AROS-exec-kernel.md#ek11213)** — `CONST_WSTRPTR` is mutable despite its documented const contract; no maintained AROS writer was found. Low practical reach; public API type-safety issue, source-only.
