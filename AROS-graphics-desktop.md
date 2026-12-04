@@ -29726,6 +29726,17 @@ Both recovery routes use this routine. A GPU job timeout reaches `v3d_recover()`
 
 Sources: `arch/arm-native/soc/broadcom/2708/hidd/v3d/v3d_init.c:137-193`; `v3d_hw.c:106-137,538-585,593-615`; `v3d_galliumclass.c:489-523`; `arch/aarch64-raspi/boot/mmakefile.src:226`.
 
+<a id="gd15602-wingdi-bitmap-dispose-races-paint"></a>
+## GD15602 — WinGDI bitmap disposal can race its window paint handler [conditional]
+
+WinGDI bitmap disposal removes the bitmap from its display list, posts `WM_CLOSE` to its child window, then immediately deselects/deletes the GDI bitmap and deletes its device context before disposing the OOP object (`arch/all-mingw32/hidd/wingdi/wingdi_bitmapclass.c:574-597`). The native `GDI_PutMsg()` wrapper uses `PostMessage()` and returns without waiting for the window thread to process the close (`gdi_native.c:457-463`). The window procedure's `WM_PAINT` branch independently retrieves the `bitmap_data *` from `GWLP_USERDATA`, begins painting, and uses `bmdata->dc` in `BitBlt()` (`gdi_native.c:217-234`). Bitmap windows store that object pointer as their user data when shown (`gdi_native.c:326-341`).
+
+The display worker runs a separate Win32 message loop (`gdi_native.c:241-264`) from the AROS task invoking bitmap disposal. The disposal-side `Forbid()` only prevents AROS task scheduling; it does not synchronize the host Win32 window thread. Therefore an already-running paint can overlap deletion of the DC/object, or a paint dispatched before the queued `WM_CLOSE` can read the deleted bitmap state. `FreeBitMap()` dispatches HIDD bitmap destruction through `OOP_DisposeObject()` (`rom/graphics/freebitmap.c:58-76`).
+
+**Trigger and consequence:** dispose a WinGDI bitmap that has a child window while the window thread is handling or has a pending `WM_PAINT`. The paint path can use a deleted DC and/or freed `bitmap_data`; the resulting blit can fail, display corrupted pixels, or fault. **Affected configuration:** optional MinGW32 `wingdi.hidd` target, with a displayed bitmap being disposed concurrently with its host window paint; no runtime interleaving was reproduced and no default-image inclusion is claimed. **Confidence:** high that close is asynchronous and resources are released without a cross-thread wait or shared lifetime guard; medium that the required paint/dispose overlap occurs in normal lifecycle timing. Keep bitmap/DC state alive until the GUI thread confirms the window is destroyed and no paint callback is running, or serialize paint and disposal with a host-thread-owned teardown. No window, bitmap, paint, disposal, or build was exercised; source-only.
+
+Sources: `arch/all-mingw32/hidd/wingdi/wingdi_bitmapclass.c:574-597`; `gdi_native.c:217-234,241-264,326-341,457-463`; `rom/graphics/freebitmap.c:58-76`; `arch/all-mingw32/hidd/wingdi/mmakefile.src:4-11`.
+
 <a id="gd15601-android-jni-bitmap-update-does-not-clip"></a>
 ## GD15601 — Android JNI bitmap updates copy unchecked rectangles past bitmap bounds [conditional]
 
