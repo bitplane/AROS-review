@@ -11,6 +11,15 @@ Nouveau's aliases are conditional: its module target selects a Mesa-version-spec
 
 ---
 
+<a id="od11895"></a>
+## OD11895 — ACPICA OSL spinlocks do not serialize acquisitions across CPUs [x86-64 PC ExecSMP]
+
+`AcpiOsCreateLock()` allocates a zero-filled `struct SpinLock` whose only state is `volatile ULONG sl_Lock` (`arch/all-native/acpica/acpios_aros.c:365-375,425-432`). `LockSpin()` at lines 392-415 disables local interrupts, tests `sl_Lock == 0`, increments it, then returns; on contention it reenables interrupts, lowers the current task's priority and retries. There is no atomic compare-and-swap or cross-CPU spinlock around the test/increment. Exec documents that `Disable()` excludes only the calling processor on ExecSMP and requires a separate spinlock for shared data (`rom/exec/disable.c:58-61`). Two CPUs can therefore both read zero and both enter the same ACPICA critical section. The plain volatile increment is not an inter-CPU reservation; both increments can leave the field at one, and the first `UnlockSpin()` decrement can make it zero while the other caller still believes it owns the lock (`acpios_aros.c:417-453`).
+
+**Trigger and consequence:** two CPUs concurrently call `AcpiOsAcquireLock()` for the same lock handle while it is free. Both can receive the acquired state and update the lock-protected ACPICA data concurrently; one caller's release can then advertise the lock as free while the other remains inside its critical section. This defeats mutual exclusion and can corrupt the particular shared ACPICA state protected by that handle. The external ACPICA core sources are fetched at build time and not checked into this source tree, so this review does not claim a specific core object or AML path that triggers the overlap.
+
+**Affected configuration:** x86-64 PC `smp` builds with the `kernel-pc-acpica` target selected. `configure.in:1657-1681` enables `__AROSEXEC_SMP__` for the x86-64 `smp` variant, and `arch/x86_64-pc/boot/mmakefile.src:50-64` includes the ACPICA module in the PC image graph. **Confidence:** high that the OSL lock does not provide cross-CPU exclusion; medium that an ACPICA lock handle is concurrently acquired on different CPUs in a selected workload because the ACPICA core call paths are external. No concurrent lock call, firmware method, build or runtime behavior was exercised; source-only.
+
 <a id="od11894"></a>
 ## OD11894 — Virtual USB handler ignores failed queue-lock attempts [optional module; contention]
 
