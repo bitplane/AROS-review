@@ -19955,7 +19955,6 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 
 **[OD11812](AROS-other-drivers.md#od11812) — PC serial HIDD can route requested units 1–3 to COM1 if first-time `IID_Hidd_SerialUnit` string allocation fails, returns attrbase zero, and class initialization later succeeds.** The separate OOP bucket-structure allocation failure is OD2398; source-only.
 
-**[OD4167](AROS-other-drivers.md#od4167) — AHI Preferences can retain an input index equal to a newly selected mode’s input count; selected drivers then index beyond their `InputBits` tables.** Reached through the shared mode-change state clamp; the optional ClassAct slider endpoint is corrected before its event loop and is not a direct trigger; source-only.
 
 <a id="od11814"></a>
 **[OD11814](AROS-other-drivers.md#od11814) — Trident queues information-window close methods with raw list-entry pointers; deleting a hardware row or removing a USB device before queue drain can free the argument first. Conditional on the event ordering in the explicit Trident target.**
