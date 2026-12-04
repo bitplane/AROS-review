@@ -4212,9 +4212,19 @@ For each AppWindow message, the Application input loop passes the `AppMessage *`
 
 ## GD5616
 
-**Indexed summary:** Concurrent Picture rendering can leak the object semaphore after a failed resize allocation.
+**Concurrent Picture rendering can retain the object semaphore after a failed destination-bitmap allocation.**
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L1918`](AROS-graphics-desktop-coverage.md#L1918). Recheck the cited note and its scope before treating this candidate as confirmed.
+`workbench/classes/datatypes/picture/pictureclass.c:680-699` checks `pd->Layouted` and `DTSIF_LAYOUT` before acquiring `si->si_Lock` at line 701. Once locked, `DT_Render()` tests `pd->DestBM` at lines 705-718. The NULL branch at lines 718-721 returns `FALSE` directly; unlike the normal path at line 723, it does not release `si_Lock`. The dispatcher routes `GM_RENDER` to this method at lines 2187-2191.
+
+A concurrent layout can expose the branch after a render has passed its unlocked `Layouted` check: `DT_AsyncLayout()` takes the same semaphore at line 892, calls `FreeDest()` before reallocating at lines 950-958, and returns on allocation failure after releasing the semaphore at lines 958-962. `FreeDest()` releases the old destination bitmap and sets `DestBM` to NULL (`colorhandling.c:412-439`); `AllocDestBM()` assigns the `AllocBitMap()` result directly to `DestBM` and returns false when it is NULL (`colorhandling.c:359-393`). If the stale render then acquires the lock, it hits the NULL branch and leaves the semaphore owned.
+
+**Trigger:** concurrent `GM_RENDER` and initial/repeated `DTM_ASYNCLAYOUT` on one Picture object, with the render observing `Layouted == TRUE` before layout replaces the destination bitmap and the replacement `AllocBitMap()` failing. The code does not establish that ordinary Intuition rendering and layout are concurrent in every caller; this finding is conditional on that interleaving.
+
+**Consequence:** the render returns failure while retaining the Picture object's semaphore. Calls from other tasks that need the same semaphore can then block until the owning task releases it; this method has no release on that branch.
+
+**Affected configuration:** builds including the selected `workbench/classes/datatypes/picture` class; the defect is in the class implementation and is not limited to a particular graphics backend. **Confidence:** high for the missing release and allocation state; medium for occurrence because concurrent method dispatch and the allocation failure/interleaving were not reproduced. Source-only; no build, allocation failure, or concurrent render/layout was exercised.
+
+**Review evidence:** [`AROS-graphics-desktop-coverage.md:L1918`](AROS-graphics-desktop-coverage.md#L1918).
 
 ## GD5617
 
