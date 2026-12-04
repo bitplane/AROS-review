@@ -348,7 +348,7 @@ Reverse reconciliation found 191 active Exec/Kernel finding sections that were n
 | [EK9113](AROS-exec-kernel.md#ek9113) | The Efika ELF loader trusts section-table offsets and sizes without validating them against the loaded image. |
 | [EK9114](AROS-exec-kernel.md#ek9114) | Unbounded Efika boot strings overrun fixed command buffers. |
 | [EK9115](AROS-exec-kernel.md#ek9115) | The Efika PKG reader trusts package/member lengths without bounding records to the package or staging buffer. |
-| [EK9120](AROS-exec-kernel.md#ek9120) | Large `dup2()` and `F_DUPFD` targets overflow descriptor-table sizing. |
+| [EK9120](AROS-exec-kernel.md#ek9120) | Large `dup2()` and `F_DUPFD` targets overflow POSIXC and shared fd.library descriptor-table sizing. |
 | [EK9258](AROS-exec-kernel.md#ek9258) | The 64-bit MinGW kernel ignores the hosted bootstrap’s second RAM region [medium impact, high confidence; x86-64 MinGW] |
 | [EK9434](AROS-exec-kernel.md#ek9434) | m68k `GetDefaultPubScreen()` discards the returned Screen pointer. |
 | [EK9435](AROS-exec-kernel.md#ek9435) | m68k `LockPubScreenList()` acquires its lock but returns NULL. |
