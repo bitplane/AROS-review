@@ -29746,6 +29746,15 @@ The P96 bitmap constructor accepts the supplied width and height from the generi
 
 Sources: `arch/m68k-amiga/hidd/p96gfx/p96gfx_bitmapclass.c:292-367,445-480,537-551`; `p96gfx_rtg.c:116-135`; `p96gfx_card.c:183-200`; `p96gfx_hiddclass.c:739-741,897-907`; `rom/hidds/gfx/gfx_bitmapclass.c:1008-1018`; `arch/m68k-amiga/boot/mmakefile.src:187,375`.
 
+<a id="gd15606-saga-bitmap-constructor-replaces-valid-buffer-with-null-on-allocation-failure"></a>
+## GD15606 — SAGA bitmap construction replaces its valid buffer with NULL after allocation failure [conditional]
+
+The SAGA bitmap constructor first creates its generic chunky-bitmap superclass, then requests a separate aligned video buffer from its pool (`arch/m68k-amiga/hidd/sagagfx/sagagfx_onbitmap.c:33-68`). It does not check `VideoBuffer` before deriving `VideoData` or passing it to `OOP_SetAttrs()`. The generic bitmap setter treats the NULL buffer tag as a replacement: it frees the valid superclass-owned buffer, clears `own_buffer`, and stores NULL (`rom/hidds/gfx/gfx_chunkybitmapclass.c:996-1005`). For truecolor modes, the constructor has no later allocation check and returns the object (`sagagfx_onbitmap.c:85-133`).
+
+When that bitmap is shown, `SAGAGfxDisplay::Show()` writes `VideoData` to `SAGA_VIDEO_BPLPTR` (`arch/m68k-amiga/hidd/sagagfx/sagagfx_hiddclass.c:699-729`) and graphics.library accepts the returned bitmap. The object therefore has no pixel storage despite successful construction; drawing through inherited chunky-bitmap methods can dereference the absent buffer, and scanout is programmed from a NULL base. For indexed modes the later CLUT allocation can also fail and dispose the object; this finding's false-success case requires a truecolor mode or successful CLUT allocation. **Affected configuration:** optional m68k SAGA HIDD on supported Vampire hardware, when its bitmap-pool allocation fails after superclass construction. **Consequence:** an unusable bitmap is returned and may fault during drawing or produce invalid scanout instead of reporting allocation failure. **Confidence:** high for the missing check, generic setter behavior, and successful truecolor return path; the pool exhaustion trigger is conditional. Preserve the superclass buffer or dispose and return NULL when the SAGA buffer allocation fails. No allocation failure, bitmap, display, or build was exercised; source-only.
+
+Sources: `arch/m68k-amiga/hidd/sagagfx/sagagfx_onbitmap.c:33-68,85-133`; `rom/hidds/gfx/gfx_chunkybitmapclass.c:56-86,91-100,996-1005`; `arch/m68k-amiga/hidd/sagagfx/sagagfx_hiddclass.c:699-729`; `arch/m68k-amiga/hidd/sagagfx/mmakefile.src:1-15`.
+
 <a id="gd15605-radeon-bitmap-constructor-dereferences-failed-row-table-allocation"></a>
 ## GD15605 — Radeon bitmap construction dereferences an unallocated row table [conditional]
 
