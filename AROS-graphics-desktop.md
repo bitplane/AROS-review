@@ -29894,3 +29894,10 @@ After building `scanStruct->scanDir`, the size-scan setup allocates `tmp_Name` w
 ## GD15613 — Withdrawn duplicate of GD9641
 
 The unchecked recursive child-path allocation failure in `calculateDirectorySize()` is already documented by GD9641. GD15613 is withdrawn and must not be counted as an additional finding.
+
+<a id="gd15614"></a>
+## GD15614 — Info presents a partial directory size as complete [conditional filesystem error]
+
+In `calculateDirectorySize()`, the scan breaks when `ExAll()` fails with an `IoErr()` other than `ERROR_NO_MORE_ENTRIES`, then returns the bytes accumulated so far without preserving or reporting the enumeration error (`workbench/system/Wanderer/Tools/Info/main.c:205-244`). The worker treats every returned value as a completed result, formats it, and updates the size text (`:261-273`). A recursive child scan's partial result is likewise added to the parent total (`:227-234`).
+
+**Trigger and consequence:** a filesystem returns an enumeration error after one or more entries have been counted, such as an I/O error or media/path change during the scan. Info displays an undercount as the completed directory size, with no indication that enumeration stopped early. **Affected configuration:** Wanderer Info's directory-size scan in the Workbench tool target chain (`workbench/system/Wanderer/Tools/Info/mmakefile.src:5,8-18`; `Wanderer/mmakefile.src:23-27`; `workbench/mmakefile.src:9-25`). **Confidence:** high that unexpected `ExAll()` errors are converted to an ordinary accumulated total and displayed; occurrence depends on the filesystem returning such an error. Preserve scan status and display the size only after normal `ERROR_NO_MORE_ENTRIES` completion. No filesystem error, scan, GUI, or build was induced; source-only; see the [coverage ledger](AROS-graphics-desktop-coverage.md#info-displays-partial-directory-size-gd15614).
