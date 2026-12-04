@@ -2058,6 +2058,15 @@ After a blocking or nonblocking shared/exclusive semaphore acquisition succeeds,
 
 **Affected configuration and trigger:** POSIXC clients using `flock()` when `AllocMem(sizeof(struct FlockNode), ...)` fails immediately after a successful `LOCK_SH` or `LOCK_EX`; `flock()` nevertheless returns 0. **Confidence:** high for ignored allocation failure and missing expunge record; subsequent semaphore lifetime depends on whether the client explicitly unlocks and on later cleanup. Propagate the bookkeeping failure and release the just-acquired semaphore before returning an error. No allocation failure or lock operation was induced; source-only.
 
+<a id="ek596"></a>
+### EK596 — `F_DUPFD` scans the descriptor array with a negative minimum (conditional out-of-bounds read; high source confidence).
+
+Both `F_DUPFD` dispatch paths pass the supplied minimum argument directly to `__getfirstfd()` (`compiler/crt/posixc/fcntl.c:132-140,152-166`). The helper tests only `startfd < FD_SLOTS` before indexing `FD_ARRAY[startfd]`; it has no lower-bound check (`compiler/crt/posixc/__fdesc.c:199-224`). For a negative argument, that condition is true for the initialized descriptor table and the first loop condition reads before the array in both the no-fd.library and fd.library branches. The later `__getfdslot()` negative check cannot protect this access because it runs only after `__getfirstfd()` returns and `dup2()` is called (`__fdesc.c:227-267`; `fcntl.c:139,166`).
+
+The POSIXC function documentation defines `F_DUPFD` as selecting the lowest descriptor at or above the argument (`fcntl.c:33-35`); a negative minimum is invalid and should be rejected before scanning. Here it reaches an out-of-bounds pointer read. Depending on the word preceding the table and memory mapping, the call may fault, return an invalid candidate that is later rejected, or advance to and duplicate into an unintended descriptor. The source establishes the invalid read, but not a deterministic crash or a particular neighboring-memory value.
+
+**Affected configuration and trigger:** a caller using the selected POSIXC library invokes `fcntl()` with `F_DUPFD` and a negative minimum on a valid local descriptor, or on a valid foreign descriptor with fd.library hooks. **Consequence:** invalid input causes an out-of-bounds descriptor-table read before normal error handling; the resulting behavior depends on adjacent memory. **Confidence:** high for the unchecked negative index on both dispatch paths; medium for the concrete failure mode. Reject negative minima before calling `__getfirstfd()` and defensively guard `startfd >= 0` in the helper. No descriptor operation or memory fault was exercised; source-only. See the [descriptor-table caller trace](AROS-exec-kernel-coverage.md#L6325).
+
 <a id="ek600"></a>
 ### EK600 — Failed per-task POSIXC `OpenLib` frees its duplicate base without unwinding completed open hooks (conditional descriptor/resource leak; high source confidence).
 
