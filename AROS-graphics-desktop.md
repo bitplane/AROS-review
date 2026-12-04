@@ -29759,6 +29759,15 @@ The P96 bitmap constructor accepts the supplied width and height from the generi
 
 Sources: `arch/m68k-amiga/hidd/p96gfx/p96gfx_bitmapclass.c:292-367,445-480,537-551`; `p96gfx_rtg.c:116-135`; `p96gfx_card.c:183-200`; `p96gfx_hiddclass.c:739-741,897-907`; `rom/hidds/gfx/gfx_bitmapclass.c:1008-1018`; `arch/m68k-amiga/boot/mmakefile.src:187,375`.
 
+<a id="gd15607-bhformat-overflows-dos-device-name-buffer"></a>
+## GD15607 — BHFormat overflows its device-name buffer while listing DOS entries [conditional]
+
+The selected BHFormat GUI calls `VolumesToList()` when constructing its device selector (`workbench/system/BHFormat/gui.c:294-338`). While holding the DOS-list read lock, `VolumesToList()` copies each accepted device's `dol_Name` into `TEXT name[128]` with unbounded `strcpy()` (`gui.c:232-245`). A 128-character device name therefore writes its terminating NUL one byte past this stack array before the function calls `Lock()`. The public DOS-list path does not enforce a 127-character maximum: `MakeDosEntry()` allocates from the full `strlen(name)`, stores a BSTR length byte for lengths through 255, and copies the NUL-terminated name (`rom/dos/makedosentry.c:55-81`); `AddDosEntry()` publishes the entry without validating the name length (`rom/dos/adddosentry.c:78-118`). `ObjectTypeOk()` checks handler/startup/environment fields but does not check `dol_Name` length (`gui.c:174-201`).
+
+The same scan later copies device and matching volume names into `SFormatEntry.deviceName[32]` and `volumeName[32]` without bounds checks (`gui.c:111-116,269-284`). Those subobject copies can overwrite adjacent fields and leave the displayed C strings without terminators at their declared field boundaries. The long-device-name overflow in `name[128]` is independently sufficient to corrupt the GUI task's stack.
+
+**Trigger and consequence:** open BHFormat's GUI device selector while the DOS list contains a valid device entry with a 128-to-255-character name and matching handler/startup metadata. The first unbounded copy writes past `name[128]`; the adjacent unbounded copies also mishandle names longer than 31 characters. This can corrupt local GUI state and cause the selector to fail or behave incorrectly. **Affected configuration:** the selected `workbench-system-bhformat` GUI on any target where such a DOS entry is present. **Confidence:** high for the copy bounds and DOS entry acceptance path; conditional on a long-name entry being installed and accepted by `ObjectTypeOk()`. No DOS entry, GUI, allocation, or build was exercised; source-only.
+
 <a id="gd15606-saga-cursor-hotspot-is-omitted-when-reenabled-or-restored"></a>
 ## GD15606 — SAGA cursor hotspot is omitted when the pointer is re-enabled or restored [conditional]
 
