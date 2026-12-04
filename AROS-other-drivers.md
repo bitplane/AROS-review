@@ -11,6 +11,15 @@ Nouveau's aliases are conditional: its module target selects a Mesa-version-spec
 
 ---
 
+<a id="od11892"></a>
+## OD11892 — PCIUSB UHCI/EHCI payload transfers skip cache synchronization [PPC conditional]
+
+The PCIUSB UHCI and EHCI HCDs program DMA descriptors from USB request payload buffers without calling `CachePreDMA()` before controller ownership or `CachePostDMA()` after completion. UHCI passes the original 32-bit buffer through its `usbGetBuffer` macro and into the TD bus address (`rom/usb/pciusb/uhwcmd.h:8-18`; `uhci/uhci_hcd.c:396-417,570-580,727-756`). EHCI's 32-bit `ehciGetDMABuffer()` returns the original pointer (`ehci/ehci_hcd.c:48-56`); control, interrupt, and bulk scheduling use that pointer to build transfer descriptors (`:609-620,808-833,977-1009`). Completion only releases optional 64-bit bounce buffers; `usbReleaseBuffer()` copies/frees but performs no cache operation (`rom/usb/pciusb/buffer.c:22-29`). A pinned-tree search finds no payload `CachePreDMA()`/`CachePostDMA()` calls in either HCD. Descriptor `CacheClearE()` calls do not cover the separate request payload.
+
+The selected PPC Sam440 image includes `pciusb.device` and Poseidon (`arch/ppc-sam440/boot/menu.lst:51-52,111-112`), and its boot target selects the generic USB package, which includes PCIUSB (`arch/ppc-sam440/boot/mmakefile.src:51,66-67`; `rom/usb/mmakefile.src:7-15,53-54`). Sam440's selected `CachePreDMA()` clears the data cache and returns the virtual-to-physical address; `CachePostDMA()` invalidates the data cache for device-to-memory transfers (`arch/ppc-sam440/exec/cachepredma.c:20-35`; `cachepostdma.c:18-30`). The neighboring OHCI HCD explicitly performs both operations around non-isochronous payload DMA (`rom/usb/pciusb/ohci/ohci_hcd.c:81-103,727-737`), confirming the intended payload-level contract.
+
+**Trigger and consequence:** a USB control, bulk, or interrupt transfer is scheduled on a PCIUSB UHCI/EHCI controller on a PPC configuration with non-coherent data cache behavior. For host-to-device transfers, dirty cached payload may not be made visible before DMA; for device-to-host transfers, the CPU may retain stale cached bytes after DMA completion. The exact symptom depends on cache state and controller timing. **Affected configuration:** selected Sam440 PCIUSB build when a matching UHCI/EHCI PCI controller is present. Sam440's checked PCI460 simulator exposes OHCI but has its EHCI function disabled; no standard UHCI controller is established in that simulator, so those simulated paths are excluded. x86 coherent-cache behavior is not claimed affected. **Confidence:** high that the two HCDs omit the cache calls; medium for observable stale/corrupt data on the PPC target because the triggering physical controller and runtime cache state are not established. Add direction-aware pre/post DMA synchronization for each payload and partial-completion path. Source-only; no controller, transfer, build, or cache behavior was exercised.
+
 <a id="od3669"></a>
 ## OD3669 — PCI USB HCDs ignore interrupt-registration failure [conditional]
 
