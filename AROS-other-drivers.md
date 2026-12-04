@@ -11,6 +11,15 @@ Nouveau's aliases are conditional: its module target selects a Mesa-version-spec
 
 ---
 
+<a id="od11893"></a>
+## OD11893 — BCM GENET AbortIO can reply a dequeued request that the worker still executes [optional driver; conditional race]
+
+`BCMGENET_BeginIO()` queues a request with `PutMsg()` when `AttemptSemaphore(&unit->bgu_Lock)` fails (`workbench/devs/networks/bcmgenet/bcmgenet_init.c:129-135`). The unit task later removes it with `GetMsg(input)` and only then calls blocking `ObtainSemaphore(&unit->bgu_Lock)` (`workbench/devs/networks/bcmgenet/bcmgenet_unit.c:1062-1065`). Exec `PutMsg()` marks the message `NT_MESSAGE`; `GetMsg()` removes the head but does not change `ln_Type` (`rom/exec/putmsg.c:63-66`; `getmsg.c:61-72`; `remhead.c:58-65`). The handler changes it to `NT_FREEMSG` only after the semaphore has been obtained and `BCMGENET_HandleRequest()` begins (`bcmgenet_handler.c:534-540`).
+
+In that dequeue-to-handler interval, `BCMGENET_AbortIO()` sees `NT_MESSAGE`, assumes the request remains queued, calls `Remove()`, marks it aborted and replies it (`bcmgenet_init.c:140-162`). The worker does not cancel or recheck the request after `ObtainSemaphore()`; it still enters the handler. If the client receives the abort reply while the worker is blocked, it may reuse the request while the driver later reads/writes it. Otherwise the handler may execute and reply the same request again; if the first reply is still linked on the client's reply port, the second `ReplyMsg()` can insert that already-linked node again. This is distinct from OD3225's RX-list traversal race: it is an incorrect queued/in-flight state test on the input-port handoff. The window is conditional on AbortIO interleaving after `GetMsg()` and before the handler's `NT_FREEMSG` assignment; semaphore contention can extend it.
+
+**Trigger and consequence:** a non-quick request is queued after lock contention, the unit task dequeues it, and a client calls `AbortIO()` before the worker enters `BCMGENET_HandleRequest()`. AbortIO reports completion while the worker continues processing, allowing request reuse during processing, duplicate completion, and potentially reply-port list damage. **Affected configuration:** explicit Raspberry Pi BCM GENET driver use (`workbench/devs/networks/bcmgenet/mmakefile.src:4-14`; optional aggregate `workbench/devs/networks/mmakefile.src:41-43`); no default-image inclusion is claimed. The trigger is an external/direct SANA-II client AbortIO call; no checked-in caller was established in this pass. **Confidence:** high for the state transition and lack of cancellation/recheck; medium for the race being observed in a live schedule. AbortIO must synchronize with dequeue/processing and only reply requests it actually removes from a protected queue. Source-only; no request, schedule, device, or build was run.
+
 <a id="od11892"></a>
 ## OD11892 — PCIUSB DMA payload paths skip cache synchronization [PPC conditional]
 
