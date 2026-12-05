@@ -22309,3 +22309,4 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[GD15620](AROS-graphics-desktop.md#gd15620)** — Nouveau output constructors ignore `drm_encoder_init()` allocation failures and can expose a connector with a missing or wrong encoder association. Optional HIDD; low-memory trigger; source-only.
 **[GD15621](AROS-graphics-desktop.md#gd15621)** — NV04 display setup leaks published private state when flip-event creation fails and initialization aborts. Optional HIDD; allocation-failure trigger; source-only.
 **[GD15622](AROS-graphics-desktop.md#gd15622)** — NV04 setup ignores CRTC construction errors and can expose a CRTC with missing cursor callbacks or vblank event. Optional HIDD; conditional setup-failure trigger; source-only.
+**[GD15623](AROS-graphics-desktop.md#gd15623)** — Nouveau can restore zeroed VGA font planes after the initial font save mapping fails. Optional HIDD; transient mapping-failure trigger; source-only.
