@@ -22303,3 +22303,5 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[GD15615](AROS-graphics-desktop.md#gd15615)** — Vulkan-Hpp omits `eRayTracingSkipBuiltInPrimitives` from `FlagTraits::allFlags`; complement behavior is wrong if the external flag constant is a distinct bit. Conditional public-header API candidate; no in-tree complement caller found.
 **[GD15616](AROS-graphics-desktop.md#gd15616)** — Negative signed coordinates in `AreaDraw()` or `AreaEllipse()` are converted to unsigned scanline arguments, then offset against signed TmpRas bounds; a small shape can write outside its mask after passing the capacity check. Source-only.
 **[GD15617](AROS-graphics-desktop.md#gd15617)** — Wanderer Info retains each root directory path buffer allocated for size scans; rescans overwrite the pointer and exit frees only the outer scan state. Source-only.
+
+**[GD15618](AROS-graphics-desktop.md#gd15618)** — Forced removal of a task blocked in `OwnBlitter()` leaves its stack waiter linked; removing the owner leaves `BlitOwner` stale. A later release can signal freed task storage, or future callers can remain blocked. Source-only.
