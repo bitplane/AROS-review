@@ -115,9 +115,9 @@ A further selected PC caller is RTL8029, whose existing driver-level finding is 
 `rom/kernel/modifyirqhandler.c:63-73` uses local `Disable()` but no `kb_IntrSpinLock`. IRQ execution walks handlers under that lock in read mode (`rom/kernel/addirqhandler.c:154-173`), and removal takes it in write mode (`rom/kernel/remirqhandler.c:60-77`). Trigger: modify on one CPU while IRQ executes or removes the node on another. Consequence: handler can observe a mixed pair of old/new data pointers, or modifier can write into freed node memory.
 
 <a id="ek11"></a>
-### EK11 — The ninth exception handler is silently dropped on SMP [medium impact, high confidence; SMP]
+### EK11 — Legacy alias for the ExecSMP exception-handler snapshot cap; see EK9100
 
-`rom/kernel/addexceptionhandler.c:158-188` snapshots only eight handlers and logs, then skips further entries. `KrnAddExceptionHandler` imposes no matching limit (`:84-125`). Trigger: nine or more handlers register for an exception. Consequence: later handlers never run, even if the preceding eight decline to handle the exception. The code itself logs that a handler was dropped.
+EK11 and EK9100 refer to the same fixed eight-handler ExecSMP snapshot behavior in `rom/kernel/addexceptionhandler.c:97-127,157-194`. EK9100 is the authoritative detailed entry, including the current in-tree reachability limits and external-module condition. This short-form legacy ID is retained only for existing cross-references; it is not a separate bug.
 
 <a id="ek12"></a>
 ### EK12 — PC IRQ attribute mapping dereferences a failed allocation [high impact, high confidence; PC]
