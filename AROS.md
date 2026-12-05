@@ -22316,3 +22316,5 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[GD15627](AROS-graphics-desktop.md#gd15627)** — On C57D/CA7D output LUTs and C57E/C67E/CA7E input LUTs, failure to allocate the temporary identity table is logged but treated as success; stale LUT data can be installed. Optional HIDD; low-memory trigger; source-only.
 
 **[GD15628](AROS-graphics-desktop.md#gd15628)** — Tiled panic-pixel writes on pre-Turing Nouveau use pixel width where the block-offset helper requires byte pitch, so pixels below the first tile row land at incorrect framebuffer offsets. Optional HIDD; source-only.
+**[GD15629](AROS-graphics-desktop.md#gd15629)** — C57E/C67E/CA7E input LUT uploads misencode the smallest valid U0.16 values as half-floats, distorting dark color steps. Optional HIDD; source-only.
+**[GD15630](AROS-graphics-desktop.md#gd15630)** — CA7E advertises and accepts packed YUV422 while the default core usage bounds exclude it; GB207 source notes document the resulting update exception. Optional HIDD; source-only.
