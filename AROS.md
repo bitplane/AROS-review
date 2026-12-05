@@ -235,7 +235,7 @@ Reverse reconciliation found 191 active Exec/Kernel finding sections that were n
 | [EK08](AROS-exec-kernel.md#ek08) | KickTag resident merging can retain stale modules or add duplicate names [medium impact, high confidence] |
 | [EK09](AROS-exec-kernel.md#ek09) | `KrnRemIRQHandler(NULL)` dereferences null; selected callers include i8042, PC timer/AHCI/serial, MinGW WinGDI, and RTL8029 offline cleanup [medium impact, high confidence] |
 | [EK10](AROS-exec-kernel.md#ek10) | IRQ handler data update races with IRQ execution/removal [high impact, high confidence; SMP] |
-| [EK11](AROS-exec-kernel.md#ek11) | The ninth exception handler is silently dropped on SMP [medium impact, high confidence; SMP] |
+| [EK11](AROS-exec-kernel.md#ek11) | Legacy alias for the same eight-handler ExecSMP snapshot cap detailed in EK9100; not a separate finding |
 | [EK12](AROS-exec-kernel.md#ek12) | PC IRQ attribute mapping dereferences a failed allocation [high impact, high confidence; PC] |
 | [EK13](AROS-exec-kernel.md#ek13) | PC SMP startup uses an unchecked spinlock-array allocation [high impact, high confidence; PC SMP] |
 | [EK15](AROS-exec-kernel.md#ek15) | `mm_Init()` writes before the map for a zero-page region; latent because no checked-in startup sets `kb_PageSize` nonzero [conditional; no maintained trigger] |
@@ -11130,7 +11130,7 @@ Exec/Kernel PPC helper call-site census (2026-10-30): rechecked the linked Efika
 **EK9101 — OpenSBI FDT missing `#size-cells` default (2026-10-30):** restored and rechecked the conditional interoperability finding. The parser defaults a missing root size-cell property to two, skips ordinary one-cell-size memory tuples, and may fall back to an EFI scalar range or 128 MiB; a later EFI region list can replace the missed regions. DTSpec requires compliant boot programs to provide the property but tells clients to assume one when it is absent. No matching in-tree DTB was found. See [EK9101](AROS-exec-kernel.md#ek9101) and the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md#L9867).
 
 
-**EK9100 — ExecSMP exception-handler snapshot cap (2026-10-30):** restored the missing detail and rechecked registration/dispatch. Registration accepts more than eight handlers for a vector, but ExecSMP dispatch snapshots only eight and logs/skips the rest; the maintained selected caller set does not reach the cap. See [EK9100](AROS-exec-kernel.md#ek9100) and the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md#L9864).
+**EK9100 — ExecSMP exception-handler snapshot cap (2026-10-30):** authoritative detailed entry for the same issue formerly summarized as EK11. Registration accepts more than eight handlers for a vector, but ExecSMP dispatch snapshots only eight and logs/skips the rest; the maintained selected caller set does not reach the cap. Current reach is conditional on external or future same-vector registrations. See [EK9100](AROS-exec-kernel.md#ek9100) and the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md#L9864).
 
 
 **EK9102 — AArch64 Raspberry Pi mailbox transmit wait (2026-10-30):** restored and rechecked the unbounded transmit-full spin in `vcmb_write()`. Eight `vcmb_write()` call sites outside `vc_mb.c`, plus the wrapper’s ninth internal call, can block before any read timeout/fallback; `serInit()` reaches it before the first console output on pre-Pi-5 models. The sibling mailbox resource bounds its corresponding wait. See [EK9102](AROS-exec-kernel.md#ek9102) and the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md#L1001).
