@@ -22305,3 +22305,4 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[GD15617](AROS-graphics-desktop.md#gd15617)** — Wanderer Info retains each root directory path buffer allocated for size scans; rescans overwrite the pointer and exit frees only the outer scan state. Source-only.
 
 **[GD15618](AROS-graphics-desktop.md#gd15618)** — Forced removal of a task blocked in `OwnBlitter()` leaves its stack waiter linked; removing the owner leaves `BlitOwner` stale. A later release can signal freed task storage, or future callers can remain blocked. Source-only.
+**[GD15619](AROS-graphics-desktop.md#gd15619)** — Optional Nouveau pre-Kelvin display arbitration uses unchecked clock parse results; zero PLL coefficients divide by zero during a framebuffer-base update, while negative parse errors become invalid FIFO parameters. Conditional device/BIOS state; source-only.
