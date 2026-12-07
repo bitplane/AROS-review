@@ -6279,7 +6279,7 @@ The active `#MM- workbench-classes-zune : workbench-classes-zune-graph` edge sel
 
 | Path | cloc C lines | Review note |
 |---|---:|---|
-| `workbench/classes/zune/graph/graph.c` | 761 | Full body read; allocation/error paths, drawing, timer lifecycle and source APIs reviewed; GD9779-GD9782 and GD10118 added. |
+| `workbench/classes/zune/graph/graph.c` | 761 | Full body read; allocation/error paths, drawing, timer lifecycle and source APIs reviewed; GD9779-GD9782 and GD10118 retained. Targeted method/caller rechecks added GD15641-GD15643 for FillPenSrc storage, sparse source initialization, and first-draw sample initialization. |
 | `workbench/classes/zune/graph/graph_init.c` | 47 | Full body read; class/library initialization and teardown checked. |
 | `workbench/classes/zune/graph/graph.h` | 28 | Full 48-line header body read; public attributes, method IDs, stacked message layouts, and source selectors reconciled with the Graph implementation and checked-in callers. GD15641 records the FillPenSrc destination-field mismatch in the selected implementation. |
 | `workbench/classes/zune/graph/graph_intern.h` | — | Instance/source layouts checked against allocation and access paths. |
