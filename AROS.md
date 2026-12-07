@@ -22340,3 +22340,5 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[OD11908](AROS-other-drivers.md#od11908)** — PL011BT can reset its RX ring while an already-running IRQ handler later republishes the old head. Conditional on repeat configuration on BCM2836/2837 ExecSMP; no in-tree repeat caller found. Source-only.
 
 **[OD11909](AROS-other-drivers.md#od11909)** — Atheros HAL option changes can leave generated `opt_ah.h` stale in a reused build tree, so dependent objects retain the previous feature/descriptor-byte-order branch. Conditional incremental-build configuration bug; source-only.
+
+**[OD3879](AROS-other-drivers.md#od3879)** — Atheros direct HAL diagnostics are dropped and invalid EEPROM MAC logs omit the address. Conditional diagnostic loss; `HALDEBUG()` still works on AROS; source-only.
