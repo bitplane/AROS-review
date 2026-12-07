@@ -22342,3 +22342,5 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[OD11909](AROS-other-drivers.md#od11909)** — Atheros HAL option changes can leave generated `opt_ah.h` stale in a reused build tree, so dependent objects retain the previous feature/descriptor-byte-order branch. Conditional incremental-build configuration bug; source-only.
 
 **[OD3879](AROS-other-drivers.md#od3879)** — Atheros direct HAL diagnostics are dropped and invalid EEPROM MAC logs omit the address. Conditional diagnostic loss; `HALDEBUG()` still works on AROS; source-only.
+
+**[OD11910](AROS-other-drivers.md#od11910)** — Pinned Atheros x86 register accesses use bare volatile MMIO; a later fix identifies possible KVM SSE-MMIO `#UD`. Conditional on compiler output and emulator; source-only.
