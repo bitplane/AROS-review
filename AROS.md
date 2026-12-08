@@ -15220,7 +15220,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **[OD10022](AROS-other-drivers.md#od10022) — Optional Nouveau aspect scaling or underscan overflows a 32-bit 19-bit-fixed-point ratio for dimensions of 8,192 or more.** Conditional on large modes; source-only.
 
-**[OD10023](AROS-other-drivers.md#od10023) — Optional Nouveau Turing-and-later output paths ignore a failed display-ID push and continue state changes.** Conditional on a transient push-channel reservation failure; hardware effect unverified.
+**[OD10023](AROS-other-drivers.md#od10023) — Optional Nouveau NV50 display callbacks discard push-reservation errors and continue atomic commits.** Includes head/window updates and Turing-and-later display-ID callbacks; user-visible hardware mismatch is conditional.
 
 **[OD10024](AROS-other-drivers.md#od10024) — Optional NV50 display output allocation failures can leave outputs missing while initialization reports success; one path also leaks its unregistered wrapper.** Conditional on allocation failure; source-only.
 
