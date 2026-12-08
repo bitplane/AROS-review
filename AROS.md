@@ -14834,6 +14834,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 
 **[OD4001](AROS-other-drivers.md#od4001) — Raspberry Pi PWM, HDMI, and I²S DMA callbacks can call `Signal()` with a playback task pointer after the worker acknowledges exit. The drivers’ workers inherit the AHI opener’s affinity; conditional on an opener allowed on a nonzero CPU while the DMA callback runs on CPU 0 in an ExecSMP Raspberry Pi build (the checked BCM2836/2837 legacy routes and BCM2711/2712 GIC targets use CPU 0). No checked-in AHI opener with multi-CPU affinity was found; a CPU-0-only opener excludes the overlap. Generic IRQ removal occurs only after acknowledgement. Source-only; no interleaving or build was run.**
+**[OD3160](AROS-other-drivers.md#od3160-rpi-ahi-dma-irq-registration)** — Raspberry Pi PWM, HDMI, and I²S AHI playback starts DMA and reports success when kernel IRQ registration returns NULL; its refill worker then receives no completion signals and playback remains silent/stale until stopped. Requires IRQ-node allocation failure or an invalid IRQ; source-only.
 
 **[OD1767](AROS-other-drivers.md#od1767) — Trident preset import ignores a short 12-byte FORM-header read and then uses unread stack fields for allocation and type dispatch. Conditional on selecting a truncated or failed-read preset; explicit Trident preferences target. Source-only.**
 
