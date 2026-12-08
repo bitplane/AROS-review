@@ -21119,3 +21119,7 @@ Followed the returned `get_rdb()` allocation and every `get_partition_info()` sc
 ### Parthenope RDB partition-table gap and menu scan (EK11266 added; no body/path/LOC credit; 2026-12-09)
 
 Rechecked the per-index RDB probe and automatic hard-disk menu enumeration. `RdbPartitionTable_init()` continues after a failed `get_partition_info()` and can publish a later index if a previously failed block read succeeds on retry; `magic_load()` instead stops at the first NULL table slot. Confirmed that hard-disk startup passes NULL to `menu_load()`, selecting `magic_load()`, and that zero discovered menu entries return bootstrap to U-Boot. Added EK11266, conditional on inconsistent results from the external firmware block-read callback across repeated reads. Existing `rdb.c`, `menu.c` and `parthenope.c` bodies and paths already had full credit; totals are unchanged. No read failure, disk, menu scan, build or boot was exercised; source-only.
+
+### Duplicate menu-allocation candidate withdrawn (EK11267 withdrawn; EK10955 retained; no body/path/LOC credit; 2026-12-09)
+
+Reconciled the newly noticed `dev_load()` NULL-menu-buffer path against existing EK10955. The earlier finding already covers the unchecked 64 KiB allocation, local backend NULL-destination behavior, and parser dereference, including the same DOS/SFS route. Withdrew duplicate EK11267 from the detailed report and master index; EK10955 remains authoritative. No source, path or line credit changes. Source-only.
