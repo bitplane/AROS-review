@@ -22449,4 +22449,4 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 ## Graphics/Desktop finding added — 2026-12-08
 
-**[GD15655](AROS-graphics-desktop.md#gd15655)** — VideoCore's visible-cursor mailbox fallback ignores both transport failure and the firmware's invalid-result response, then returns success from `SetCursorPos`; conditional on selected Pi VCGfx and inactive HVS takeover. See the [coverage trace](AROS-graphics-desktop-coverage.md#videocore-cursor-mailbox-result-and-coordinate-caller-recheck-gd15655-added-gd15372-retained-no-bodypathloc-credit-2026-12-08). Source-only.
+**[GD15655](AROS-graphics-desktop.md#gd15655)** — VideoCore's visible-cursor mailbox fallback ignores both transport failure and the firmware's invalid-result response, then returns success from `SetCursorPos`; conditional on selected Pi VCGfx and inactive HVS takeover. See the [coverage trace](AROS-graphics-desktop-coverage.md). Source-only.
