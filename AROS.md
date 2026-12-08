@@ -22426,6 +22426,7 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[OD11921](AROS-other-drivers.md#od11921)** — PL011BT accepts failed RX IRQ registration as a “polled” fallback, but its reader only drains the IRQ-filled ring; optional H:4 Bluetooth receive then stalls. Conditional on IRQ allocation failure and explicit H:4 installation. Source-only.
 
 **[OD11923](AROS-other-drivers.md#od11923)** — A parity/timeout byte error after an i8042 mouse packet has started leaves the assembly offset set; later bytes can be decoded and published as a mixed packet. Conditional on a controller-reported byte error during packet assembly; source-only.
+**[OD11924](AROS-other-drivers.md#od11924)** — On final PCI ATA bus-registration failure, `DeviceUnref()` passes the controller-embedded `PCIDeviceRef` to `FreeMem()` as if it were separately allocated, risking allocator corruption. Conditional on all channels for that PCI controller failing registration; source-only.
 
 **[OD11922](AROS-other-drivers.md#od11922)** — After an i8042 E0 prefix, a controller parity/timeout byte error leaves prefix state set; the next ordinary scan code can be dropped or misreported. Conditional on an error during a multi-byte key sequence; source-only.
 
