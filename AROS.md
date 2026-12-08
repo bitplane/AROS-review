@@ -14952,7 +14952,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **[EK10599](AROS-exec-kernel.md#ek10599-kernel-clocksource-stamp-omits-config-dependency) — The clocksource include generator is correctly connected to kernel/SDK include targets, but its stamp omits `rom/kernel/clocksource.conf`; editing the API config without changing `GENMODULE` can leave generated headers stale in incremental builds.**
 
-**[EK10600](AROS-exec-kernel.md#ek10600-riscv64-backtrace-scans-past-task-stack) — RISC-V64 OpenSBI backtrace scans up to 4 KiB from saved SP without checking task-stack bounds; invalid or near-boundary SP can make fatal diagnostics read outside the stack.**
+**[EK10600](AROS-exec-kernel.md#ek10600-riscv64-backtrace-scans-past-task-stack) — RISC-V64 OpenSBI backtrace scans up to 4 KiB from diagnostic SP without checking task-stack bounds; fatal-trap diagnostics and conditionally TLSF corruption diagnostics can read outside the stack.**
 
 **[EK10601](AROS-exec-kernel.md#ek10601-opensbi-dumpdt-clamps-nested-cell-sizes) — OpenSBI `dumpdt` clamps depth tracking at 24 and can format deep `reg` entries using the wrong parent address/size cell counts.**
 
