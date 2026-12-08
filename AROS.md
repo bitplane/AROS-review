@@ -22424,3 +22424,5 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 
 **[OD11921](AROS-other-drivers.md#od11921)** — PL011BT accepts failed RX IRQ registration as a “polled” fallback, but its reader only drains the IRQ-filled ring; optional H:4 Bluetooth receive then stalls. Conditional on IRQ allocation failure and explicit H:4 installation. Source-only.
+
+**[OD11922](AROS-other-drivers.md#od11922)** — After an i8042 E0 prefix, a controller parity/timeout byte error leaves prefix state set; the next ordinary scan code can be dropped or misreported. Conditional on an error during a multi-byte key sequence; source-only.
