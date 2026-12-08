@@ -22446,3 +22446,7 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[EK11247](AROS-exec-kernel.md#ek11247)** — x86-64 and PPC POSIXC `vfork()` wrappers retain caller-saved registers across the `stdc_rel` `setjmp()` wrapper; clobbering can corrupt the saved return context. Affected builds identified; actual generated-code clobber remains unverified. Medium-confidence source-only candidate.
 **[EK11248](AROS-exec-kernel.md#ek11248)** — POSIXC `isprint_l()` uses the whitespace flag, so control whitespace such as newline is reported printable for valid C/C.UTF-8 locales. The inline and link-library implementations share the incorrect mask. High-confidence source-only finding.
 **[EK11249](AROS-exec-kernel.md#ek11249)** — CHRP `ShutdownA()` enters RTAS for reboot/poweroff without dispatching registered reset callbacks. The callback omission is explicit; impact depends on a callback being registered. Conditional, source-only.
+
+## Graphics/Desktop finding added — 2026-12-08
+
+**[GD15655](AROS-graphics-desktop.md#gd15655)** — VideoCore's visible-cursor mailbox fallback ignores both transport failure and the firmware's invalid-result response, then returns success from `SetCursorPos`; conditional on selected Pi VCGfx and inactive HVS takeover. See the [coverage trace](AROS-graphics-desktop-coverage.md#videocore-cursor-mailbox-result-and-coordinate-caller-recheck-gd15655-added-gd15372-retained-no-bodypathloc-credit-2026-12-08). Source-only.
