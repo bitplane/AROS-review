@@ -22315,6 +22315,7 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[EK11222](AROS-exec-kernel.md#ek11222)** — m68k BCPL `putPkt()` sends through `dp_Port` without installing the sender as the reply destination, so a handler reply routes back to the handler. Conditional on a BCPL client expecting a standard packet reply; source-only.
 **[EK11223](AROS-exec-kernel.md#ek11223)** — `Rename()` submits unchecked BSTR conversions after allocation failure; the selected RAM handler dereferences a null name. Conditional on allocation failure on non-fast-BSTR builds; source-only.
 **[EK11224](AROS-exec-kernel.md#ek11224)** — m68k BCPL `writef()` underflows its format-length counter on a trailing `%` or width directive and scans/dispatches until counter wrap. Conditional on malformed BCPL format input; source-only.
+**[EK11225](AROS-exec-kernel.md#ek11225)** — m68k BCPL `writef()` advertises `%Bn` but emits its characters literally and leaves the value argument unconsumed. Conditional on BCPL callers using the documented conversion; source-only.
 **[GD15616](AROS-graphics-desktop.md#gd15616)** — Negative signed coordinates in `AreaDraw()` or `AreaEllipse()` are converted to unsigned scanline arguments, then offset against signed TmpRas bounds; a small shape can write outside its mask after passing the capacity check. Source-only.
 **[GD15617](AROS-graphics-desktop.md#gd15617)** — Wanderer Info retains each root directory path buffer allocated for size scans; rescans overwrite the pointer and exit frees only the outer scan state. Source-only.
 
