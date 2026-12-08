@@ -30207,6 +30207,16 @@ P96's `P96GFXDisplay__DoShow()` instead sets `vpi` to `IntuitionBase->FirstScree
 
 **Source-only evidence:** `rom/graphics/graphics_driver.c:421-439`; `rom/graphics/graphics_display.c:616-630`; `rom/graphics/mrgcop.c:73-107`; `rom/intuition/openscreen.c:2444-2465`; `rom/intuition/misc.c:120-126`; `rom/intuition/rethinkdisplay.c:174-185`; `arch/m68k-amiga/hidd/p96gfx/p96gfx_hiddclass.c:851-879,909-947,1820-1846`; `arch/m68k-amiga/hidd/p96gfx/p96gfx_bitmapclass.c:87-103,228-253,270-283,445-555`; `arch/m68k-amiga/boot/mmakefile.src:187,375`.
 
+<a id="gd15652"></a>
+## GD15652 — Nouveau NV50 head setup discards primary-window creation failure [optional HIDD]
+
+For GV100-and-newer display classes, `nv50_head_create()` calls `nv50_wndw_new()` for the primary window and then immediately calls it for the overlay, assigning both results to the same `ret` variable without checking the primary result (`workbench/hidds/nouveau/drm/nouveau/dispnv50/head.c:588-599`). The window-class dispatch selects C37E, C57E, C67E or CA7E for the supported GV100/TU102/GA102/GB202 classes (`wndw.c:928-955`).
+
+A concrete primary-window failure path clears the returned pointer: `nv50_wndw_new_()` assigns `*pwndw`, then on `drm_universal_plane_init()` failure frees that window and sets `*pwndw = NULL` (`wndw.c:861-889`). The helper can return allocation errors while creating its format and modifier arrays (`drm_plane.c:360-448`). If the later overlay construction and cursor construction succeed, the overwritten `ret` is zero, and `nv50_head_create()` proceeds to call `drm_crtc_init_with_planes()` with `&base->plane` even though `base` is NULL (`head.c:597-607`). The CRTC helper checks the supplied primary plane's type (`drm_crtc.c:241-249`), so this invalid pointer reaches a dereference rather than being reported back to `nv50_disp_create()`, whose caller only unwinds when `nv50_head_create()` returns an error pointer (`disp.c:3095-3103`).
+
+**Trigger and consequence:** the primary window's universal-plane initialization fails, while the subsequent overlay and cursor constructors succeed. The primary pointer has been cleared, but the later success masks its error; head setup then passes a pointer derived from NULL into CRTC initialization and can fault instead of cleanly aborting display setup. **Affected configuration:** optional Nouveau HIDD on hardware selecting the GV100/TU102/GA102/GB202 NV50 window classes; the relevant sources are in the Nouveau manifest (`workbench/hidds/nouveau/sources.drm.mak:114-121,136-140`). **Confidence:** high for the lost error, NULL output pointer on plane-init failure, and unchecked use; occurrence requires the later constructors to succeed after that failure. Stop and unwind when primary-window creation fails. This is separate from GD15638, which covers errors returned by `drm_crtc_init_with_planes()` after plane creation. No allocation failure, GPU, display initialization, build or runtime behavior was exercised; source-only.
+
+
 <a id="gd15651"></a>
 ## GD15651 — TextLength dereferences optional proportional-font tables [conditional]
 
