@@ -22415,6 +22415,7 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 **[EK11239](AROS-exec-kernel.md#ek11239)** — `AddBootNode()` ignores a failed `DeviceProc()` result and reports `ADNF_STARTPROC` success. MountHDF is included in the x86-aros and ppc-aros DiskImage release targets, both using `AROS_FAST_BSTR`; its `MakeDosNode()` caller leaves the handler and segment list empty, so startup fails while the command reports a successful mount. Source-only.
 **[EK11240](AROS-exec-kernel.md#ek11240-addbootnode-publication-on-allocation-failure)** — If the temporary `name:` allocation fails after `AddDosEntry()` succeeds, `AddBootNode()` returns `FALSE` but leaves the node registered. MountHDF then reports failure without removing it; a reused name is rejected as a duplicate. Conditional on `ADNF_STARTPROC` and allocation failure. Source-only.
+**[EK11241](AROS-exec-kernel.md#ek11241)** — m68kemu maps `InitSemaphore`, `ObtainSemaphore`, and `ReleaseSemaphore` to silent no-op thunks, so guest semaphore setup and locking are not performed. Conditional on guest use of these vectors; source-only.
 
 
 **[OD11920](AROS-other-drivers.md#od11920)** — On AArch64 Raspberry Pi BCM2711/2712, failed SDHCI IRQ registration leaves card-change detection disabled while the bus reports started; later insertion/removal is not reflected in units. Conditional on IRQ-registration failure. Source-only.
