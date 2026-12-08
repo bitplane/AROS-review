@@ -26812,7 +26812,7 @@ MountHDF full-body, geometry-boundary, and selected DOS-node consumer pass (OD10
 
 | Selected source path | C code lines | Body status |
 |---|---:|---|
-| `workbench/devs/diskimage/cmd/mounthdf.c` | 292 | Full 344-line body read; parameters, image geometry/read, DOS-node construction and AddBootNode cleanup reviewed; OD10454; existing OD10423/OD10424 rechecked. |
+| `workbench/devs/diskimage/cmd/mounthdf.c` | 292 | Full 344-line body read; parameters, image geometry/read, DOS-node construction and AddBootNode cleanup reviewed; OD10454; existing OD10423/OD10424 rechecked. Cross-area EK11239 follows the distinct false-success result when the requested handler fails to start on AROS_FAST_BSTR targets; OD10424 remains the duplicate-name rejected-node leak. |
 
 
 <a id="hostdisk-automount-full-body-and-geometry-caller-pass"></a>
