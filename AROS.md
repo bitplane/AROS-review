@@ -16767,7 +16767,7 @@ Vulkan-Hpp function wrapper interval `23101-23700` (GD10223/GD10264 rechecked; n
 
 **[GD14807](AROS-graphics-desktop.md#gd14807-mesa-stdc-base-resolver-races-across-concurrent-tasks-conditional) — Raspberry Pi Mesa's shared StdC base resolver can return another task's base.**
 
-**[OD3366](AROS-other-drivers.md#od3366) — USB serial Open can consume its own setup request or wait on the wrong port; Palm PDA Close has the same-port defect.**
+**[OD3366](AROS-other-drivers.md#od3366) — USB serial Open can consume its own setup request or wait on the wrong port; Palm PDA Close can skip its worker flush/USB close notification or wait on the wrong port.**
 
 
 <a id="ek10763"></a>**EK10763 — stdc `strrev()` decrements before an empty string.** Empty input causes undefined pointer arithmetic. FKey reaches it from an accepted empty `INSERT ` tooltype and an empty Insert Text GUI value (optional target). See [finding](AROS-exec-kernel.md#ek10763) and [coverage](AROS-exec-kernel-coverage.md#stdcio-reverse-and-collation-helper-pass-ek10763-ek10764). Source-only.
