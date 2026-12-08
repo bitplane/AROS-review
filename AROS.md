@@ -22354,3 +22354,5 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[OD11910](AROS-other-drivers.md#od11910)** — Pinned Atheros x86 register accesses use bare volatile MMIO; a later fix identifies possible KVM SSE-MMIO `#UD`. Conditional on compiler output and emulator; source-only.
 
 **[OD3850](AROS-other-drivers.md#od3850)** — A checksum-valid v3 EEPROM can give a matched nonzero CTL an empty edge list; AR5212 passes zero length to a helper that reads its first/last entries. Conditional on malformed EEPROM; source-only.
+
+**[OD11911](AROS-other-drivers.md#od11911)** — A failed CP210x/PL2303 worker startup leaves a unit entry that their Open vectors accept; initial serial setup then waits indefinitely with no worker to reply. Conditional on worker setup failure; source-only.
