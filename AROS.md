@@ -15754,6 +15754,8 @@ Coverage-link repair: GD10288's coverage link now resolves to the explicit `setr
 
 **[OD3744](AROS-other-drivers.md#od3744) — LPe32002 ignores delay-timer setup and I/O failures.** Firmware polling continues without the intended delay after timer open/request failure and can time out prematurely. Source-only.
 
+**[OD9745](AROS-other-drivers.md#od9745) — FEC worker dispatches NULL after draining its input queue.** A request queued during lock contention is drained by an empty-body loop, then NULL is sent to the request dispatcher. Conditional on explicit PowerPC FEC builds and deferred request dispatch. Source-only.
+
 **[OD9749](AROS-other-drivers.md#od9749) — FEC request-port allocation failures fault unit creation or leave NULL queues.** The write queue is dereferenced after unchecked allocation; event/orphan queue failures later pass NULL to `PutMsg()`. Applies to the optional PowerPC FEC target; orphan requests require a direct/external client. Source-only.
 
 
