@@ -22444,3 +22444,4 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 **[EK11246](AROS-exec-kernel.md#ek11246)** — POSIXC `fclose()` frees a `FILE` node through the current task's pool; a pthread worker closing a parent-created stream can free it through a different pool. Conditional on cross-task stream ownership; source-only.
 **[EK11247](AROS-exec-kernel.md#ek11247)** — x86-64 and PPC POSIXC `vfork()` wrappers retain caller-saved registers across the `stdc_rel` `setjmp()` wrapper; clobbering can corrupt the saved return context. Affected builds identified; actual generated-code clobber remains unverified. Medium-confidence source-only candidate.
+**[EK11248](AROS-exec-kernel.md#ek11248)** — POSIXC `isprint_l()` uses the whitespace flag, so control whitespace such as newline is reported printable for valid C/C.UTF-8 locales. The inline and link-library implementations share the incorrect mask. High-confidence source-only finding.
