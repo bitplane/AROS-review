@@ -47901,3 +47901,73 @@ When `FEC_BeginIO()` cannot obtain `feu_Lock`, it clears `IOF_QUICK` and queues 
 `FEC_CreateUnit()` allocates each `feu_RequestPorts[]` entry from the pool and records the result without checking it (`workbench/devs/networks/fec/fec_unit.c:414-425`). It then unconditionally writes `mp_Flags` through the `WRITE_QUEUE` entry (`:426`), so failure of that allocation dereferences NULL during unit construction. Failure to allocate `EVENT_QUEUE` or `ADOPT_QUEUE` is also not rejected: `CmdOnEvent()` and `CmdReadOrphan()` later pass the corresponding entry to `PutMsg()` (`workbench/devs/networks/fec/fec_handler.c:545-588,590-618`). The checked-in AROSTCP caller submits `S2_ONEVENT` requests (`workbench/network/stacks/AROSTCP/bsdsocket/net/if_sana.c:543-545,967-969,1210-1214`); its `S2_READORPHAN` submission is compiled out (`:824-827`).
 
 **Trigger and consequence:** a failed `WRITE_QUEUE` allocation faults unit construction at the unconditional slot dereference. A failed `EVENT_QUEUE` allocation can later fault when an event request is submitted; the analogous orphan path requires a direct/external SANA-II caller because AROSTCP's call is disabled. **Affected configuration:** explicit builds of `workbench-devs-networks-fec-powerpc`; the FEC target is commented out of the Efika boot aggregate (`arch/ppc-chrp/efika/boot/mmakefile.src:4-13`). **Confidence:** high for each NULL dereference under the stated allocation failure. The queue's consumer/lifecycle concerns are separately recorded and are not needed to establish these dereferences. Reject unit creation and unwind partial allocations, and check required queues before publication/use. Source-only; no allocation failure, request, device or build was exercised.
+
+<a id="od9746"></a>
+## OD9746 — FEC reports offline success without stopping or clearing unit state [conditional]
+
+`FEC_CreateUnit()` assigns `FEC_void()` as the unit's stop callback (`workbench/devs/networks/fec/fec_unit.c:28-32,428-429`); the callback only logs and returns. `CmdOffline()` calls it when `IFF_UP` is set and then returns success without clearing that flag (`workbench/devs/networks/fec/fec_handler.c:670-685`). The selected request handlers continue to use `IFF_UP` to accept online-only work.
+
+**Trigger and consequence:** a client sends `S2_OFFLINE` to the explicitly built FEC device. The request reports completion, but the unit remains marked up and the stop callback performs no hardware or state transition; subsequent online-only commands can still be accepted. The optional target is not included by the commented Efika aggregate edge (`arch/ppc-chrp/efika/boot/mmakefile.src:4-13`). **Confidence:** high for the no-op callback and unchanged flag; the target-specific user-visible hardware effect is not runtime-verified. Implement a real stop transition and update the unit state before replying. Source-only; no command or device was exercised.
+
+<a id="od9747"></a>
+## OD9747 — FEC failed Open leaves the unit opener count incremented [conditional]
+
+`FEC_Open()` increments `feu_OpenCount` before allocating the per-opener record (`workbench/devs/networks/fec/fec_init.c:157-179`). On allocation failure it calls `CloseDevice()` (`:200-205`), which reaches `FEC_Close()`. That close removes/frees an opener only when `ios2_BufferManagement` is non-NULL and never decrements `feu_OpenCount` (`:209-230`).
+
+**Trigger and consequence:** the first Open passes unit admission but its `AllocVecPooled()` for `struct Opener` fails. Cleanup leaves the count nonzero, so a later ordinary Open is rejected as busy despite no successful opener. **Affected configuration:** explicit PowerPC FEC module builds; AROSTCP uses Open flags 0, and the allocation-failure trigger is conditional on memory pressure. **Confidence:** high for the count imbalance and subsequent admission check. Roll back the count on every failed Open and decrement it for each successful Close. Source-only; no allocation failure or Open was induced.
+
+<a id="od9748"></a>
+## OD9748 — FEC unit startup can hang its initializer or publish a worker with failed resources [conditional]
+
+`FEC_CreateUnit()` ignores the return from `CreateNewProcTags()` and unconditionally waits for `SIGF_SINGLE` (`workbench/devs/networks/fec/fec_unit.c:431-444`). The child sends that signal only after creating its input/timer resources and running `FEC_Start()` (`:243-268`). In particular, a NULL `CreateIORequest()` result is dereferenced by the following `OpenDevice()` before the readiness signal (`:246-250`); failed input-port creation is also unchecked, and the child publishes readiness before dereferencing that port to build its wait mask (`:342-352`).
+
+**Trigger and consequence:** process creation failure, or a worker startup resource failure before the signal, leaves the initializing task waiting indefinitely. An input-port allocation failure can instead produce a readiness signal followed by a NULL dereference in the worker, so initialization publishes a unit whose worker has failed. **Affected configuration:** explicit PowerPC FEC builds; the Efika package edge is commented. **Confidence:** high for the unchecked handshake and failure ordering; conditional on the named allocation/process failures. Validate every required resource, report startup status to the parent, and unwind before publishing `feb_Unit`. Source-only; no task or allocation failure was induced.
+
+<a id="od9750"></a>
+## OD9750 — FEC pending event and orphan requests have no queue consumer [conditional]
+
+`CmdOnEvent()` places a request whose desired event has not occurred on `feu_RequestPorts[EVENT_QUEUE]`; `CmdReadOrphan()` similarly places an online orphan read on `ADOPT_QUEUE` (`workbench/devs/networks/fec/fec_handler.c:545-618`). The selected FEC sources only put messages on these request ports; there is no `GetMsg()` consumer for either queue. The unit process waits on `feu_InputPort` and the timer port instead (`workbench/devs/networks/fec/fec_unit.c:277-352`). AROSTCP has a maintained `S2_ONEVENT` producer; its `S2_READORPHAN` submission is compiled out (`workbench/network/stacks/AROSTCP/bsdsocket/net/if_sana.c:543-545,824-827,967-969,1210-1214`).
+
+**Trigger and consequence:** an `S2_ONEVENT` request asks for a future transition, or a direct SANA-II client submits `S2_READORPHAN` while online. The request is queued on a port that no selected worker drains, so it is never completed through this path. **Affected configuration:** explicit PowerPC FEC target; AROSTCP exercises the event path, while orphan-read impact requires a direct/external caller. **Confidence:** high for the missing consumers in the selected source set; event incidence depends on a requested event not already holding. Add a real consumer and completion/cancellation path, or reject unsupported commands rather than queueing them. Source-only; no request or device was exercised.
+
+<a id="od9751"></a>
+## OD9751 — FEC S2_TRACKTYPE can copy from a NULL global tracker [conditional]
+
+`CmdTrackType()` continues after `AllocMem()` fails to create a new global `TypeTracker`: it does not set an error, then can successfully allocate `initial_stats` and unconditionally copies from `tracker` (`workbench/devs/networks/fec/fec_handler.c:362-381,383-406`). The `CopyMem()` source is NULL in that branch.
+
+**Trigger and consequence:** tracking a previously unseen packet type while the global tracker allocation fails but the per-opener allocation succeeds faults in the copy path. **Affected configuration:** explicit PowerPC FEC builds and callers using `S2_TRACKTYPE`; the target is not in the checked-in Efika aggregate. **Confidence:** high for the unchecked NULL source under the stated allocation outcomes. Return `S2ERR_NO_RESOURCES` when global allocation fails and avoid publishing partial tracking state. Source-only; no allocation failure or request was induced.
+
+<a id="od9752"></a>
+## OD9752 — FEC S2_TRACKTYPE failure leaves a phantom global reference [conditional]
+
+`CmdTrackType()` creates/increments the global tracker and increments `user_count` before allocating the per-opener `TypeStats` record (`workbench/devs/networks/fec/fec_handler.c:362-380,383-401`). If the second allocation fails, it returns `S2ERR_NO_RESOURCES` without undoing that global insertion/reference. The later untrack path only decrements a tracker when the opener has a matching initial record (`:430-456`).
+
+**Trigger and consequence:** the global tracker allocation succeeds (or an existing tracker is found), but allocation of the opener's initial-stat record fails. The caller receives an error while the global count remains elevated and cannot be balanced by that opener's `S2_UNTRACKTYPE`; repeated failures can retain phantom tracker state. **Affected configuration:** explicit PowerPC FEC builds under allocation pressure during `S2_TRACKTYPE`. **Confidence:** high for the unmatched count update; persistence is limited to the affected tracker state. Roll back the increment and remove a newly created tracker on this failure path. Source-only; no allocation failure was induced.
+
+<a id="od9753"></a>
+## OD9753 — FEC Close leaks per-opener type-tracking records and global references [conditional]
+
+Each successful `S2_TRACKTYPE` allocates an `initial_stats` node with `AllocMem()` and increments a global `TypeTracker.user_count` (`workbench/devs/networks/fec/fec_handler.c:362-406`). `FEC_Close()` removes the `Opener` node and frees the pooled opener but does not walk `opener->initial_stats`, free those separately allocated nodes, or decrement/remove their global trackers (`workbench/devs/networks/fec/fec_init.c:209-230`).
+
+**Trigger and consequence:** an opener tracks one or more packet types and closes without explicitly untracking each type. Its records and global references remain after the opener is freed, consuming memory and leaving stale tracker counts for the lifetime of the unit. **Affected configuration:** explicit PowerPC FEC module builds with clients using `S2_TRACKTYPE`; AROSTCP tracks packet types during interface setup. **Confidence:** high for the missing per-opener cleanup and count imbalance. Untrack/free all records during Close while balancing global references. Source-only; no Open/Close or tracking operation was run.
+
+<a id="od9765"></a>
+## OD9765 — FEC write queue schedules an uninitialized soft-interrupt record [conditional]
+
+`FEC_CreateUnit()` assigns `&unit->feu_TXInt` as the signal task for every request port, then marks the write queue `PA_SOFTINT` (`workbench/devs/networks/fec/fec_unit.c:414-426`). No selected FEC source initializes `feu_TXInt.is_Code` or `is_Data`; the unit is allocated from the `MEMF_CLEAR` pool created by `FEC_Init()` (`workbench/devs/networks/fec/fec_init.c:74-75`; `fec.h:501`). A valid write reaches `PutMsg()` on this queue (`fec_handler.c:225-240`), and the selected Exec soft-interrupt dispatcher invokes the record's `is_Code` (`rom/exec/cause.c:140-188`).
+
+**Trigger and consequence:** a write request is queued on the `PA_SOFTINT` port. The zeroed record has a NULL callback, which the dispatcher calls, faulting during queue notification rather than processing the write. **Affected configuration:** explicit PowerPC FEC target; the Efika package edge is commented. **Confidence:** high for the uninitialized callback and unconditional dispatch, conditional on a queued write. Initialize a valid soft-interrupt record or use a queue mechanism with an installed consumer. Source-only; no write or interrupt was exercised.
+
+<a id="od9798"></a>
+## OD9798 — FEC treats failed PHY reads as a live link and shifts a negative PHY address [conditional]
+
+`FEC_PHY_Find()` returns `-1` when no PHY responds, but `FEC_Start()` does not reject the sentinel before reset, autonegotiation and status reads (`workbench/devs/networks/fec/fec_hardware.c:82-105`; `fec_unit.c:158-213`). The MDIO helpers shift the signed `phy_id` before masking the frame address (`fec_hardware.c:29-49,52-74`), so passing `-1` performs undefined signed-left-shift behavior. Independently, timed-out reads return `-1`; `FEC_PHY_Link()` stores that value in `uint16_t`, whose link-status bit is set, and startup records the resulting link/speed/duplex and sets `IFF_UP` (`fec_hardware.c:108-119,152-185`; `fec_unit.c:206-213`).
+
+**Trigger and consequence:** no usable PHY is found or an MDIO read times out during startup/polling. The negative address reaches undefined arithmetic, and all-ones timeout data can be interpreted as link-up/100/full while the device is marked up. **Affected configuration:** explicit PowerPC FEC builds with absent/unresponsive PHY or MDIO timeout; no default Efika image inclusion is claimed. **Confidence:** high for the unchecked sentinel, signed shift, narrowing and flag update; exact bus response is hardware-dependent. Reject the sentinel, propagate MDIO errors, and only publish link/up state from successful reads. Source-only; no PHY or hardware operation was exercised.
+
+<a id="od9799"></a>
+## OD9799 — Every accepted shared FEC Open resets the active controller [conditional]
+
+After each successful opener setup, `FEC_Open()` calls `unit->start(unit)` without checking whether the unit is already running (`workbench/devs/networks/fec/fec_init.c:182-205`). The selected start callback is `FEC_Start()`, which calls `FEC_HW_Init()` and `FEC_Reset_Stats()` each time (`fec_unit.c:158-166,428-429`); hardware initialization asserts controller reset (`fec_hardware.c:211-247,215-223`) and the stats helper clears the MIB counters (`:249-260`). The Open sharing gate permits subsequent ordinary opens when the unit has `IFF_SHARED` set.
+
+**Trigger and consequence:** a second client successfully opens a shared unit while the first is using it. The driver resets the running controller and clears its accumulated hardware counters as part of Open, interrupting the first client's network activity and losing statistics. **Affected configuration:** explicit PowerPC FEC module builds; this requires a second accepted shared opener, and no default-image inclusion is claimed. **Confidence:** high for the repeated reset/counter clear; exact packet-loss duration depends on hardware. Start hardware only on the transition from zero to one opener and preserve existing counters for later openers. Source-only; no shared open or device operation was exercised.
