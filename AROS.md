@@ -15757,7 +15757,7 @@ Coverage-link repair: GD10288's coverage link now resolves to the explicit `setr
 **[OD9749](AROS-other-drivers.md#od9749) — FEC request-port allocation failures fault unit creation or leave NULL queues.** The write queue is dereferenced after unchecked allocation; event/orphan queue failures later pass NULL to `PutMsg()`. Applies to the optional PowerPC FEC target; orphan requests require a direct/external client. Source-only.
 
 
-**[OD2432](AROS-other-drivers.md#od2432) — E1000 reserves unit numbers before construction and does not roll them back on all failures.** An earlier failed adapter can leave the next published adapter as `e1000.1`, so exact unit-zero opens fail. Conditional on multiple supported devices and an earlier construction failure; selected x86 PC targets. Source-only.
+**[OD2432](AROS-other-drivers.md#od2432) — PCI network drivers can leave gaps in unit numbers after construction failure.** Confirmed in E1000, RTL8139, RTL816x, LPe32002 and SiS900: failed adapter construction can consume a number, while later units use exact-number Open lookup. Requires multiple matching adapters, a construction failure, and a caller expecting the skipped index. Source-only.
 
 **[OD2433](AROS-other-drivers.md#od2433) — E1000 leaks its per-unit hardware-statistics allocation on construction failures and expunge.** Several post-allocation returns and common unit teardown omit the free. Selected x86 PC targets; source-only.
 
