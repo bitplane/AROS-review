@@ -22429,3 +22429,5 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[OD11923](AROS-other-drivers.md#od11923)** — A parity/timeout byte error after an i8042 mouse packet has started leaves the assembly offset set; later bytes can be decoded and published as a mixed packet. Conditional on a controller-reported byte error during packet assembly; source-only.
 
 **[OD11922](AROS-other-drivers.md#od11922)** — After an i8042 E0 prefix, a controller parity/timeout byte error leaves prefix state set; the next ordinary scan code can be dropped or misreported. Conditional on an error during a multi-byte key sequence; source-only.
+
+**[OD4241](AROS-other-drivers.md#od4241-serial-and-parallel-hidd-factories-reserve-a-unit-after-construction-fails-conditional)** — Serial/parallel HIDD factories mark a unit occupied even when object construction returns NULL; the selected device open path has no object to pass to the disposer, so that unit remains unavailable while the parent HIDD lives. Conditional on construction failure; target selection is configuration-dependent. Source-only.
