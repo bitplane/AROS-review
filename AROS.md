@@ -22448,6 +22448,8 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[EK11249](AROS-exec-kernel.md#ek11249)** — CHRP `ShutdownA()` enters RTAS for reboot/poweroff without dispatching registered reset callbacks. The callback omission is explicit; impact depends on a callback being registered. Conditional, source-only.
 **[EK11250](AROS-exec-kernel.md#ek11250)** — The i386 disassembler reads an uninitialized symbol pointer when a client initializes a context at an address outside registered debug segments; later branch-target formatting can consume it as a string. External/future API caller condition; source-only.
 
+**[EK11251](AROS-exec-kernel.md#ek11251)** — The explicitly built AROS VMM handler installs empty stubs over global Exec `AllocMem`, `FreeMem`, `AvailMem`, `Wait`, `Switch`, and `AddTask` vectors instead of forwarding to the saved functions. Conditional on running the handler and reaching initialization; no default-handler inclusion is claimed. Source-only.
+
 ## Graphics/Desktop finding added — 2026-12-08
 
 **[GD15655](AROS-graphics-desktop.md#gd15655)** — VideoCore's mailbox fallback ignores transport failure and firmware rejection for cursor position and show/hide updates; `SetCursorPos` still returns success. A NULL-shape clear has the same issue for external/future clients only. Conditional on selected Pi VCGfx and inactive HVS takeover. See the [coverage trace](AROS-graphics-desktop-coverage.md). Source-only.
