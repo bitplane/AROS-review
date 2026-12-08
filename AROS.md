@@ -20517,7 +20517,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD5772](AROS-graphics-desktop.md#gd5772) — `InitIIH()` leaks `InputEventMemPool` when creation of the following `ActionsMemPool` fails.**
 **[GD5773](AROS-graphics-desktop.md#gd5773) — MorphOS Intuition clears its graphics.library base without closing it after a ViewExtra allocation failure, then can dereference the cleared base on retry.**
 **[GD5774](AROS-graphics-desktop.md#gd5774) — A failed temporary-port allocation leaves synchronous gadget API results uninitialized.**
-**[GD5775](AROS-graphics-desktop.md#gd5775) — Refresh callers end an update after `BeginUpdate()` has already unwound its failed setup.**
+**[GD5775](AROS-graphics-desktop.md#gd5775) — Intuition, GadTools and ASL refresh callers can end an update after `BeginUpdate()` has already unwound its failed setup.**
 **[GD5776](AROS-graphics-desktop.md#gd5776) — The first requester-button allocation failure dereferences a NULL gadget list during cleanup.**
 **[GD5777](AROS-graphics-desktop.md#gd5777) — A failed vertical prop allocation leaves long EasyRequest text clipped with no way to scroll it.**
 **[GD5778](AROS-graphics-desktop.md#gd5778) — A later button allocation failure leaks the acquired screen DrawInfo.**
