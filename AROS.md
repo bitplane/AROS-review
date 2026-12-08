@@ -19087,7 +19087,7 @@ Graphics HIDD failed-init root ownership correction (GD9626 confirmed; 2026-11-1
 **[OD11526](AROS-other-drivers.md#od11526) — Nouveau ICCSense power calculation can overflow signed arithmetic; source-only.**
 **[OD1574](AROS-other-drivers.md#od1574) — Efika timer can count a delayed whole-second remainder twice [latent behind OD9941]; source-only.**
 **[OD9876](AROS-other-drivers.md#od9876) — BWFM scan-start failure is reported as a successful empty scan [conditional]; source-only.**
-**[OD3626](AROS-other-drivers.md#od3626) — SANA-II association callback reports success after setup failures [conditional]; source-only.**
+**[OD3626](AROS-other-drivers.md#od3626) — SANA-II association callback reports success after setup failures [conditional]; the WPA-NONE caller can mark the connection complete after a rejected request. Source-only.**
 **[OD3627](AROS-other-drivers.md#od3627) — SANA-II event callback retains freed driver state after live interface removal [external dynamic-removal caller required]; source-only.**
 **[OD3629](AROS-other-drivers.md#od3629) — SANA-II initialization ignores failure to register its completion signal [conditional]; source-only.**
 **[OD3630](AROS-other-drivers.md#od3630) — SANA-II scan setup leaks its pool when a later allocation fails [conditional]; source-only.**
