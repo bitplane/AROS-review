@@ -22371,7 +22371,7 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 
 **[OD3879](AROS-other-drivers.md#od3879)** — Atheros direct HAL diagnostics are dropped and invalid EEPROM MAC logs omit the address. Conditional diagnostic loss; `HALDEBUG()` still works on AROS; source-only.
 
-**[OD11910](AROS-other-drivers.md#od11910)** — Pinned Atheros x86 register accesses use bare volatile MMIO; a later fix identifies possible KVM SSE-MMIO `#UD`. Conditional on compiler output and emulator; source-only.
+**[OD11910](AROS-other-drivers.md#od11910)** — Pinned Atheros x86 MMIO uses scalar volatile accesses; a later fix suggests a possible KVM SSE-MMIO `#UD`, but pinned code generation is unverified. Low-confidence compiler/emulator compatibility candidate; source-only.
 
 **[OD3850](AROS-other-drivers.md#od3850)** — A checksum-valid v3 EEPROM can give a matched nonzero CTL an empty edge list; AR5212 passes zero length to a helper that reads its first/last entries. Conditional on malformed EEPROM; source-only.
 
