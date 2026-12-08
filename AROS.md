@@ -22324,6 +22324,7 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[EK11232](AROS-exec-kernel.md#ek11232)** — stdc `strtod()` can overflow while accumulating a decimal significand without setting required `ERANGE`; affects its `strtof`, `strtold`, and `atof` wrappers. FPU-enabled builds; source-only.
 **[EK11233](AROS-exec-kernel.md#ek11233)** — stdc `strtold()` routes through `double`, losing values within advertised extended long-double range (for example `1e4000`). Conditional on extended-range FPU targets; source-only.
 **[EK11234](AROS-exec-kernel.md#ek11234)** — stdc `wcstod()`, `wcstof()`, and `wcstold()` can overflow without setting their documented `ERANGE`. Conditional on wide-conversion overflow; source-only.
+**[EK11235](AROS-exec-kernel.md#ek11235)** — stdc wide floating parsers can overflow their temporary significand on long fractional inputs whose final value is below one (for example, 39 nines after the decimal point in binary32). Source-only.
 **[GD15616](AROS-graphics-desktop.md#gd15616)** — Negative signed coordinates in `AreaDraw()` or `AreaEllipse()` are converted to unsigned scanline arguments, then offset against signed TmpRas bounds; a small shape can write outside its mask after passing the capacity check. Source-only.
 **[GD15617](AROS-graphics-desktop.md#gd15617)** — Wanderer Info retains each root directory path buffer allocated for size scans; rescans overwrite the pointer and exit frees only the outer scan state. Source-only.
 
