@@ -22358,3 +22358,5 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[OD11911](AROS-other-drivers.md#od11911)** — A failed CP210x/PL2303 worker startup leaves a unit entry that their Open vectors accept; initial serial setup then waits indefinitely with no worker to reply. Conditional on worker setup failure; source-only.
 
 **[OD11912](AROS-other-drivers.md#od11912)** — PTP's 16-bit shared-lock count wraps after 65,536 locks; releasing one of 65,537 held locks clears reader exclusion while 65,536 remain, so a write lock can be granted concurrently. High-count condition; optional USB PTP class; source-only.
+
+**[OD11913](AROS-other-drivers.md#od11913)** — PTP’s unbounded recursive object-tree scans and cleanup can exhaust its fixed-size worker stack on a sufficiently deep cached directory tree. Conditional; optional PTP class; medium confidence, source-only.
