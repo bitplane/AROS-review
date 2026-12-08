@@ -321,6 +321,19 @@ On hub disconnect, the hub disposes the child object (`workbench/devs/USB/stack/
 
 **Trigger and consequence:** a USB HID keyboard disconnects while its worker is still waiting for DOS readiness, or a mouse disconnects while DOS remains unavailable. The hub's single detach signal is consumed without cleanup, leaving a blocked worker and its input-device resources alive. **Affected configuration:** the optional Poseidon USB HID keyboard and mouse classes when built and installed; package inclusion varies by target, and this does not claim they are present in every default image. **Confidence:** high that the readiness branches can discard the signal and that the dispose paths do not join the worker; the leak requires disconnect in that state and no later wake. Acknowledge and preserve detach requests across readiness probing, and have disposal wait for worker completion before releasing the child instance. No device, detach, DOS startup failure, worker or build was exercised; source-only.
 
+<a id="od3160-rpi-ahi-dma-irq-registration"></a>
+## OD3160 — Raspberry Pi AHI DMA playback succeeds without a registered refill interrupt [IRQ-registration failure]
+
+Each of the RPiHDMI, RPiPWM and RPiI2S playback starts stores the result of `KrnAddIRQHandler()` but does not check it before starting DMA and returning success: `rpihdmi-main.c:286-292`, `rpipwm-main.c:328-345`, and `rpii2s-main.c:78-80`. The kernel returns a NULL token if the IRQ is outside `HW_IRQ_COUNT` or its interrupt-node allocation fails (`rom/kernel/addirqhandler.c:75-115`). On the NULL path, no handler is linked to the interrupt chain.
+
+The DMA engines run a two-control-block playback loop, while each driver's IRQ handler is responsible for acknowledging completion and signaling its playback worker. That worker waits for the signal before mixing and refilling the consumed buffer. HDMI and PWM prefill both DMA buffers with silence; I2S allocates its DMA buffers cleared. With no registered callback, the worker receives no refill notification, so the drivers report successful playback while the DMA loop continues to reuse the initial buffers rather than the requested audio. The normal Stop path tolerates a NULL token and stops the DMA, but it does not make the successful start truthful or restore the missed playback.
+
+**Trigger and consequence:** after playback buffers, worker, and DMA resources are prepared, `KrnAddIRQHandler()` fails to return a token. The subdriver still starts DMA and returns `AHIE_OK`; AHI therefore treats playback as active, while the worker never receives buffer-completion signals. Playback remains silent/stale until stopped. This finding does not claim an interrupt storm or a reproduced hardware effect.
+
+**Affected configuration:** the AHI driver aggregate selects RPiPWM, RPiHDMI and RPiI2S for ARM/AArch64 builds with `HAVE_DMA_H` (`workbench/devs/AHI/Drivers/Makefile.in:88-94`). The failure behavior applies when one of these drivers is built and selected and kernel IRQ registration fails. This is distinct from OD2048, where RPiI2S registers an IRQ number that does not match the BCM2711 channel-2 GIC INTID even if registration itself succeeds.
+
+**Confidence:** high for the unchecked NULL result, successful DMA setup/return, and the worker's dependence on IRQ signals; the occurrence requires IRQ-node allocation failure or an invalid IRQ number. Check the token and return a start error before enabling DMA when registration fails, with cleanup of the prepared worker and resources. No IRQ allocation failure, playback, hardware, or build was exercised; source-only.
+
 <a id="od4001"></a>
 ## OD4001 — Raspberry Pi AHI IRQ callbacks can signal an exiting playback task on ExecSMP [conditional]
 
