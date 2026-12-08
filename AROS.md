@@ -21009,7 +21009,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD9583](AROS-graphics-desktop.md#gd9583) — Changing a Radio's active index updates the row Groups but leaves the nested radio images in their previous selected states.**
 **[GD9584](AROS-graphics-desktop.md#gd9584) — Boopsi does not return its own public gettable attributes; its object getter also falls through to the nested-gadget/superclass path.**
 **[GD9585](AROS-graphics-desktop.md#gd9585) — Boopsi ignores failure to clone the wrapped gadget's constructor tags and later creates it without its configuration.**
-**[GD9586](AROS-graphics-desktop.md#gd9586) — Floattext can loop forever when a paragraph produces no fitted characters.**
+**[GD9586](AROS-graphics-desktop.md#gd9586) — Floattext can loop forever when no characters fit, all input is skipped, or a 65,536-character paragraph narrows to a zero `TextFit()` count.**
 **[GD9587](AROS-graphics-desktop.md#gd9587) — Floattext leaves its typesetting guard set after buffer-allocation failure.**
 **[GD9588](AROS-graphics-desktop.md#gd9588) — A failed Floattext text replacement discards the previous text and reports no failure.**
 **[GD9589](AROS-graphics-desktop.md#gd9589) — Pixmap's RLE decoder does not check compressed or decompressed bounds.**
