@@ -22435,3 +22435,5 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 **[GD15653](AROS-graphics-desktop.md#gd15653)** — A color disk font with `ctf_Depth > 8` passes the loader, then `colorfontbm_to_chunkybuffer()` writes `bm.Planes[8]` beyond the eight-slot local bitmap. Conditional on a malformed or external font reaching conversion; source-only.
 **[GD15654](AROS-graphics-desktop.md#gd15654)** — Nouveau window setter, clearer and update callbacks can return push-buffer timeouts that the atomic commit discards; software state retires while hardware programming may be stale. Optional HIDD; conditional on channel-space timeout. Source-only.
+
+**[EK11243](AROS-exec-kernel.md#ek11243)** — POSIXC `ftell()` returns zero when a stream descriptor lookup fails, and `fgetpos()` treats that as a successful saved position. Conditional on a live stream whose underlying descriptor is closed or no longer owned by POSIXC; source-only.
