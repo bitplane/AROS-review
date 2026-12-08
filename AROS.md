@@ -256,6 +256,7 @@ Reverse reconciliation found 191 active Exec/Kernel finding sections that were n
 | [EK224](AROS-exec-kernel.md#ek224) | Efika `KrnMapGlobal` loops on non-page-multiple lengths and leaves partial PTE mappings. |
 | [EK225](AROS-exec-kernel.md#ek225) | Efika dereferences a failed supervisor-context allocation before its public-memory fallback. |
 | [EK239](AROS-exec-kernel.md#ek239) | CHRP `CachePreDMA()` leaves the DMA length unchanged across physically discontiguous pages. |
+| [EK279](AROS-exec-kernel.md#ek279) | ARM32 SMP processor initialization can hang when probe-task creation fails and can publish incomplete topology after waiting for only one probe. |
 | [EK293](AROS-exec-kernel.md#ek293) | Hosted ARM processor detection treats an unsupported Linux architecture token as ARMv6. |
 | [EK311](AROS-exec-kernel.md#ek311) | `UnLockTaskList()` can free a different same-owner iterator handle. |
 | [EK312](AROS-exec-kernel.md#ek312) | ExecSMP task-list iterator bookkeeping can lose handles or free entries still held by an iterator. |
