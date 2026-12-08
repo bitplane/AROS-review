@@ -22387,7 +22387,9 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[OD11914](AROS-other-drivers.md#od11914)** — AHI’s optional WarpUp ELF loader does not validate relocation `sh_entsize`; zero divides by zero, while undersized SHT_RELA entries make relocation walk past the allocated section data. Conditional on malformed external ELF; source-only.
 
 **[OD11915](AROS-other-drivers.md#od11915)** — WarpUp fallback unloads the PPC ELF after publishing its mixer function pointers, then selects the native mixer without restoring them; later software-mixed playback can call an address in freed sections. Conditional on a matching external ELF and fallback; source-only.
-**[OD11916](AROS-other-drivers.md#od11916)** — FLAC wasted-bit unary parsing wraps `u + 1` to zero at `UINT_MAX`; an overlong malformed frame can be accepted as having no wasted bits and delivered to the decoder caller. Requires an unusually large input; optional CUE/FLAC path; source-only.
+**[OD11916](AROS-other-drivers.md#od11916)** — FLAC wasted-bit unary parsing wraps `u + 1` to zero at `UINT_MAX`; an overlong malformed frame can be accepted as having no wasted bits. No maintained caller of this local decoder was established; external/alternate use only; source-only.
+
+**[OD11917](AROS-other-drivers.md#od11917)** — FLAC Rice2 accepts parameter 30 without checking whether the folded residual fits 32 bits; an over-range malformed codeword wraps and can yield an incorrect decoded residual. No maintained caller of this local decoder was established; source-only.
 
 
 GD2716/GD15105 duplicate reconciliation (2026-12-08): pinned-source review confirmed these IDs describe the same signed-`WORD` `Text()` count narrowing and `ULONG` fast-font scan. GD15105 already covers the ASCII subclass path plus AmigaGuide `@CODE`; GD2716 is now a withdrawn historical cross-reference. Tightened GD15105's trigger to lengths that actually narrow to a negative `WORD` and its confidence to medium because the out-of-range signed conversion is implementation-defined and was not checked with compiler output. No runtime or build behavior was tested.
