@@ -14847,6 +14847,8 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **[OD3225](AROS-other-drivers.md#od3225) — BCM GENET RX traverses tracker, opener, and pending-read lists without synchronization. The tracker free path has no checked-in `S2_UNTRACKTYPE` caller; AROSTCP shutdown can free an opener through `CloseDevice()`. Its priority-5 shutdown task can preempt the priority-0 driver worker on single-CPU ARM32; SMP can overlap across CPUs. Source-only; no schedule was run.**
 
+**[OD2920](AROS-other-drivers.md#od2920) — DWMAC can report a link as 10-Mbit half-duplex after PHY mode-register reads time out, then program the MAC with those defaults. Conditional on MDIO errors after link/autonegotiation success; optional RISC-V64/OpenSBI module only; link impact depends on PHY/partner mode. Source-only.**
+
 **[OD2922](AROS-other-drivers.md#od2922) — DWMAC retains packet-type tracker allocations when a client closes without untracking; unit expunge does not free the tracker list. Conditional on an external/direct client lifecycle; optional RISC-V64/OpenSBI module only; no maintained caller found. Source-only.**
 
 **[OD3110](AROS-other-drivers.md#od3110) — BCM GENET, DWMAC, PC AHCI, and PC serial can proceed after kernel IRQ registration fails; later cleanup or serial-device last close passes the NULL token to a remover that dereferences it. DWMAC also accepts a nonzero out-of-range DT IRQ. Conditional on IRQ-node allocation failure or that DWMAC DT value; explicit Raspberry Pi GENET, optional RISC-V64/OpenSBI DWMAC, and PC AHCI/i386 serial HIDD paths; source-only.**
