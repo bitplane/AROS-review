@@ -18274,7 +18274,7 @@ PSI CLI and application-construction failure recheck (2026-11-08; no new GD or b
 **[EK10942](AROS-exec-kernel.md#ek10942) — `InvertStringForwd()` accepts a missing `>` after parsing at the NUL, overwrites the terminator, and advances past it. Selected FKey Insert Text also leaves the stored parameter changed for a malformed expression; no event or build was run.**
 
 
-**[OD1917](AROS-other-drivers.md#od1917)** — Clipboard device returns success from its Open hook after new-unit allocation fails. Generated device open accounting increments before Exec reports the request error, while the selected IFFParse caller frees the failed handle without `CloseDevice()`, leaving an unmatched open reference that blocks expunge. Conditional on allocation failure after directory setup; source-only.
+**[OD1917](AROS-other-drivers.md#od1917)** — Clipboard device returns success from its Open hook after new-unit allocation fails. Generated device open accounting increments before Exec reports the request error; selected IFFParse and ASCIITable callers dispose of the failed request without `CloseDevice()`, leaving an unmatched open reference that blocks expunge. Conditional on allocation failure after directory setup; source-only.
 
 **[OD1912](AROS-other-drivers.md#od1912)** — NetInfo group serialization ignores `VFPrintf`/`FPrintf`/`FPutC` errors, then `CMD_UPDATE` can install the incomplete `.new` file as the group database. Conditional on an external direct-device writer and DOS write failure; source-only.
 
