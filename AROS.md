@@ -22381,6 +22381,8 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 
 **[OD11913](AROS-other-drivers.md#od11913)** — PTP’s unbounded recursive object-tree scans and cleanup can exhaust the worker’s finite, CPU-target-configured stack on a sufficiently deep cached directory tree. Conditional; optional PTP class; medium confidence, source-only.
 
+**[OD11914](AROS-other-drivers.md#od11914)** — AHI’s optional WarpUp ELF loader divides by `sh_entsize` without checking for zero while parsing a relocation section; malformed external ELF metadata can fault loader startup. Conditional; source-only.
+
 
 GD2716/GD15105 duplicate reconciliation (2026-12-08): pinned-source review confirmed these IDs describe the same signed-`WORD` `Text()` count narrowing and `ULONG` fast-font scan. GD15105 already covers the ASCII subclass path plus AmigaGuide `@CODE`; GD2716 is now a withdrawn historical cross-reference. Tightened GD15105's trigger to lengths that actually narrow to a negative `WORD` and its confidence to medium because the out-of-range signed conversion is implementation-defined and was not checked with compiler output. No runtime or build behavior was tested.
 
