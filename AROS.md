@@ -17850,7 +17850,7 @@ USB class aggregate/package selection correction (OD USB class scope; 2026-11-06
 **[OD2365](AROS-other-drivers.md#od2365) — NVMe constructor failure paths leak the PCI claim/record and OOP instance, can retain an admin IRQ whose queue was freed, or leave an enabled controller pointing at freed queue memory.** Hardware consequences depend on subsequent device/interrupt activity; the selected controller path reaches bus setup through the `HW_AddDriver()`/`AddBus()` method-slot alias after Identify succeeds. Source-only.
 
 
-**[OD2453](AROS-other-drivers.md#od2453) — NVMe I/O queue command failures leave a worker using freed queue storage or retain an uncounted queue and task.** Selected NVMe package routes; conditional on controller command rejection after bus startup. Source-only.
+**[OD2453](AROS-other-drivers.md#od2453) — NVMe I/O queue setup failures leave a worker or queue allocated, and startup can still report success with no storage units.** Selected NVMe package routes; conditional on queue-command rejection. Source-only.
 
 **[OD2454](AROS-other-drivers.md#od2454) — NVMe ignores I/O worker creation failure, then later signals the NULL task on completion.** Selected NVMe package routes; conditional on worker-task allocation failure and a completed request. Source-only.
 
@@ -22392,6 +22392,7 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 
 **[OD11917](AROS-other-drivers.md#od11917)** — FLAC Rice2 accepts parameter 30 without checking whether the folded residual fits 32 bits; an over-range malformed codeword wraps and can yield an incorrect decoded residual. No maintained caller of this local decoder was established; source-only.
 **[OD11918](AROS-other-drivers.md#od11918)** — LPe32002 ignores a rejected kernel IRQ registration, reports Open success without device IRQ service, then can fault when Close removes the NULL token; conditional on invalid IRQ or registration allocation failure.
+**[OD11919](AROS-other-drivers.md#od11919)** — NVMe ignores failed kernel IRQ registration during queue startup; the admin path can publish an empty bus, while an I/O path can leave a late completion unreplied. Conditional on IRQ registration failure.
 
 
 
