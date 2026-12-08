@@ -233,7 +233,7 @@ Reverse reconciliation found 191 active Exec/Kernel finding sections that were n
 | [EK04](AROS-exec-kernel.md#ek04) | Releasing shared semaphore grants later readers ahead of a queued writer [medium impact, high confidence] |
 | [EK06](AROS-exec-kernel.md#ek06) | Failed task creation leaves a dangling caller-visible message-port pointer [medium impact, high confidence] |
 | [EK08](AROS-exec-kernel.md#ek08) | KickTag resident merging can retain stale modules or add duplicate names [medium impact, high confidence] |
-| [EK09](AROS-exec-kernel.md#ek09) | `KrnRemIRQHandler(NULL)` dereferences null; selected callers include i8042, PC timer/AHCI/serial, MinGW WinGDI, and RTL8029 offline cleanup [medium impact, high confidence] |
+| [EK09](AROS-exec-kernel.md#ek09) | `KrnRemIRQHandler(NULL)` dereferences null; selected callers include i8042, PC timer/AHCI/serial, MinGW WinGDI, RTL8029 offline cleanup, and LPe32002 Close [medium impact, high confidence] |
 | [EK10](AROS-exec-kernel.md#ek10) | IRQ handler data update races with IRQ execution/removal [high impact, high confidence; SMP] |
 | [EK11](AROS-exec-kernel.md#ek11) | Legacy alias for the same eight-handler ExecSMP snapshot cap detailed in EK9100; not a separate finding |
 | [EK12](AROS-exec-kernel.md#ek12) | PC IRQ attribute mapping dereferences a failed allocation [high impact, high confidence; PC] |
