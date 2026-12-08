@@ -210,6 +210,7 @@ This race does not establish an immediate use-after-free: the competing close re
 
 **Confidence:** High for the allocation/free boundary mismatch; recurrence requires an allocation ending exactly at the usable-memory boundary. No allocation/free sequence was run. Existing evidence: [`AROS-graphics-desktop-coverage.md:L1380`](AROS-graphics-desktop-coverage.md#L1380).
 
+<a id="gd2716"></a>
 ## GD2716 (withdrawn; consolidated into GD15105)
 
 GD2716 described the ASCII subclass route to the same signed-`WORD` `Text()` count overflow and oversized fast-font scan now documented more completely by [GD15105](#gd15105), which covers both ASCII and AmigaGuide `@CODE` lines. It is not a separate bug. This heading remains as a stable historical ID and link target only.
