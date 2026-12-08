@@ -14849,8 +14849,6 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **[OD2920](AROS-other-drivers.md#od2920) — DWMAC can report a link as 10-Mbit half-duplex after PHY mode-register reads time out, then program the MAC with those defaults. Conditional on MDIO errors after link/autonegotiation success; optional RISC-V64/OpenSBI module only; link impact depends on PHY/partner mode. Source-only.**
 
-**[OD2922](AROS-other-drivers.md#od2922) — DWMAC retains packet-type tracker allocations when a client closes without untracking; unit expunge does not free the tracker list. Conditional on an external/direct client lifecycle; optional RISC-V64/OpenSBI module only; no maintained caller found. Source-only.**
-
 **[OD3110](AROS-other-drivers.md#od3110) — BCM GENET, DWMAC, PC AHCI, and PC serial can proceed after kernel IRQ registration fails; later cleanup or serial-device last close passes the NULL token to a remover that dereferences it. DWMAC also accepts a nonzero out-of-range DT IRQ. Conditional on IRQ-node allocation failure or that DWMAC DT value; explicit Raspberry Pi GENET, optional RISC-V64/OpenSBI DWMAC, and PC AHCI/i386 serial HIDD paths; source-only.**
 
 **[OD3027](AROS-other-drivers.md#od3027) — BCM GENET request-port allocation failure leaks the task, stack, and `MemList` allocated earlier in `CreateUnit()`. Trigger requires low-memory failure during explicit Raspberry Pi GENET startup; source-only.**
@@ -14865,7 +14863,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **[OD2925](AROS-other-drivers.md#od2925) — BCM GENET accepts unchecked device-tree cell counts; arithmetic can wrap tuple-length validation and make the parser read beyond `reg`/`ranges` properties. Conditional malformed firmware tree and explicit Raspberry Pi GENET target; source-only.**
 
-**[OD2924](AROS-other-drivers.md#od2924) — BCM GENET Close frees per-opener packet-stat baselines without decrementing unit tracker references; AROSTCP tracks IP/ARP and closes without untracking, so tracker nodes persist across interface lifecycles. Conditional on explicitly selecting Raspberry Pi’s `workbench-devs-networks-soc-raspi` target; not claimed in the checked default boot packages. Source-only.**
+**[OD2924](AROS-other-drivers.md#od2924) — SANA-II Close frees per-opener packet-stat baselines without decrementing unit tracker references. AROSTCP gives BCM GENET a maintained caller path; DWMAC has the same cleanup gap but no maintained tracking caller. Explicit Raspberry Pi GENET and optional RISC-V64/OpenSBI DWMAC targets; neither is claimed in default boot packages. Source-only.**
 
 **[OD2920](AROS-other-drivers.md#od2920) — DWMAC returns link-up with guessed 10-half settings when PHY advertisement reads fail after negotiation; the caller programs those settings into the MAC. Explicit RISC-V64 target only; source-only.**
 
