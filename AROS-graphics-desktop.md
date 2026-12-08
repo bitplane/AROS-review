@@ -30178,3 +30178,18 @@ If `timer_proc_port` creation fails but `timer_cmd_port` succeeds, the child exi
 **Source-only evidence:** `workbench/classes/zune/betterstring/mcc/PrintString.c:131-150,187-193`; `workbench/classes/zune/betterstring/mcc/private.h:44-60`; `Dispatcher.c:68-90,428-440`; `GetSetAttrs.c:229-265,321-325`; `AllocFunctions.c:231-269`; `rom/graphics/textfit.c:93-111`; `rom/graphics/graphics.conf:158`.
 
 **Review evidence:** [`AROS-graphics-desktop-coverage.md`](AROS-graphics-desktop-coverage.md#betterstring-reverse-fit-length-trace-gd15647).
+
+<a id="gd15648"></a>
+## GD15648 — Floattext justification divides by zero for a zero-advance space [conditional]
+
+**Severity / confidence:** Medium severity, high confidence for the source-level division by zero when the stated metrics and layout state occur. The target's behavior after undefined division is not verified.
+
+**Affected configuration and trigger:** The explicitly buildable `Floattext.mui` class with `MUIA_Floattext_Justify` enabled, a nonempty paragraph line containing at least one literal space, and a window RastPort font for which `TextLength(window->RPort, " ", 1)` returns zero. `OpenScreen(SA_Font)` can select a custom screen font unless `SA_SysFont` overrides it; `OpenWindow()` reopens the screen DrawInfo font for the window and installs it in the window RastPort (`rom/intuition/openscreen.c:547-550,1825-1845`; `rom/intuition/openwindow.c:1036-1041,1105`). The diskfont loader copies per-character spacing and kerning values without requiring a positive advance (`workbench/libs/diskfont/diskfont_io.c:350-393`).
+
+`SetText()` measures one space into `UWORD space_width` (`workbench/libs/muimaster/classes/floattext.c:93-98`). On each fitted line, justification remains enabled when the line contains at least one literal space (`:197-215`); the extra-space calculation then divides by `space_width` without checking it (`:217-244`). A custom proportional font with zero total advance for the space glyph makes the divisor zero, so justified layout executes division by zero. This is separate from GD9586's no-progress loop and does not require an unusually narrow widget.
+
+**Consequence:** The layout operation has undefined behavior at the division; depending on the target/compiler this can trap or abort the drawing task, or produce an unusable layout. No specific platform outcome is asserted. Reject zero-width divisors or handle zero-advance spaces without dividing.
+
+**Source-only evidence:** `workbench/libs/muimaster/classes/floattext.c:93-98,197-244`; `rom/graphics/textlength.c:54-80`; `rom/intuition/openscreen.c:547-550,1825-1845`; `rom/intuition/openwindow.c:1036-1041,1105`; `workbench/libs/diskfont/diskfont_io.c:350-393`; optional target `workbench/libs/muimaster/classes/mmakefile.src:224-229`.
+
+**Review evidence:** [`AROS-graphics-desktop-coverage.md`](AROS-graphics-desktop-coverage.md#floattext-zero-space-advance-division-gd15648).
