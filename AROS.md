@@ -15756,6 +15756,26 @@ Coverage-link repair: GD10288's coverage link now resolves to the explicit `setr
 
 **[OD9745](AROS-other-drivers.md#od9745) — FEC worker dispatches NULL after draining its input queue.** A request queued during lock contention is drained by an empty-body loop, then NULL is sent to the request dispatcher. Conditional on explicit PowerPC FEC builds and deferred request dispatch. Source-only.
 
+**[OD9746](AROS-other-drivers.md#od9746) — FEC reports offline success without stopping or clearing unit state.** Its selected stop callback is a no-op, and `IFF_UP` remains set. Explicit PowerPC FEC target; source-only.
+
+**[OD9747](AROS-other-drivers.md#od9747) — FEC failed Open leaves the unit opener count incremented.** Opener allocation failure reaches Close without rolling back the prior count. Conditional on allocation failure in explicit PowerPC FEC builds; source-only.
+
+**[OD9748](AROS-other-drivers.md#od9748) — FEC unit startup can hang its initializer or publish a worker with failed resources.** The parent ignores worker creation and waits for a signal that setup failures may never send. Explicit PowerPC FEC target; source-only.
+
+**[OD9750](AROS-other-drivers.md#od9750) — FEC pending event and orphan requests have no queue consumer.** Future `S2_ONEVENT` requests are stranded; orphan reads also require a direct/external caller. Explicit PowerPC FEC target; source-only.
+
+**[OD9751](AROS-other-drivers.md#od9751) — FEC `S2_TRACKTYPE` can copy from a NULL global tracker.** Global tracker allocation failure is not checked before `CopyMem()`. Conditional on allocation failure; source-only.
+
+**[OD9752](AROS-other-drivers.md#od9752) — FEC `S2_TRACKTYPE` failure leaves a phantom global reference.** Per-opener allocation failure does not undo the earlier global count update. Conditional on allocation failure; source-only.
+
+**[OD9753](AROS-other-drivers.md#od9753) — FEC Close leaks per-opener type-tracking records and global references.** Closing without explicit untracking leaves separately allocated records and counts behind. Explicit PowerPC FEC target; source-only.
+
+**[OD9765](AROS-other-drivers.md#od9765) — FEC write queue schedules an uninitialized soft-interrupt record.** A queued write can dispatch a zeroed NULL callback. Explicit PowerPC FEC target; source-only.
+
+**[OD9798](AROS-other-drivers.md#od9798) — FEC treats failed PHY reads as a live link and shifts a negative PHY address.** No-PHY and MDIO-timeout paths can mark the interface up from all-ones status. Conditional PowerPC FEC target; source-only.
+
+**[OD9799](AROS-other-drivers.md#od9799) — Every accepted shared FEC Open resets the active controller.** The Open hook reruns hardware reset and clears counters for an already active unit. Conditional on a second shared opener; source-only.
+
 **[OD9749](AROS-other-drivers.md#od9749) — FEC request-port allocation failures fault unit creation or leave NULL queues.** The write queue is dereferenced after unchecked allocation; event/orphan queue failures later pass NULL to `PutMsg()`. Applies to the optional PowerPC FEC target; orphan requests require a direct/external client. Source-only.
 
 
