@@ -22383,3 +22383,7 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 
 
 GD2716/GD15105 duplicate reconciliation (2026-12-08): pinned-source review confirmed these IDs describe the same signed-`WORD` `Text()` count narrowing and `ULONG` fast-font scan. GD15105 already covers the ASCII subclass path plus AmigaGuide `@CODE`; GD2716 is now a withdrawn historical cross-reference. Tightened GD15105's trigger to lengths that actually narrow to a negative `WORD` and its confidence to medium because the out-of-range signed conversion is implementation-defined and was not checked with compiler output. No runtime or build behavior was tested.
+
+## Review coverage checkpoint (2026-12-08)
+
+Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exec/Kernel, and Other Drivers audit are Graphics/Desktop **568,142/589,956 C/header code lines (96.30%)**, Exec/Kernel **324,747/380,290 (85.39%)**, and Other Drivers **2,233,219/2,262,957 (98.69%)**. Other Drivers has **5,549/5,717 represented paths (97.06%)**. Graphics/Desktop and Exec/Kernel still lack a reconciled subsystem-wide selected-file denominator. The additive line measure is **3,126,108/3,233,203 (96.69%)**; shared sources may be counted in multiple areas. These are source-body review-credit measures, not end-to-end completion: build-selected path reconciliation, callers, configuration/platform behavior, candidate revalidation and remaining audit scope are open. The active audit remains incomplete; no runtime reproduction is claimed.
