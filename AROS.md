@@ -22391,6 +22391,8 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[OD11916](AROS-other-drivers.md#od11916)** — FLAC wasted-bit unary parsing wraps `u + 1` to zero at `UINT_MAX`; an overlong malformed frame can be accepted as having no wasted bits. No maintained caller of this local decoder was established; external/alternate use only; source-only.
 
 **[OD11917](AROS-other-drivers.md#od11917)** — FLAC Rice2 accepts parameter 30 without checking whether the folded residual fits 32 bits; an over-range malformed codeword wraps and can yield an incorrect decoded residual. No maintained caller of this local decoder was established; source-only.
+**[OD11918](AROS-other-drivers.md#od11918)** — LPe32002 ignores a rejected kernel IRQ registration, reports Open success without device IRQ service, then can fault when Close removes the NULL token; conditional on invalid IRQ or registration allocation failure.
+
 
 
 GD2716/GD15105 duplicate reconciliation (2026-12-08): pinned-source review confirmed these IDs describe the same signed-`WORD` `Text()` count narrowing and `ULONG` fast-font scan. GD15105 already covers the ASCII subclass path plus AmigaGuide `@CODE`; GD2716 is now a withdrawn historical cross-reference. Tightened GD15105's trigger to lengths that actually narrow to a negative `WORD` and its confidence to medium because the out-of-range signed conversion is implementation-defined and was not checked with compiler output. No runtime or build behavior was tested.
