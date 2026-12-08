@@ -22453,3 +22453,5 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[GD15655](AROS-graphics-desktop.md#gd15655)** — VideoCore's mailbox fallback ignores transport failure and firmware rejection for cursor position and show/hide updates; `SetCursorPos` still returns success. A NULL-shape clear has the same issue for external/future clients only. Conditional on selected Pi VCGfx and inactive HVS takeover. See the [coverage trace](AROS-graphics-desktop-coverage.md). Source-only.
 
 **[GD15656](AROS-graphics-desktop.md#gd15656)** — Optional VC4 Gallium full-frame DMA presentation ignores a rejected VCGfx page flip and silently leaves that frame on the back page; a separate present helper checks the flip result and is excluded. Conditional on double buffering and inactive HVS. See the [coverage ledger](AROS-graphics-desktop-coverage.md). Source-only.
+
+**[OD11925](AROS-other-drivers.md#od11925) — VIA-Rhine calls `sprintf()` with a NULL unit-name pointer if its `AllocVec()` fails.** Applies to the optional explicitly built normal/debug targets, not the default network aggregate; source-only.
