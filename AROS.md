@@ -22392,7 +22392,7 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 
 **[OD11917](AROS-other-drivers.md#od11917)** — FLAC Rice2 accepts parameter 30 without checking whether the folded residual fits 32 bits; an over-range malformed codeword wraps and can yield an incorrect decoded residual. No maintained caller of this local decoder was established; source-only.
 **[OD11918](AROS-other-drivers.md#od11918)** — LPe32002 ignores a rejected kernel IRQ registration, reports Open success without device IRQ service, then can fault when Close removes the NULL token; conditional on invalid IRQ or registration allocation failure.
-**[OD11919](AROS-other-drivers.md#od11919)** — NVMe ignores failed kernel IRQ registration during queue startup; admin failure can publish an empty bus after Create CQ times out, while a late admin completion can reach the expired handler tracked in OD2361. A failed I/O registration can strand a late completion when that queue uses a different IRQ from the admin queue. Conditional on IRQ registration failure and completion timing.
+**[OD11919](AROS-other-drivers.md#od11919)** — NVMe ignores failed MSI admin-handler registration; a missed Create CQ completion can leave an accepted bus with no units, and a late admin completion can reach the expired handler tracked in OD2361. The current single I/O queue shares vector 0 and is swept by the admin handler, so no separate I/O-handler consequence is established. Conditional on registration failure and completion timing.
 
 
 
