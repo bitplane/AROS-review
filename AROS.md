@@ -22321,6 +22321,7 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 **[EK11228](AROS-exec-kernel.md#ek11228)** — m68k BCPL `openDevInfo()` forwards BCPL word/string pointers to `RunHandler()` as native C pointers. Conditional on external BCPL use; source-only.
 **[EK11229](AROS-exec-kernel.md#ek11229)** — m68k BCPL `findDevInfo()` returns a DOS-list node after dropping its read lock; concurrent removal can free it before use. Conditional on concurrent mutation; source-only.
 **[EK11230](AROS-exec-kernel.md#ek11230)** — m68k BCPL `readn()` marks a leading `+`/`-` as a digit before validating the next character, accepting sign-only input as zero. Conditional on malformed numeric input; source-only.
+**[EK11232](AROS-exec-kernel.md#ek11232)** — stdc `strtod()` can overflow while accumulating a decimal significand without setting required `ERANGE`; affects its `strtof`, `strtold`, and `atof` wrappers. FPU-enabled builds; source-only.
 **[GD15616](AROS-graphics-desktop.md#gd15616)** — Negative signed coordinates in `AreaDraw()` or `AreaEllipse()` are converted to unsigned scanline arguments, then offset against signed TmpRas bounds; a small shape can write outside its mask after passing the capacity check. Source-only.
 **[GD15617](AROS-graphics-desktop.md#gd15617)** — Wanderer Info retains each root directory path buffer allocated for size scans; rescans overwrite the pointer and exit frees only the outer scan state. Source-only.
 
