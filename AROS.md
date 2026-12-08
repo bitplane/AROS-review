@@ -22443,3 +22443,4 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[EK11245](AROS-exec-kernel.md#ek11245)** — A POSIXC pthread worker's `fflush(NULL)` visits only its per-task stream list and can omit output streams opened by the parent task. Conditional on a parent stream and worker flush; source-only.
 
 **[EK11246](AROS-exec-kernel.md#ek11246)** — POSIXC `fclose()` frees a `FILE` node through the current task's pool; a pthread worker closing a parent-created stream can free it through a different pool. Conditional on cross-task stream ownership; source-only.
+**[EK11247](AROS-exec-kernel.md#ek11247)** — x86-64 and PPC POSIXC `vfork()` wrappers retain caller-saved registers across the `stdc_rel` `setjmp()` wrapper; clobbering can corrupt the saved return context. Affected builds identified; actual generated-code clobber remains unverified. Medium-confidence source-only candidate.
