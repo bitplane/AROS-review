@@ -11,6 +11,15 @@ Nouveau's aliases are conditional: its module target selects a Mesa-version-spec
 
 ---
 
+<a id="od1917"></a>
+## OD1917 — Clipboard failed Open leaks a device open reference [allocation failure]
+
+After the clipboard directory has been initialized successfully, opening a previously unseen unit allocates a `ClipboardUnit` (`workbench/devs/clipboard/clipboard.c:154-161,216-289`). If that `AllocMem()` fails, the hook sets `io_Error = IOERR_OPENFAIL` but falls through and returns `TRUE` (`:275-289`). The generated device Open vector calls `set_call_devfuncs(..., test_fail=1, ...)`, then increments `lib_OpenCnt` whenever the hook reports success; it does not use `io_Error` to decide whether to increment (`tools/genmodule/writestart.c:1232-1265`; `compiler/libinit/libinit.c:53-79`). Exec's `OpenDevice()` checks `io_Error` only after the vector returns and clears `io_Device` on failure (`rom/exec/opendevice.c:99-125`).
+
+The selected IFFParse caller invokes `OpenDevice("clipboard.device", ...)`, and on failure closes its ports and frees the handle without calling `CloseDevice()` (`workbench/libs/iffparse/openclipboard.c:65-105`). LDDemon only forwards to Exec's OpenDevice and releases its loader-object reference; it does not balance the generated device open count (`rom/lddemon/lddemon.c:533-564`). The generated expunge vector refuses to expunge while `lib_OpenCnt` is nonzero and sets `LIBF_DELEXP` instead (`tools/genmodule/writestart.c:1532-1585`). The failed attempt therefore leaves an unowned open reference that no normal caller can close; repeated allocation failures accumulate the count and can keep the device resident.
+
+**Trigger and consequence:** after the directory setup succeeds, fail allocation of a new clipboard unit during `OpenDevice()`. The caller receives an open failure, but the generated open count is incremented and the request's `io_Device` is cleared. The IFFParse handle is then freed without a matching close, leaving the device pinned against expunge. **Affected configuration:** builds selecting `clipboard.device` through `workbench-devs-complete` (`workbench/mmakefile.src:14`; `workbench/devs/mmakefile.src:16-19`; `workbench/devs/clipboard/mmakefile.src:3-9`). The `workbench-devs-complete` aggregate selects the clipboard target in this snapshot. **Confidence:** high for the branch, generated-vector accounting, Exec failure handling, and selected IFFParse cleanup; occurrence requires a new-unit allocation failure after successful directory setup. Return failure from the Open hook when unit allocation fails, preserving the existing `io_Error`. No allocation failure, device open, expunge or build was exercised; source-only.
+
 <a id="od11900"></a>
 ## OD11900 — PCIUSB OHCI/EHCI RTIso divides by a zero endpoint maximum packet size [malformed USB descriptor]
 
