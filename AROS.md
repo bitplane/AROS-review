@@ -22387,7 +22387,7 @@ Pinned V3D candidate reconciliation (2026-12-03): rechecked GD15594-GD15599 agai
 
 **[OD11914](AROS-other-drivers.md#od11914)** — AHI’s optional WarpUp ELF loader does not validate relocation `sh_entsize`; zero divides by zero, while undersized SHT_RELA entries make relocation walk past the allocated section data. Conditional on malformed external ELF; source-only.
 
-**[OD11915](AROS-other-drivers.md#od11915)** — WarpUp fallback unloads the PPC ELF after publishing its mixer function pointers, then selects the native mixer without restoring them; later software-mixed playback can call an address in freed sections. Conditional on a matching external ELF and fallback; source-only.
+**[OD11915](AROS-other-drivers.md#od11915)** — WarpUp fallback unloads the PPC ELF after publishing mixer pointers, both when `UseDisable` rejects a complete match and when required symbol lookup is partial; native playback can call an address from freed sections. Conditional on an external matching-version ELF and a resolved mixer symbol; source-only.
 **[OD11916](AROS-other-drivers.md#od11916)** — FLAC wasted-bit unary parsing wraps `u + 1` to zero at `UINT_MAX`; an overlong malformed frame can be accepted as having no wasted bits. No maintained caller of this local decoder was established; external/alternate use only; source-only.
 
 **[OD11917](AROS-other-drivers.md#od11917)** — FLAC Rice2 accepts parameter 30 without checking whether the folded residual fits 32 bits; an over-range malformed codeword wraps and can yield an incorrect decoded residual. No maintained caller of this local decoder was established; source-only.
