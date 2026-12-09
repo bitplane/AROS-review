@@ -22610,3 +22610,7 @@ Read all 248 C code lines in pinned `workbench/hidds/nouveau/libdrm/arosdrm.c`, 
 ## Exec/Kernel coverage update — 2026-12-09 (kernel architecture-header selection)
 
 Reconciled all 11 pinned `kernel_arch.h` paths (the generic fallback plus 10 architecture overrides) with the tracker, and traced MetaMake’s generated architecture-include mechanism and include-list order. This closes the source-level include-generation question for maintained in-tree overrides; generated make output, compiler preprocessing, unmaintained ports, and external targets remain unverified. No finding or source-body/path/LOC credit changed. See the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md#kernel_archh-in-tree-override-inventory-and-generated-include-resolution-2026-12-09-no-new-ek-or-bodypathloc-credit).
+
+## Other Drivers finding added — 2026-12-09
+
+**[OD11933](AROS-other-drivers.md#od11933)** — The PC HPET resource writes global clock-source ID and friendly-name string pointers through a one-byte `char` store. A client requesting either attribute can receive an invalid output pointer; no maintained in-tree caller requests these global attributes. Conditional on initialized HPET and an external client; source-only.
