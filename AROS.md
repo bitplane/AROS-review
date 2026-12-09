@@ -22522,3 +22522,4 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[EK11272](AROS-exec-kernel.md#ek11272-parthenope-dos-block-reference-partition-bounds)** — Parthenope does not bound DOS root, hash, collision-chain, extension, or data-block references to the selected partition before issuing device reads. Conditional on malformed media; optional Sam440 Parthenope. Source-only.
 
 **[EK11273](AROS-exec-kernel.md#ek11273-parthenope-dos-hash-chain-cycle)** — Parthenope DOS lookup can loop indefinitely on a cyclic `next_same_hash` chain with no matching name. Conditional on malformed filesystem metadata; optional Sam440 Parthenope boot. Source-only.
+**[EK11274](AROS-exec-kernel.md#ek11274)** — POSIXC reports the descriptor array’s current capacity as both `RLIMIT_NOFILE` limits, even though descriptor allocation grows beyond it. New processes can receive a limit of 3 despite the published `_POSIX_OPEN_MAX` of 20. Source-only.
