@@ -22924,3 +22924,7 @@ Re-read selected `nv40.c` and traced NV40 and NV44 descriptor rows through the s
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau NV44 GR tile wrapper)
 
 Re-read selected `nv44.c`, mapped all tile-register branches to the NV44 descriptor's device rows, and rechecked its shared timeout and channel callbacks against OD11194/OD11198. No new finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv44-gr-tile-callback-and-chipset-dispatch-reconciliation-od11194od11198-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau NV50 GR trap and context path)
+
+Re-read selected `nv50.c`, checked trap TP/MP iteration and channel lookup/ref release, and confirmed its context generator uses a separate WAIT path from OD10261’s GF100 callbacks. No new finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv50-gr-trap-channel-bind-and-context-program-reconciliation-od10261-applicability-checked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
