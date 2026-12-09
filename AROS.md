@@ -22795,3 +22795,7 @@ Re-read the full selected `gf110.c` GR descriptor and matched it to its earlier 
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau GF117 GR cross-area reconciliation)
 
 Re-read the full selected `gf117.c` implementation, rechecked its shared zero-TPC path against GD15677, and matched it to the prior full-body entry in the Other Drivers ledger. No new finding or unique-source LOC credit was added. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gf117-gr-generation-and-zero-topology-cross-area-reconciliation-no-new-finding-or-loc-credit-gd15677-rechecked-2026-12-09).
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau GF119 GR cross-area reconciliation)
+
+Re-read the full selected `gf119.c` GR implementation and rechecked the shared FECS bind, z-cull, ICMD and ACR initialization paths against GD15676, GD15677, GD15682 and GD15683. The exact body already had a full-body entry in the Other Drivers ledger; no unique-source LOC credit or new finding was added. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gf119-gr-generation-and-shared-context-cross-area-reconciliation-no-new-finding-or-loc-credit-gd15676gd15677gd15682gd15683-rechecked-2026-12-09).
