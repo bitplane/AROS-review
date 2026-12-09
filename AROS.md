@@ -22884,3 +22884,7 @@ Re-read selected `nv04.c` method, context-switch, interrupt and constructor path
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau NV10/NV15/NV17 GR paths)
 
 Re-read the shared selected `nv10.c` context-array, LMA, pipe and idle paths. Reconciled the first-register seed omission with OD11197 and ignored idle timeouts with OD11194; no new Graphics/Desktop finding or unique-source credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv10nv15nv17-gr-context-arrays-and-shared-idle-reconciliation-od11194od11197-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau NV15 GR wrapper)
+
+Re-read selected `nv15.c`, checked its class table and delegation to NV10 callbacks, and confirmed OD11194 applies through the shared idle path. OD11197 is NV17-specific and does not apply. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv15-gr-class-wrapper-and-shared-nv10-callback-reconciliation-od11194-rechecked-od11197-excluded-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
