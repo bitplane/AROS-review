@@ -13949,3 +13949,20 @@ The consumer requires the header to be initialized: `krnPrepareExecBase()` calls
 ### EK11282 withdrawn — duplicate of EK8918
 
 The ARM32/ARMeb inherited-affinity-mask leak is already tracked by EK8918, whose detailed report includes the selected ARM processor probe and idle-task callers. This duplicate adds no distinct root cause. The newly checked ARM USB2OTG embedded-pointer invalid-free remains separately tracked as OD11932. No coverage credit changed; source-only.
+<a id="ek11285"></a>
+### EK11285 — `AvailFonts()` writes its header beyond a short caller buffer [conditional]
+
+`AvailFonts()` documents a shortage return when the supplied buffer cannot hold all font descriptions (`workbench/libs/diskfont/availfonts.c:35-52`). `BufferInfoCreate()` records a FIXME for buffers smaller than `sizeof(struct AvailFontsHeader)`, but still writes the two-byte `afh_NumEntries` field whenever `buffer` is non-NULL (`:149-167`; `compiler/include/diskfont/diskfont.h:90-93`). The header is two bytes. With `bufBytes` equal to zero or one, that initialization writes beyond the caller-declared extent before `AvailFonts()` computes and returns the shortage (`availfonts.c:136-140`). The function is selected in the diskfont function manifest (`workbench/libs/diskfont/mmakefile.src:9-14`).
+
+**Trigger and consequence:** call the selected native `AvailFonts()` with a non-NULL buffer whose allocated extent is zero or one byte and pass that extent as `bufBytes`. The function writes a two-byte header into the buffer, changing memory beyond its declared extent; the API's shortage result does not prevent that write. **Affected configuration:** clients of the selected `diskfont.library` implementation that query with a short non-NULL buffer. No maintained in-tree caller using a sub-header buffer was found; the ordinary ASL and FixFonts callers first allocate larger buffers, so impact is conditional on other callers or a changed caller. **Confidence:** high for the unconditional two-byte write and its extent mismatch; occurrence depends on a caller supplying such a short buffer. Check the buffer capacity before initializing the header, and return the required shortage without writing when the header does not fit. No buffer or build was exercised; source-only.
+
+**Source-only evidence:** `workbench/libs/diskfont/availfonts.c:35-52,98,136-167`; `compiler/include/diskfont/diskfont.h:90-93`; `workbench/libs/diskfont/mmakefile.src:9-14`; `workbench/libs/asl/fontreqsupport.c:176-199`; `workbench/system/FixFonts.c:242-260`.
+
+<a id="ek11286"></a>
+### EK11286 — `AvailFonts()` dereferences its buffer-state allocation without checking it [conditional]
+
+`BufferInfoCreate()` returns NULL when its `AllocMem(sizeof(struct BufferInfo), ...)` fails (`workbench/libs/diskfont/availfonts.c:149-170`). `AvailFonts()` does not check that result: with `AFF_MEMORY` it passes NULL to `BufferInfoAdd()`, whose first operation dereferences `bi->space` (`:100-115,174-179`); without that flag it dereferences `bi->space` in the final shortage calculation (`:136`). Thus an ordinary internal allocation failure does not produce a shortage or clean error result; it dereferences a NULL buffer-state pointer. `AvailFonts()` is selected by the diskfont module manifest (`workbench/libs/diskfont/mmakefile.src:9-14`).
+
+**Trigger and consequence:** call `AvailFonts()` when the small `BufferInfo` allocation fails. The function dereferences NULL and cannot return its documented shortage result, interrupting the caller. **Affected configuration:** clients using the selected `diskfont.library` implementation when internal allocation fails. **Confidence:** high for the unchecked NULL result and subsequent dereference; occurrence depends on allocation failure. Return a documented error/shortage before entering either iterator or the final result path, and avoid passing a NULL state to `BufferInfoAdd()`. No allocation failure or build was induced; source-only.
+
+**Source-only evidence:** `workbench/libs/diskfont/availfonts.c:98-140,149-179`; `workbench/libs/diskfont/mmakefile.src:9-14`.
