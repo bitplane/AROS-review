@@ -22904,3 +22904,7 @@ Re-read selected `nv25.c`, checked the specialized context writes against its al
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau NV2A GR channel lifecycle)
 
 Re-read selected `nv2a.c`, verified all NV2A context-template writes fit its instance allocation, and traced its channel object through the shared NV20 fini/dtor. Confirmed the ignored context-switch timeout is an NV2A route within OD11194; no separate Graphics/Desktop finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv2a-gr-channel-template-and-inherited-nv20-teardown-reconciliation-od11194-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau NV30 GR channel template)
+
+Re-read selected `nv30.c`, checked its fixed context-template writes against the `0x5f48` allocation, and traced the NV30/NV31 selectors plus shared NV20 teardown/tile callbacks. The ignored idle results remain within OD11194; no separate finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv30-gr-channel-template-and-generation-specific-init-reconciliation-od11194-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
