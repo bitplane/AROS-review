@@ -11488,7 +11488,7 @@ EK8780 disposition (2026-10-30): withdrew the OOP_GetMethod out-of-range-offset 
 
 **[EK8885](AROS-exec-kernel.md#ek8885) — Raspberry Pi ARM32 ET_EXEC relocation can use legal `SHN_ABS` as a section-array index:** affected relocation arms can index `sh[]` and `deltas[]` out of bounds. Whether selected stripped images retain such relocations is unknown. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
-**[EK11283](AROS-exec-kernel.md#ek11283) — Raspberry Pi ARM32 boot ignores a failed relocation after copying ELF sections:** the loader returns failure for unresolved symbols or unsupported relocation types, but the boot caller continues and the kernel scans the reserved range for residents. The generated relocation mix and concrete Resident impact remain unverified. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
+**[EK11283](AROS-exec-kernel.md#ek11283) — Raspberry Pi ARM32/AArch64 boot continues after `loadElf()` fails partway through an image:** ARM32 relocation failures and AArch64 section/relocation failures are ignored after partial writes; on AArch64 the 256th cumulative nonempty NOBITS section aborts the current image before relocation. Actual selected failure conditions and image counts remain unverified. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
 **[EK11284](AROS-exec-kernel.md#ek11284) — Raspberry Pi ARM32 ELF sizing can wrap a large NOBITS extent to zero:** the load pass still clears the full declared section size beyond the reserved region. Conditional on an external ELF with overflowing 32-bit size/alignment arithmetic. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
