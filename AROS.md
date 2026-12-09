@@ -22518,3 +22518,5 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[EK11269](AROS-exec-kernel.md#ek11269-parthenope-ide-disk-number-ignored)** — Parthenope ignores the IDE disk number in an explicit menu entry and opens the same-numbered partition on its one discovered disk. Conditional on a nonzero disk number in a Sam440 menu. Source-only.
 
 **[EK11271](AROS-exec-kernel.md#ek11271-ofs-data-size-exceeds-block-payload)** — Parthenope trusts OFS data-block lengths larger than the block payload and copies past its one-block buffer when loading a sufficiently large file. Conditional on corrupted or malformed OFS media; optional Sam440 Parthenope boot. Source-only.
+
+**[EK11272](AROS-exec-kernel.md#ek11272-parthenope-dos-rootblock-outside-partition)** — Parthenope accepts a DOS boot block whose rootblock lies beyond the selected RDB partition and reads that device block during filesystem probing. Conditional on malformed media; optional Sam440 Parthenope. Source-only.
