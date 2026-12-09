@@ -22523,4 +22523,4 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 **[EK11273](AROS-exec-kernel.md#ek11273-parthenope-dos-hash-chain-cycle)** — Parthenope DOS lookup can loop indefinitely on a cyclic `next_same_hash` chain with no matching name. Conditional on malformed filesystem metadata; optional Sam440 Parthenope boot. Source-only.
 **[EK11274](AROS-exec-kernel.md#ek11274)** — POSIXC reports the descriptor array’s current capacity as both `RLIMIT_NOFILE` limits, even though descriptor allocation grows beyond it. New processes can receive a limit of 3 despite the published `_POSIX_OPEN_MAX` of 20. Source-only.
-**[EK11275](AROS-exec-kernel.md#ek11275)** — POSIXC exposes `_SC_OPEN_MAX`, but `sysconf()` rejects it with `EINVAL` instead of returning the required open-file limit. Source-only.
+**[EK11275](AROS-exec-kernel.md#ek11275)** — POSIXC exposes multiple required `_SC_*` queries, including `_SC_CHILD_MAX`, `_SC_OPEN_MAX`, `_SC_STREAM_MAX`, `_SC_TZNAME_MAX`, and `_SC_VERSION`, but `sysconf()` rejects them with `EINVAL`. Source-only.
