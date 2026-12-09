@@ -17644,6 +17644,7 @@ Vulkan-Hpp RAII video-format query error-path follow-up (GD10223 expanded; targe
 
 **[OD1586](AROS-other-drivers.md#od1586) — Poseidon omits the SuperSpeed interrupt `bInterval` upper clamp; malformed values 17–31 narrow to zero, which xHCI maps to its one-microframe interval, and larger values can reach undefined shift behavior on 32-bit-int targets. Conditional on an out-of-spec descriptor and Poseidon/xHCI; practical device behavior is unverified. Source-only.**
 **[OD11947](AROS-other-drivers.md#od11947) — Failed Poseidon interface-string allocations can make exported name/ID searches pass NULL to `strcmp()`; a NULL interface ID can also select a device-level forced binding during a conditional class rescan. No maintained in-tree string-filter caller was found; see the report for exact conditions. Source-only.**
+**[OD11948](AROS-other-drivers.md#od11948) — Printer class sends writes through its bulk OUT stream but reports the optional bulk IN stream’s error; output-only printers can receive an error status for a write. Conditional; source-only.**
 
 ## Graphics/Desktop findings added to the master index (2026-11-06)
 
@@ -22957,4 +22958,5 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 **[OD11944](AROS-other-drivers.md#od11944)** — AR5416 revision and fast-clock helper macros ignore their `_ah` argument; pinned callers use a local named `ah`, but other argument expressions can select the wrong branch or fail compilation. Conditional HAL API issue; source-only.
 **[OD11945](AROS-other-drivers.md#od11945)** — EEPROM-write-enabled optional AR5312 HAL references an `ar5312EepromWrite` symbol with no in-tree definition. Conditional option-enabled build/link issue; source-only.
 **[OD11946](AROS-other-drivers.md#od11946)** — AROS WirelessManager accepts a signed ten-digit negative unit but reserves space for only ten digits plus the delimiter and NUL, so formatting the interface name writes its terminator one byte out of bounds. Conditional CLI input; source-only.
+**[OD11948](AROS-other-drivers.md#od11948)** — Printer class reads write completion status from its optional bulk IN stream instead of the bulk OUT stream; when IN is absent, Poseidon returns -1. Conditional; source-only.
 **[OD3864](AROS-other-drivers.md#od3864)** — EEPROM-write-enabled AR5416 HAL references an `ar5416EepromWrite` callback with no in-tree definition. Write options default off; source-only.
