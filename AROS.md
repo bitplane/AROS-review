@@ -22557,6 +22557,9 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 
 **[GD15668](AROS-graphics-desktop.md#gd15668-failed-validation-leaks-the-active-gadtools-menu-block)** — With `GTMN_FullMenu` enabled, an invalid menu sequence can be rejected after the contiguous menu block is allocated but before a cleanup head exists; `FreeMenus(NULL)` leaves that block allocated. Repeated caller errors can retain memory. Conditional on malformed input and successful allocation; optional GadTools. Source-only.
+
+
+**[GD15669](AROS-graphics-desktop.md#gd15669-vc4-rcl-drops-a-full-256-tile-span-when-the-inclusive-count-narrows-to-zero)** — VC4 narrows a 256-tile inclusive extent to an 8-bit zero in RCL construction, skipping tile loads, bin-list branches and stores while accepting the submission. Optional Raspberry Pi VC4 Gallium; practical reachability depends on the external Mesa producer accepting the maximum extent. Source-only.
 **[EK11279](AROS-exec-kernel.md#ek11279)** — On i386 PC warm restart, `mmap_FindRegion()` returns NULL at a preceding high-address map entry instead of continuing to the low RAM range containing the persisted `SysBase`. Startup then clears the valid pointer and Exec drops the previous reset-proof and Kickstart pointers. Conditional on map entry ordering; source-only.
 
 ## Other Drivers finding added — 2026-12-09
