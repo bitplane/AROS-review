@@ -38320,13 +38320,13 @@ Conditional on the selected NV17-family generation predicate and channel initial
 Sources: register-array index zero in `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/nv10.c:368-387`; `NV17_WRITE_CTX` macro and channel-init call at `:995-998,1024-1033`; context load at `:894-895`; generation/call-path disposition in the NV10 GR context coverage review (2026-11-03). Source-only review.
 
 <a id="od11198"></a>
-## OD11198 — NV40 suspend timeout clears active context state without rollback [optional Nouveau NV40 GR]
+## OD11198 — NV40-family suspend timeout clears active context state without rollback [optional Nouveau NV40/NV44 GR]
 
-When the channel being finalized is the current context and the suspend state is not power-off, `nv40_gr_chan_fini()` programs a context switch and waits for completion. If the bounded wait times out, it records `-EBUSY` but still clears the current-context marker before returning. The NV40 channel class has no matching init callback to restore that state when suspension aborts, so a failed suspend can leave software/hardware context bookkeeping inconsistent with the still-active channel.
+When the channel being finalized is the current context and the suspend state is not power-off, `nv40_gr_chan_fini()` programs a context switch and waits up to two seconds for completion. If the bounded wait times out, it records `-EBUSY` but still clears the current-context marker before returning. The NV40 channel object has no `init` callback; the NV44 GR descriptor also installs this same channel object/fini callback. During suspend rollback, the object framework cannot restore the cleared NV40 current-context state, leaving its bookkeeping inconsistent with the channel whose context switch did not complete.
 
-Conditional on a context-program timeout during a suspend that can abort. No timeout, suspend, GPU or build was induced.
+The finding applies to selected NV40 GR descriptors using `nv40_gr_new()` (NV40, NV41, NV42, NV43, NV45, NV47, NV49 and NV4B) and the NV44 descriptor using `nv44_gr_new()` (NV44, NV46, NV4A, NV4C, NV4E, NV63, NV67 and NV68). This matrix comes from the pinned device table; all these GR descriptors install `nv40_gr_chan_new()` and its no-init fini object. Conditional on a context-program timeout during a suspend that can abort. No timeout, suspend, GPU or build was induced.
 
-Sources: timeout handling, unconditional marker clear and return in `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/nv40.c:91-120`; channel callback table at `:132-143`; suspend rollback trace in the NV40 GR coverage review (2026-11-03). Source-only review.
+Sources: timeout handling, unconditional current-marker clear and return in `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/nv40.c:91-126`; channel object callback table at `:140-145`; NV44 callback reuse in `engine/gr/nv44.c:76-82`; selected chipset constructors in `engine/device/base.c:451-746,751-874`. Source-only review.
 
 <a id="od11199"></a>
 ## OD11199 — G84-family GR TLB flush can report success before invalidation completes [optional Nouveau]
