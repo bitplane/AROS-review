@@ -22832,3 +22832,7 @@ The GM200 GR re-read traced `gm200_gr_load()` into the shared method converter a
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau GM20B GR cross-area reconciliation)
 
 Re-read selected `gm20b.c` (already body-credited in Other Drivers), checked its Tegra ACR/MMU and firmware paths, and rechecked GD15677, GD15678 and GD15682. GM20B's required-firmware no-firmware callback returns `-ENODEV`, excluding GD15676's internal-firmware bind path. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gm20b-gr-tegra-firmware-and-mmu-reconciliation-gd15677gd15678gd15682-rechecked-no-new-finding-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau GP100 GR cross-area reconciliation)
+
+Re-read selected `gp100.c` (already body-credited in Other Drivers), rechecked its ZBC packing and fixed topology bounds, and traced shared GD15676/GD15677/GD15678/GD15682/GD15683 paths. Its no-firmware callback returns `-ENODEV`, excluding GD15676's internal-firmware bind path. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gp100-gr-descriptor-zbc-packing-and-shared-loader-reconciliation-gd15676gd15677gd15678gd15682gd15683-rechecked-no-new-finding-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated.
