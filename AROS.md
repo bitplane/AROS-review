@@ -22936,3 +22936,5 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Other Drivers finding added — 2026-12-09
 
 **[OD11934](AROS-other-drivers.md#od11934)** — On Nouveau FIFO generations using the legacy RAMFC clear callback, failure to allocate a standalone channel's implicit group leaves `chan->cgrp` NULL. Constructor unwind still calls that callback, which dereferences the group and faults during error cleanup. Conditional on channel-group allocation or ID failure; source-only. See the [caller trace](AROS-other-drivers-coverage.md#nouveau-fifo-implicit-group-failure-cleanup-od11934-added-no-body-or-loc-credit-2026-12-09).
+
+**[OD11935](AROS-other-drivers.md#od11935)** — Atheros HAL TX success/error interrupt flags alias, preventing independent queue interrupt selection for clients that need it; the checked-in Atheros client requests both. Conditional external/client-specific impact; source-only.
