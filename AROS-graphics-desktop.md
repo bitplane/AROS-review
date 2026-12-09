@@ -10021,11 +10021,16 @@ Exec's `CloseDevice()` dereferences its request before testing `io_Device` (`rom
 
 **Affected configuration:** builds selecting the VMM handler and configured for direct-partition paging; this is optional Workbench functionality, not a claim about every default image. The failure happens during page-handler startup, before later VMM memory-range initialization. **Confidence:** high for the source-level trigger and NULL dereference; allocation failure and the resulting worker/manager behavior were not reproduced. Guard the close on a non-NULL request and track whether device opening succeeded. Source-only; see the [VMM partition setup/cleanup recheck](AROS-graphics-desktop-coverage.md#gd6322-partition-setup-cleanup-recheck).
 
-## GD6323
+<a id="gd6323"></a>
+## GD6323 — VMM timer cleanup waits for completions that cannot exist after partial request allocation [conditional]
 
-**Indexed summary:** VMM timer initialization can wait forever after an I/O-request allocation fails.
+`InitTimer()` stores the requested `NumIO` in `MyTimer->NumTimerIOs` before constructing its request list. If any `CreateIORequest()` in the allocation loop fails, it immediately calls `CloseTimer()` (`workbench/system/VMM/timer.c:151-160`). `CloseTimer()` initializes `NumOutstanding` from the requested count, then decrements it once per request actually removed from the list. When allocation was partial, fewer nodes exist than `NumIO`, so the count remains positive after the list is empty. The subsequent loop waits on `TimerPort` and has no outstanding request capable of sending a completion (`timer.c:190-220`). The timer device has not been opened on this path (`:163-168`), and no callback request has been submitted.
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2374`](AROS-graphics-desktop-coverage.md#L2374). Recheck the cited note and its scope before treating this candidate as confirmed.
+Both checked-in callers pass `NumIO == 1`: the VMM handler's `Init_Stat()` and the optional `VMMUsage` utility (`workbench/system/VMM/stat.c:140`; `tools/VMMUsage.c:370`). If that sole request allocation fails after the timer port was created, `CloseTimer()` removes no request and waits forever. In `Init_Stat()`, `TimerStruct = InitTimer(...)` therefore never returns NULL; the error report and task initialization-failure path are never reached. `LaunchStat()` waits for a startup message from the statistics task (`VM_Manager_Init.c:182-210`), so with statistics enabled the VMM manager remains blocked waiting for initialization. In `VMMUsage`, startup likewise never returns to its failed-init cleanup (`tools/VMMUsage.c:364-381,426-438`).
+
+**Trigger and consequence:** while initializing either caller, create the timer message port successfully and fail allocation of its single `MyTimerIO` request. Cleanup blocks forever in `WaitPort()` rather than reporting allocation failure. This finding concerns failure of request allocation after successful port creation; port-allocation failure takes a different cleanup path because `CloseTimer()` skips the request-count wait when `TimerPort` is NULL.
+
+**Affected configuration:** the VMM handler target includes `timer.c`; the handler consequence requires `CurrentConfig.StatEnabled`. `VMMUsage` is an optional tool whose makefiles link the same `timer.c`; no claim is made that it is present in every image. **Confidence:** high for the source-level wait and the selected caller consequences; no allocation failure or task hang was induced. Track the number of successfully allocated or actually submitted requests separately from the requested capacity. Source-only; see the [timer failure-path and caller recheck](AROS-graphics-desktop-coverage.md#gd6323-timer-cleanup-caller-recheck).
 
 ## GD6324 — withdrawn as unreachable in the selected AROS build
 
