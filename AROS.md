@@ -22614,3 +22614,11 @@ Reconciled all 11 pinned `kernel_arch.h` paths (the generic fallback plus 10 arc
 ## Other Drivers finding added — 2026-12-09
 
 **[OD11933](AROS-other-drivers.md#od11933)** — The PC HPET resource writes global clock-source ID and friendly-name string pointers through a one-byte `char` store. A client requesting either attribute can receive an invalid output pointer; no maintained in-tree caller requests these global attributes. Conditional on initialized HPET and an external client; source-only.
+
+## Other Drivers coverage update — 2026-12-09 (PC HPET clock-source attributes)
+
+Read the complete 76-line HPET `GetCSAttrsA()` body, traced its generated resource API shape, checked the two PC package selections and searched maintained global clock-source attribute callers. Added OD11933 for the one-byte store of string pointer values in `CLOCKSOURCE_ID` and `CLOCKSOURCE_FRIENDLY`; caller-visible impact remains conditional on an external client requesting those attributes. Other Drivers source-body coverage is **2,233,815/2,262,994 lines (98.71%)** and its represented-path measure is **5,557/5,718 (97.18%)**. The additive three-area body measure is **3,133,654/3,233,240 (96.92%)**. This adds one newly represented and reviewed path; shared source may be counted more than once. The totals remain ledger measures, not complete subsystem closure. See the [Other Drivers coverage ledger](AROS-other-drivers-coverage.md#pc-hpet-global-clock-source-attribute-body-and-caller-pass-od11933-added-one-newly-represented-path-37-c-code-lines-2026-12-09).
+
+## Exec/Kernel coverage update — 2026-12-09 (generated kernel vector ABI trace)
+
+Traced the kernel resource `writeincludes` path through GenModule’s proto, clib, and inline writers and strengthened EK11202’s generated-call lineage for the `KrnFreeCPUMask()` configured/implemented return-type mismatch. No new finding or source-body/path/LOC credit was added, and generated artifacts/compiler behavior remain unverified. See the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md#kernel-resource-generated-header-abi-lineage-ek11202-strengthened-no-new-finding-or-bodypathloc-credit-2026-12-09).
