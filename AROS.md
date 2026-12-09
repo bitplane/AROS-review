@@ -18627,7 +18627,7 @@ The earlier dated Decoration checkpoints above are historical. The later source-
 
 **[OD11717](AROS-other-drivers.md#od11717) — PCNet32 publishes `IFF_UP` and online after its bounded CSR0 IDON poll expires.** Conditional on the selected controller failing to complete initialization during open/start; standard i386-PC and x86-64-PC workbench network aggregates select it. Source-only.
 
-**[OD3075](AROS-other-drivers.md#od3075) — PCNet32 can free a multicast range while its RX soft interrupt traverses it on another CPU.** The final SANA-II delete can run directly in a caller task; local `Disable()` does not protect the range across CPUs on ExecSMP. AROSTCP's IPv4 and IPv6 last-membership paths issue the delete. Conditional on an ExecSMP target and overlapping RX filtering; source-only.
+**[OD3075](AROS-other-drivers.md#od3075) — PCNet32 can free a multicast range while its RX soft interrupt traverses it on a different CPU.** The final SANA-II delete can run directly in a caller task; local `Disable()` does not protect the range across CPUs on ExecSMP. AROSTCP's IPv4 and IPv6 last-membership paths issue the delete. Conditional on an ExecSMP target and overlapping RX filtering; source-only.
 
 **[OD3076](AROS-other-drivers.md#od3076) — PCNet32 does not reject overlength SANA-II writes before copying into its fixed TX frame.** A 1,531-byte cooked request copies past the 1,544-byte slot; `ULONG` lengths also narrow to `UWORD`. Standard i386-PC and x86-64-PC workbench network aggregates select PCNet32. The checked AROSTCP protocol and raw BPF output paths enforce the interface MTU, so no maintained over-MTU trigger was found; this remains conditional on a direct SANA-II client. Source-only.
 
