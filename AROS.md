@@ -22828,3 +22828,7 @@ Re-read selected `gm107.c` (already body-credited in Other Drivers), reconciled 
 ## Graphics/Desktop review note — 2026-12-09 (GD15678 GM200/GA102 caller scope expansion)
 
 The GM200 GR re-read traced `gm200_gr_load()` into the shared method converter and through the common context generator's empty `.mthd` fallback. A separate GA102 trace confirmed region 7 calls the same converter and ignores its return. Expanded GD15678 to these selected firmware callers and their affected families; no new finding ID or coverage credit. See [GD15678](AROS-graphics-desktop.md#gd15678) and the [GM200 loader ledger entry](AROS-graphics-desktop-coverage.md#nouveau-gm200-gr-acr-loader-topology-maps-and-method-list-fallback-reconciliation-gd15677gd15678gd15682gd15683-rechecked-gd15678-scope-expanded-no-new-finding-or-loc-credit-2026-12-09).
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau GM20B GR cross-area reconciliation)
+
+Re-read selected `gm20b.c` (already body-credited in Other Drivers), checked its Tegra ACR/MMU and firmware paths, and rechecked GD15677, GD15678 and GD15682. GM20B's required-firmware no-firmware callback returns `-ENODEV`, excluding GD15676's internal-firmware bind path. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gm20b-gr-tegra-firmware-and-mmu-reconciliation-gd15677gd15678gd15682-rechecked-no-new-finding-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated.
