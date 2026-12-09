@@ -20320,7 +20320,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD6328](AROS-graphics-desktop.md#gd6328) — VMM statistics leaks its public-screen visitor lock when window creation fails.** Source-only; see the detailed finding and coverage ledger.
 **[GD6329](AROS-graphics-desktop.md#gd6329) — VMM cache initialization wraps an oversized configured buffer size before flag initialization.** Source-only; see the detailed finding and coverage ledger.
 **[GD6330](AROS-graphics-desktop.md#gd6330) — VMM pseudo-partition creation reports success after failed FFS bitmap writes.** Source-only; see the detailed finding and coverage ledger.
-**[GD6331](AROS-graphics-desktop.md#gd6331) — VMM rejects documented MEMTYPE values and falls through to WRITEBUFFER.** Source-only; see the detailed finding and coverage ledger.
+**[GD6331](AROS-graphics-desktop.md#gd6331) — VMM ARexx MEMTYPE rejects its documented values and falls through to WRITEBUFFER.** Source-only; see the detailed finding and coverage ledger.
 **[GD6332](AROS-graphics-desktop.md#gd6332) — VMM ARexx token extraction overruns fixed-size stack buffers.** Source-only; see the detailed finding and coverage ledger.
 **[GD6333](AROS-graphics-desktop.md#gd6333) — VMM startup dereferences absent commodity parameters on its library-start path.** Source-only; see the detailed finding and coverage ledger.
 **[GD6334](AROS-graphics-desktop.md#gd6334) — VMM memory usage can dereference a missing tracked task name.** Source-only; see the detailed finding and coverage ledger.
