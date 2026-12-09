@@ -22698,7 +22698,7 @@ Read all 318 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/en
 
 ## Graphics/Desktop finding added — 2026-12-09
 
-**[GD15677](AROS-graphics-desktop.md#gd15677)** — GF117, GK110B, and GK20A z-cull initialization divide by zero if the reported topology has no active TPCs and prerequisite allocations succeed. This is conditional; no supported device state with an empty TPC topology was established. Source-only.
+**[GD15677](AROS-graphics-desktop.md#gd15677)** — GF117, GK110B, GK20A, and GM20B z-cull initialization divide by zero if the reported topology has no active TPCs and prerequisite allocations succeed. This is conditional; no supported device state with an empty TPC topology was established. Source-only.
 
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GF117 context and topology callbacks)
 
@@ -22716,8 +22716,13 @@ Read all 73 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/eng
 
 ## Graphics/Desktop finding added — 2026-12-09
 
-**[GD15678](AROS-graphics-desktop.md#gd15678)** — GK20A rejects a method netlist with exactly 16 class runs, then suppresses the parser error and silently omits those initialization commands. Conditional on that firmware content or a software-netlist allocation failure; no firmware blob was inspected. Source-only.
+**[GD15678](AROS-graphics-desktop.md#gd15678)** — GK20A and GM20B reject a method netlist with exactly 16 class runs, then suppress the parser error and silently omit those initialization commands. Conditional on that firmware content or a software-netlist allocation failure; no firmware blob was inspected. Source-only.
 
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GK20A context and software-firmware parser)
 
 Read all 53 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxgk20a.c`, traced its selected firmware-generated context lists and callers, and rechecked GD15677 through the GK20A instance-memory path. Added conditional finding GD15678 for the 16-class parser boundary and ignored parser errors; no firmware blob containing that count was established. Graphics/Desktop body coverage is now **585,900/589,956 lines (99.31%)** and **5,334/5,493 represented paths (97.11%)**. The additive three-area body measure is **3,144,858/3,233,240 (97.27%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gk20a-context-main-and-software-firmware-parser-pass-one-newly-represented-path-53-c-code-lines-gd15678-added-gd15677-scope-expanded-2026-12-09).
+
+
+## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GM20B context main)
+
+Read all 53 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxgm20b.c`, traced its GM20B descriptor and Tegra instance-memory path, and rechecked GD15677 and GD15678 through shared callbacks and software-netlist loading. No distinct GM20B-only defect was established. Graphics/Desktop body coverage is now **585,953/589,956 lines (99.32%)** and **5,335/5,493 represented paths (97.12%)**. The additive three-area body measure is **3,144,911/3,233,240 (97.27%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gm20b-context-main-and-shared-software-netlisttopology-pass-one-newly-represented-path-53-c-code-lines-gd15678-and-gd15677-expanded-2026-12-09).
