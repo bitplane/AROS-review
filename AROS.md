@@ -11490,6 +11490,8 @@ EK8780 disposition (2026-10-30): withdrew the OOP_GetMethod out-of-range-offset 
 
 **[EK11283](AROS-exec-kernel.md#ek11283) — Raspberry Pi ARM32 boot ignores a failed relocation after copying ELF sections:** the loader returns failure for unresolved symbols or unsupported relocation types, but the boot caller continues and the kernel scans the reserved range for residents. The generated relocation mix and concrete Resident impact remain unverified. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
+**[EK11284](AROS-exec-kernel.md#ek11284) — Raspberry Pi ARM32 ELF sizing can wrap a large NOBITS extent to zero:** the load pass still clears the full declared section size beyond the reserved region. Conditional on an external ELF with overflowing 32-bit size/alignment arithmetic. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
+
 **[EK8782](AROS-exec-kernel.md#ek8782) — Failed `log.resource` initialization can leave its embedded low-memory handler linked after the resource base is freed. A later low-memory allocation retry may traverse the freed record; conditional on task-startup failure and later allocation pressure. Source-only. See the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
 **[EK8763](AROS-exec-kernel.md#ek8763) — `logInitialise()` dereferences the provider handle after an unchecked pool allocation; conditional on allocation failure. Source-only. See the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
