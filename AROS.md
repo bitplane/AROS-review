@@ -22626,3 +22626,7 @@ Traced the kernel resource `writeincludes` path through GenModule’s proto, cli
 ## Graphics/Desktop finding added — 2026-12-09
 
 **[GD15672](AROS-graphics-desktop.md#gd15672)** — `DrawGList()` builds a linked clear path for visited sprites, and the clear helper recursively follows it. A sufficiently long Bob list can exhaust the caller's task stack during a repeated draw. This is conditional on client-created list length and target stack size; no maintained large-list caller was found. Source-only.
+
+## Other Drivers coverage update — 2026-12-09 (PC HPET initialization)
+
+Re-read the complete selected `arch/all-pc/hpet/hpet_init.c` body and traced the two ACPI scans, array allocation/fill, and kernel registration. The existing HPET comparator off-by-one (EK641) and allocation-failure false-success (EK8761) findings apply to this driver too; they remain in the Exec/Kernel report to avoid duplicate IDs. This adds one represented Other Drivers path and 71 C code lines. Other Drivers coverage is now **5,558/5,718 paths (97.20%)** and **2,233,886/2,262,994 C/header code lines (98.71%)**. The additive three-area body measure is **3,133,725/3,233,240 (96.92%)**; shared sources may be counted more than once. These ledger percentages do not establish full subsystem closure. See the [Other Drivers coverage ledger](AROS-other-drivers-coverage.md#pc-hpet-initialization-cross-area-reconciliation-ek641-and-ek8761-rechecked-2026-12-09).
