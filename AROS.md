@@ -22695,3 +22695,11 @@ Read all 477 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/en
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GF110 context tables)
 
 Read all 318 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxgf110.c`, traced its selected GF110 descriptor, method-pack classes and shared context-generation path, and rechecked GD15676. No separate defect was established. Graphics/Desktop body coverage is now **585,459/589,956 lines (99.24%)** and **5,330/5,493 represented paths (97.03%)**. The additive three-area body measure is **3,144,417/3,233,240 (97.25%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gf110-context-tables-and-method-pack-pass-one-newly-represented-path-318-c-code-lines-no-new-gd-2026-12-09).
+
+## Graphics/Desktop finding added — 2026-12-09
+
+**[GD15677](AROS-graphics-desktop.md#gd15677)** — GF117 z-cull initialization divides by zero if the reported topology has no active TPCs and prerequisite allocations succeed. This is conditional; no supported device state with an empty TPC topology was established. Source-only.
+
+## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GF117 context and topology callbacks)
+
+Read all 242 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxgf117.c`, traced its selected GF117 descriptor and context tables, and followed the empty-TPC topology through the NV50 allocation path into z-cull initialization. Added conditional finding GD15677; occurrence requires a GF117 topology with zero active TPCs, which was not established on a supported device. Graphics/Desktop body coverage is now **585,701/589,956 lines (99.28%)** and **5,331/5,493 represented paths (97.05%)**. The additive three-area body measure is **3,144,659/3,233,240 (97.26%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gf117-context-tables-topology-callbacks-and-zero-tpc-initialization-pass-one-newly-represented-path-242-c-code-lines-gd15677-added-2026-12-09).
