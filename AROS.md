@@ -22579,3 +22579,7 @@ Read the complete pinned `workbench/libs/gadtools/listviewclass.c` body (778 `cl
 ## Other Drivers finding added — 2026-12-09
 
 **[OD11932](AROS-other-drivers.md#od11932)** — Raspberry Pi ARM USB2OTG passes an embedded unit field as an owned task affinity mask. Exec later frees that address as an AllocMem mask on task cleanup. The invalid-free consequence requires worker task cleanup; no ordinary removal route was established. Source-only; see the [affinity ownership trace](AROS-other-drivers.md#od11932).
+
+## Other Drivers finding restored — 2026-12-09
+
+**[OD2422](AROS-other-drivers.md#od2422)** — LDDemon's memory-pressure sweep can expunge an idle USB2OTG device while its infinite worker and periodic timer remain active. The expunge hook frees the unit pool and unloads module code without stopping the worker or timer. Conditional on an initialized BCM283x USB2OTG device being idle during a memory flush; source-only.
