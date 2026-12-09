@@ -10045,11 +10045,10 @@ The handler build defines `DEBUG` in its module flags (`workbench/system/VMM/mma
 
 **Trigger and consequence:** enable the VMM handler with its debug build flags and reach a consistency check while the selected public/fast `MemHeader` has at least 1,000 free chunks. The checker writes outside the selected row; larger lists can overrun the full array. **Affected configuration:** the VMM handler target as built with the checked-in `-DDEBUG` flag; no per-platform exclusion was found in the common checker path. **Confidence:** high for the unchecked write and capacity boundary; the required fragmentation level and resulting memory effects were not reproduced. Bound the number of copied chunks and reserve space for a terminator, or report truncation. Source-only; see the [debug checker bounds recheck](AROS-graphics-desktop-coverage.md#gd6325-debug-checker-bounds-recheck).
 
-## GD6326
+<a id="gd6326"></a>
+## GD6326 — withdrawn for the selected AROS VMM build
 
-**Indexed summary:** VMM error-reporting failure can leave virtual-memory allocation disabled.
-
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2383`](AROS-graphics-desktop-coverage.md#L2383). Recheck the cited note and its scope before treating this candidate as confirmed.
+**Disposition:** withdrawn from the active AROS bug list. `ReportError()` increments `VMD_NestCnt` before attempting to create its reporter task and does not decrement it if task creation fails or an error task already exists (`workbench/system/VMM/globals.c:105-145`). That counter imbalance is real in the C routine, but the proposed consequence—disabling later virtual-memory allocation—depends on consumers of `VMD_NestCnt`. The only checked-in reader is in `workbench/system/VMM/m68k/mem_trace.asm:330,708`, which is not listed in the VMM handler source manifest. The pinned AROS manifest selects `patches_aros.c`, whose `AllocMemPatch()` is empty (`workbench/system/VMM/mmakefile.src:4-24`; `patches_aros.c:111-122`). The remaining selected C code only increments/decrements the counter; no AROS path tests it. Therefore the counter imbalance does not establish the reported allocation-disable effect for the selected AROS build. Retain the counter-management observation in coverage notes, but do not count GD6326 as an active AROS finding. No task-creation failure, alert, allocation, or build was induced; source-only.
 
 ## GD6327
 
