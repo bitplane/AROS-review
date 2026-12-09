@@ -13800,14 +13800,9 @@ Because `KernelPost` runs from user mode, `core_APIC_Probe()` can enter supervis
 
 
 <a id="ek11271-ofs-data-size-exceeds-block-payload"></a>
-## EK11271 — Parthenope trusts an oversized OFS data-block payload length [conditional]
+## EK11271 — RETRACTED: duplicate of EK9302 [not a separate finding]
 
-In the OFS branch of `dos_loadfile()`, the reader trusts the on-disk `data_size` field and copies `min(file_remaining, data_size)` bytes from the flexible `data[]` field (`arch/ppc-sam440/boot/parthenope/src/dos.c:112-120,263-289`). The block header occupies 24 bytes, and `self->data` points to an allocation of exactly one partition block (`:318-328`); for a 512-byte block, at most 488 payload bytes fit. No check rejects a payload length larger than `blocksize - 24`, and this path does not validate the block type or checksum before using the length. The boot-device callback returns file size and receives no destination capacity (`device.h:26-29`); the separate fixed-destination overflow for files larger than the caller buffers is EK532 and is not the trigger here.
-
-**Trigger and consequence:** boot the explicitly built Sam440 Parthenope DOS/OFS backend from a partition containing a sufficiently large file (remaining size greater than the available OFS payload) whose data block declares `data_size > blocksize - 24`. The reader copies past the allocated one-block data buffer into the destination staging buffer and can return the file as successfully loaded with bytes from outside the block. That can corrupt the staged kernel or module and prevent a valid boot. This trigger requires corrupt or malformed media; no ordinary generated OFS image is asserted to produce it. Keep the transfer bounded by the actual block payload capacity and reject malformed length/header metadata before copying. **Affected configuration:** Parthenope's optional Sam440 RDB/DOS boot path; the boot-ISO target selects Parthenope (`arch/ppc-sam440/boot/mmakefile.src:11-14`). **Confidence:** high for the unchecked length and resulting source overread/copy; conditional on the stated media contents and a file with enough remaining bytes. No disk image, boot, build, or runtime behavior was exercised; source-only.
-
-**Source-only evidence:** `arch/ppc-sam440/boot/parthenope/src/dos.c:112-120,202-303,313-343`; `arch/ppc-sam440/boot/parthenope/src/device.h:26-29`; `arch/ppc-sam440/boot/parthenope/src/parthenope.c:342-379`.
-
+**Retracted 2026-12-09; do not count separately.** This entry repeats EK9302's existing finding that Parthenope's OFS reader trusts `data_size`, allowing both zero-length no-progress chains and payload copies beyond the block scratch capacity. EK9302 already includes the qualified trigger: one zero-length block alone need not hang if a later block makes progress; nontermination requires a continuing chain of zero-length payloads. The unique finding remains [EK9302](AROS-exec-kernel.md#ek9302). EK11271 is retired and its master-index entry has been removed; the identifier is not reused. Source-only; no media or boot was exercised.
 
 <a id="ek11272-parthenope-dos-block-reference-partition-bounds"></a>
 ## EK11272 — Parthenope DOS reader does not bound block references to the partition [conditional]
