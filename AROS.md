@@ -19946,7 +19946,6 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[OD11808](AROS-other-drivers.md#od11808) — If XPK FIB allocation fails during detection, the Generic fallback can mount the compressed container as raw disk bytes.** Conditional on the separate XPK target, the external XPK library, failed FIB allocation, and Generic allocation succeeding; source-only.
 
 
-**[OD11809](AROS-other-drivers.md#od11809) — DiskImage unit startup cleanup dereferences a null `DeathMsg` after an earlier allocation failure.** Affects both the MetaMake AROS initializer and the x86/PPC legacy AROS makefiles; conditional on low-memory partial unit initialization; source-only.
 
 **[OD11810](AROS-other-drivers.md#od11810) — IPMI KCS/BT reject responses for accepted netfn `0x3F` requests because the expected six-bit response netfn is not masked after increment.** Selected by the x86-64 PC and OpenSBI target graphs, with `IPMI RAW` in `workbench-c`; occurrence depends on a controller accepting that raw command; source-only.
 
