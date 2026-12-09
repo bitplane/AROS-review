@@ -22940,3 +22940,6 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 **[OD11935](AROS-other-drivers.md#od11935)** — Atheros HAL TX success/error interrupt flags alias, preventing independent queue interrupt selection for clients that need it; the checked-in Atheros client requests both. Conditional external/client-specific impact; source-only.
 
 **[OD11936](AROS-other-drivers.md#od11936)** — AR5211 TX setup writes non-normal frame types into reserved descriptor bits instead of the declared type field. Conditional on non-normal AR5211 descriptor use; the checked-in unit sends only normal frames. Source-only.
+
+**[OD11937](AROS-other-drivers.md#od11937)** — AR5416 Owl2 duplicate-status helper reads an unrelated Owl1 bit; no in-tree caller found. Conditional HAL-client impact; source-only.
+**[OD11938](AROS-other-drivers.md#od11938)** — AR5416 TX status shift constants disagree with their masks; no in-tree use found. Conditional HAL-client impact; source-only.
