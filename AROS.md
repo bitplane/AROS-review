@@ -22916,3 +22916,7 @@ Re-read selected `nv34.c`, checked its context writes against the `0x46dc` insta
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau NV35/NV36 GR channel template)
 
 Re-read selected `nv35.c`, checked context-template writes against the `0x577c` allocation, and confirmed both NV35 and NV36 use this descriptor. Shared NV20 idle-timeout paths remain within OD11194; no new finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv35-gr-channel-template-and-nv35nv36-selector-reconciliation-od11194-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau NV40/NV44 GR lifecycle)
+
+Re-read selected `nv40.c` and traced NV40 and NV44 descriptor rows through the shared channel fini, tile and interrupt paths. Rechecked OD11194 and expanded OD11198 to NV44-family chipset rows using the same channel object without an init callback; no new finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv40-gr-suspend-context-interrupt-and-family-callback-reconciliation-od11194od11198-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
