@@ -10089,11 +10089,14 @@ If the caller supplies a numeric argument as a workaround, `RexxMemType()` store
 
 **Trigger and consequence:** send any guide-documented `MEMTYPE FAST`, `MEMTYPE CHIP`, or `MEMTYPE ANY` command to the running VMM ARexx port; it is rejected with `RETURN_ARG_ERR` and does not change the memory type. Numeric input is outside the documented syntax, but if used, it updates raw flags and also launches write-buffer resizing. **Affected configuration:** VMM handler builds with the selected ARexx command interface. **Confidence:** high for both parsing/dispatch effects; no ARexx command or VMM task was run. Parse the documented names into supported `MEMF_*` values and terminate the dispatcher case with `break`. Source-only; see the [MEMTYPE parser and dispatcher recheck](AROS-graphics-desktop-coverage.md#gd6331-memtype-dispatch-recheck).
 
-## GD6332
+<a id="gd6332"></a>
+## GD6332 — VMM token extraction writes past fixed-size caller buffers [conditional]
 
-**Indexed summary:** VMM ARexx token extraction overruns fixed-size stack buffers.
+The shared `GetNthString()` skips to the requested whitespace-delimited token and copies it byte by byte to the destination, with no capacity argument or length check, then appends NUL (`workbench/system/VMM/globals.c:397-417`). The selected ARexx caller supplies fixed stack arrays of 30, 50, and 100 bytes: command and option tokens in `rexx.c:39-41,69-77,96-98,112-116,144-148,196-199,223-228,253-257,396-401`; numeric arguments are first copied into `ReadInt()`'s 50-byte local buffer (`:36-45`). A long `HELP` path, `ADD_PROG` task-name token, numeric argument, option token, or command token can therefore exceed its corresponding destination before validation. The handler processes command strings from the ARexx message's `ARG0` (`rexx.c:399-401`); no token-size limit is enforced by this helper or its callers.
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2396`](AROS-graphics-desktop-coverage.md#L2396). Recheck the cited note and its scope before treating this candidate as confirmed.
+The same helper is also used by the optional MMU-range configuration parser. `BuildMemRangeList()` reads at most 78 data characters into `line[80]`, then copies fields 2–4 into `buffer[20]` without checking token length (`workbench/system/VMM/mmu_table.c:340-366`; `globals.c:397-417`). `SetupMMUTable()` invokes it when `ENV:VMM_MMU.config` exists (`mmu_table.c:435-444`; filename `shared_defs.h:444`). A malformed line with a 20–78 character field token can overrun that stack buffer; the normal generator emits short hexadecimal fields, so this path requires an edited or malformed configuration.
+
+**Trigger and consequence:** submit an ARexx command containing a token longer than its selected destination, or start the handler with an MMU config line whose parsed field exceeds 19 characters. The copy and NUL terminator write past the local array, potentially damaging adjacent stack state or faulting the VMM task. **Affected configuration:** VMM handler ARexx interface; additionally, builds that load `ENV:VMM_MMU.config` for the MMU-table path. **Confidence:** high for the unchecked copies and size boundaries; no oversized message or malformed config was used. Pass each destination's capacity to the helper, reject overlong tokens, and validate the MMU fields before copying. Source-only; see the [shared token-extraction caller census](AROS-graphics-desktop-coverage.md#gd6332-token-copy-caller-recheck).
 
 ## GD6333
 
