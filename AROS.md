@@ -22557,3 +22557,4 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 
 **[GD15668](AROS-graphics-desktop.md#gd15668-failed-validation-leaks-the-active-gadtools-menu-block)** — With `GTMN_FullMenu` enabled, an invalid menu sequence can be rejected after the contiguous menu block is allocated but before a cleanup head exists; `FreeMenus(NULL)` leaves that block allocated. Repeated caller errors can retain memory. Conditional on malformed input and successful allocation; optional GadTools. Source-only.
+**[EK11279](AROS-exec-kernel.md#ek11279)** — On i386 PC warm restart, `mmap_FindRegion()` returns NULL at a preceding high-address map entry instead of continuing to the low RAM range containing the persisted `SysBase`. Startup then clears the valid pointer and Exec drops the previous reset-proof and Kickstart pointers. Conditional on map entry ordering; source-only.
