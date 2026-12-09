@@ -10138,9 +10138,13 @@ The selected link-library manifest sets only `USER_CFLAGS := -DHAVE_UNISTD_H` an
 
 ## GD6338
 
-**Indexed summary:** Diskfont can unload a font after its 16-bit accessor count wraps to zero.
+**Diskfont's low-memory cleanup can unload a font whose 16-bit accessor count wrapped to zero.**
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2431`](AROS-graphics-desktop-coverage.md#L2431). Recheck the cited note and its scope before treating this candidate as confirmed.
+`TextFont.tf_Accessors` is a `UWORD` (`compiler/include/graphics/text.h:22-32`). The diskfont loader initializes a newly added font to zero through `AddFont()` and then increments it for the reference it returns (`rom/graphics/addfont.c:51-60`; `workbench/libs/diskfont/diskfontfunc.c:1275-1289,1418-1432`). Subsequent `OpenFont()` calls increment the same field without saturation (`rom/graphics/openfont.c:65-90`). After a font accumulates 65,536 outstanding references, the count wraps to zero.
+
+Diskfont registers `CleanMem()` as an Exec memory handler during library initialization (`workbench/libs/diskfont/diskfont_init.c:47-55`). When invoked, the callback obtains the graphics font semaphore and treats every disk-font entry with `tf_Accessors < 1` as unused; it unlinks the font from `TextFonts`, strips its extension, removes the diskfont-list node, and calls `UnLoadSeg(dfh->dfh_Segment)` (`:96-118`). `ReadDiskFont()` returns the `TextFont` stored in the converted diskfont segment (`workbench/libs/diskfont/diskfont_io.c:522-535`), so unloading that segment invalidates the font data still referenced by those callers.
+
+**Trigger and consequence:** with the diskfont module loaded, obtain and retain 65,536 references to the same disk font without closing them, then let `CleanMem()` run while it can acquire the font semaphore. The wrapped count appears to be zero, so cleanup unlinks and unloads the still-referenced font; clients retaining those pointers can subsequently use invalid font data or pass the stale pointer to `CloseFont()`. **Affected configuration:** explicitly built and loaded `workbench-libs-diskfont`; no default-image inclusion is claimed. **Confidence:** high for the counter width, increments and cleanup branch; the reference count and low-memory callback were not exercised. Saturate or widen the accessor count and keep cleanup from unloading entries that still have outstanding opens. Source-only; see the [diskfont accessor-count recheck](AROS-graphics-desktop-coverage.md#gd6338-accessor-count-recheck).
 
 ## GD6339
 
