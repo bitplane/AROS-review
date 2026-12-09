@@ -22698,7 +22698,7 @@ Read all 318 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/en
 
 ## Graphics/Desktop finding added — 2026-12-09
 
-**[GD15677](AROS-graphics-desktop.md#gd15677)** — GF117 z-cull initialization divides by zero if the reported topology has no active TPCs and prerequisite allocations succeed. This is conditional; no supported device state with an empty TPC topology was established. Source-only.
+**[GD15677](AROS-graphics-desktop.md#gd15677)** — GF117 and GK110B z-cull initialization divide by zero if the reported topology has no active TPCs and prerequisite allocations succeed. This is conditional; no supported device state with an empty TPC topology was established. Source-only.
 
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GF117 context and topology callbacks)
 
@@ -22707,3 +22707,8 @@ Read all 242 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/en
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GF104 context tables)
 
 Read all 73 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxgf104.c`, traced its selected GF104 descriptor and inherited table references through shared context generation, and rechecked GD15676. No separate defect was established. Graphics/Desktop body coverage is now **585,774/589,956 lines (99.29%)** and **5,332/5,493 represented paths (97.07%)**. The additive three-area body measure is **3,144,732/3,233,240 (97.26%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gf104-context-tables-and-descriptor-pass-one-newly-represented-path-73-c-code-lines-no-new-gd-2026-12-09).
+
+
+## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GK110B context override)
+
+Read all 73 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxgk110b.c`, checked its SM-table override and selected GK110B descriptor, and confirmed GD15677 also applies to GK110B because its descriptor uses the shared GF117 z-cull initializer and its chipset row selects NV50 instance memory. No separate context-table defect was established. Graphics/Desktop body coverage is now **585,847/589,956 lines (99.30%)** and **5,333/5,493 represented paths (97.09%)**. The additive three-area body measure is **3,144,805/3,233,240 (97.26%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gk110b-context-override-and-shared-z-cull-path-pass-one-newly-represented-path-73-c-code-lines-gd15677-scope-expanded-2026-12-09).
