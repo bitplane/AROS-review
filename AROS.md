@@ -15142,7 +15142,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **EK513 — Exec bootstrap dereferences failed support-base or SMP lock-resource allocations:** see [details](AROS-exec-kernel.md#ek513).
 
-**EK422 — Supervisor-mode FindMem can race optional VMM memory-list publication on ExecSMP:** see [details](AROS-exec-kernel.md#ek422).
+**EK422 withdrawn:** the `AddMemList()`/`Enqueue()` publication trace did not establish an invalid concurrent `FindMem()` result. See the [withdrawal review](AROS-exec-kernel.md#ek422).
 
 **OD9921 — SANA-II Open reads the extended request tail before validating its length in 18 network-device Open hooks.** The paths include Etherlink III, NVIDIA, Atheros5000, Intel Pro/100, Broadcom4400, Prism2, Realtek8180, Rhine/VIA Rhine, E1000, EMAC, FEC, nForce, PCNet32, LPe32002, RTL8139, SiS900 and RTL816x. The selected AROSTCP request helper allocates `sizeof(*req)`, so the short-allocation trigger is limited to external or other clients that provide less than a full `IOSana2Req`. See [OD9921](AROS-other-drivers.md#od9921) and the [Open/caller trace](AROS-other-drivers-coverage.md#od9921-short-sana2-open-request-and-arostcp-caller-recheck). Source-only; no request was opened.
 
