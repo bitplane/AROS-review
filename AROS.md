@@ -22574,4 +22574,3 @@ Read the complete pinned `workbench/libs/gadtools/listviewclass.c` body (778 `cl
 
 **[EK11281](AROS-exec-kernel.md#ek11281)** — Native ARM and AArch64 startup accept `notlsf` but skip both TLSF and ordinary MemHeader construction, then pass the uninitialized header to the boot resident scanner. SiFive U has the same dormant source branch but no live route into `kernel_cstart()` in the pinned boot source. Conditional on boot arguments and target reachability; source-only.
 
-**[GD15670](AROS-graphics-desktop.md#gd15670)** — In outline mode, `Flood()` can scan in from the left bitmap edge when called with `x = -1`, potentially filling an edge-connected region. The code path is clear, but out-of-range seed behavior is not specified in the API docs; retained as a low-confidence candidate pending contract confirmation. No maintained caller uses this input. Source-only.
