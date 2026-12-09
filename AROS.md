@@ -22517,7 +22517,6 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[EK11268](AROS-exec-kernel.md#ek11268-rdb-partition-bad-checksum-no-progress)** — Parthenope's RDB partition walker retries a readable partition block with a bad checksum without advancing the linked-list address, hanging automatic hard-disk boot. Conditional on a bad-checksum RDB partition block; optional Sam440 Parthenope. Source-only.
 **[EK11269](AROS-exec-kernel.md#ek11269-parthenope-ide-disk-number-ignored)** — Parthenope ignores the IDE disk number in an explicit menu entry and opens the same-numbered partition on its one discovered disk. Conditional on a nonzero disk number in a Sam440 menu. Source-only.
 
-**[EK11271](AROS-exec-kernel.md#ek11271-ofs-data-size-exceeds-block-payload)** — Parthenope trusts OFS data-block lengths larger than the block payload and copies past its one-block buffer when loading a sufficiently large file. Conditional on corrupted or malformed OFS media; optional Sam440 Parthenope boot. Source-only.
 
 **[EK11272](AROS-exec-kernel.md#ek11272-parthenope-dos-block-reference-partition-bounds)** — Parthenope does not bound DOS root, hash, collision-chain, extension, or data-block references to the selected partition before issuing device reads. Conditional on malformed media; optional Sam440 Parthenope. Source-only.
 
