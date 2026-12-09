@@ -21627,7 +21627,7 @@ Graphics.library initialization finding consolidation (2026-11-27; no source-bod
 
 **[GD15484](AROS-graphics-desktop.md#gd15484-bthid-actwindow-layer-lifetime) — Bluetooth and USB HID window actions use unlocked screen/window pointers and can queue stale windows to Intuition.** Concurrent close can free the referenced screen/layer or active window before later reads; conditional on either optional HID class and an Activate Window, Window to Front, or Window to Back binding. The front/back workers dereference before checking resource membership. Source-only.
 
-**[GD15485](AROS-graphics-desktop.md#gd15485-menu-hit-test-layer-lifetime) — Intuition and Zune menu handlers read hit-tested layer pointers after unlocking.** A concurrent close can free the layer before `lay->Window` is read; conditional on active menu handling with the pointer outside menu windows. Source-only.
+**[GD15485](AROS-graphics-desktop.md#gd15485-menu-hit-test-layer-lifetime) — Intuition and Zune menu handling has unprotected layer and window lifetime gaps.** Concurrent close can free a hit-tested layer before `lay->Window` is read, or free an Intuition window still referenced by a queued menu-start message. Both cases depend on menu activity overlapping close. Source-only.
 
 **[GD15486](AROS-graphics-desktop.md#gd15486-mui-addclipregion-ignores-intersection-failure) — MUIMaster installs an unclipped nested region when intersection allocation fails.** Under region-memory pressure, nested groups using `WINDOW_REDRAW_WITHOUT_CLEAR` can draw outside an ancestor clip and overwrite neighboring content. Source-only.
 
