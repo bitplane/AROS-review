@@ -22920,3 +22920,7 @@ Re-read selected `nv35.c`, checked context-template writes against the `0x577c` 
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau NV40/NV44 GR lifecycle)
 
 Re-read selected `nv40.c` and traced NV40 and NV44 descriptor rows through the shared channel fini, tile and interrupt paths. Rechecked OD11194 and expanded OD11198 to NV44-family chipset rows using the same channel object without an init callback; no new finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv40-gr-suspend-context-interrupt-and-family-callback-reconciliation-od11194od11198-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau NV44 GR tile wrapper)
+
+Re-read selected `nv44.c`, mapped all tile-register branches to the NV44 descriptor's device rows, and rechecked its shared timeout and channel callbacks against OD11194/OD11198. No new finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv44-gr-tile-callback-and-chipset-dispatch-reconciliation-od11194od11198-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
