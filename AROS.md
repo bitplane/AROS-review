@@ -22880,3 +22880,7 @@ Re-read selected `mcp89.c` (already body-credited in Other Drivers) and confirme
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau NV04/NV05 GR legacy paths)
 
 Re-read selected `nv04.c` method, context-switch, interrupt and constructor paths. Reconciled the fixed-address class lookup with OD11196 and ignored idle-timeout result with OD11194; no new Graphics/Desktop finding or unique-source credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv04nv05-gr-legacy-method-dispatch-and-context-switch-reconciliation-od11194od11196-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau NV10/NV15/NV17 GR paths)
+
+Re-read the shared selected `nv10.c` context-array, LMA, pipe and idle paths. Reconciled the first-register seed omission with OD11197 and ignored idle timeouts with OD11194; no new Graphics/Desktop finding or unique-source credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv10nv15nv17-gr-context-arrays-and-shared-idle-reconciliation-od11194od11197-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
