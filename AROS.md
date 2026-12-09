@@ -22852,3 +22852,7 @@ Re-read selected `gp107.c` (already body-credited in Other Drivers), checked its
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau GP108 GR ACR reconciliation)
 
 Re-read selected `gp108.c` (already body-credited in Other Drivers), checked v2 ACR descriptor widths/callback pairing and GP108 firmware names, and traced shared GD15677/GD15678/GD15682/GD15683 paths through the reused GP107 descriptor. The no-firmware callback returns `-ENODEV`, excluding GD15676. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gp108-gr-acr-descriptor-and-reused-gp107-firmware-reconciliation-gd15676gd15677gd15678gd15682gd15683-rechecked-no-new-finding-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau GP10B GR reconciliation)
+
+Re-read selected `gp10b.c` (already body-credited in Other Drivers), checked its Tegra topology/context and paired GM20B/GP10B ACR descriptors, and traced shared GD15677/GD15678/GD15682/GD15683 paths. The no-firmware callback returns `-ENODEV`, excluding GD15676. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gp10b-gr-tegra-descriptor-and-shared-acrloader-reconciliation-gd15676gd15677gd15678gd15682gd15683-rechecked-no-new-finding-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated.
