@@ -22815,3 +22815,7 @@ Re-read selected `gk110b.c` (already body-credited in Other Drivers), checked it
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau GK208 GR cross-area reconciliation)
 
 Re-read selected `gk208.c` (already body-credited in Other Drivers), traced GK208/GK208B selection, table overrides, firmware fallback and shared z-cull/context initialization, and rechecked GD15676, GD15677, GD15682 and GD15683. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gk208-gr-descriptor-and-firmware-fallback-reconciliation-no-new-finding-or-loc-credit-gd15676gd15677gd15682gd15683-rechecked-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated from this pass.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau GK20A GR loader reconciliation)
+
+Re-read selected `gk20a.c` (already body-credited in Other Drivers), rechecked the firmware pack parser and context consumers against GD15678 and the shared context timeout against GD15682, and confirmed its shared zero-TPC z-cull path (GD15677). The required-firmware interface has no no-firmware fallback, so GD15676 does not apply to that route. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gk20a-firmware-pack-loader-and-mobile-gr-initialization-reconciliation-gd15677gd15678gd15682-rechecked-no-new-finding-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated.
