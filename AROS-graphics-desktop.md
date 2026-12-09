@@ -10148,9 +10148,13 @@ Diskfont registers `CleanMem()` as an Exec memory handler during library initial
 
 ## GD6339
 
-**Indexed summary:** Transparent Wanderer drag rendering reads an uninitialized height for classic icons.
+**Transparent Wanderer drag rendering can use an uninitialized height for classic icons.**
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2433`](AROS-graphics-desktop-coverage.md#L2433). Recheck the cited note and its scope before treating this candidate as confirmed.
+`DrawIconOnDragImage()` declares `ULONG height` without initialization, then asks `IconControlA()` to fill it through `ICONCTRLA_GetHeight` (`workbench/system/Wanderer/Classes/iconlist.c:6539-6552`). For a classic `DiskObject` with no native icon, `IconControlA()` leaves `nativeicon` and `image2` NULL; `GetARGBImageData2` writes NULL, but `GetHeight` stores a value only inside `if (nativeicon)` and otherwise leaves its output unchanged (`workbench/libs/icon/iconcontrol.c:56-66,479-485,570-581`). The caller's fallback only assigns `icon->do_Gadget.Height` when the indeterminate local happens to equal zero (`iconlist.c:6554-6558`).
+
+When transparent dragging is enabled, the NULL image2 selects the color-key path, which passes the same height to `FillPixelArray()` and `RastPortSetOpaque()` (`iconlist.c:6560-6573`). The helper calculates an allocation size from `width * height * sizeof(ULONG)`, then iterates over `width * height` pixels (`:171-180,190-217`); the target bitmap itself was allocated using the drag-image dimensions, not this uninitialized height (`:6666-6675`).
+
+**Trigger and consequence:** enable `MUIA_IconList_DragImageTransparent`, select a classic icon without a NativeIcon, and create its drag image. `IconControlA()` leaves `height` untouched and the zero-only fallback may preserve an arbitrary stack value. The rendering calls can therefore use a wrong region size; if the value is large, the alpha-conversion helper may request a wrapped/small buffer and then traverse beyond it, or fail its allocation and skip the conversion. **Affected configuration:** the Wanderer IconList transparent-drag option; the option defaults to FALSE in IconList construction (`iconlist.c:2362`) and is configurable through Wanderer preferences (`workbench/prefs/wanderer/wpeditor.c:428,596,812,2642`). **Confidence:** high that the classic-icon height output is unwritten and reaches the transparent fallback; the exact runtime consequence depends on the stack value and allocation result. Initialize dimensions from the DiskObject before querying optional native-icon attributes, and validate them against the drag bitmap. No drag image or stack state was exercised; source-only; see the [classic-icon drag-dimension recheck](AROS-graphics-desktop-coverage.md#gd6339-classic-icon-drag-dimension-recheck).
 
 ## GD6340
 
