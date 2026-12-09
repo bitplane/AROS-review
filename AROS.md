@@ -22573,6 +22573,8 @@ Read the complete pinned `workbench/libs/gadtools/listviewclass.c` body (778 `cl
 
 **[EK11281](AROS-exec-kernel.md#ek11281)** — Native ARM and AArch64 startup accept `notlsf` but skip both TLSF and ordinary MemHeader construction, then pass the uninitialized header to the boot resident scanner. Raspberry Pi boot loaders propagate `/chosen/bootargs` through `KRN_CmdLine`; SiFive U has the same dormant branch but no live route into `kernel_cstart()`. Conditional on boot arguments and target reachability; source-only.
 
+**[EK11282](AROS-exec-kernel.md#ek11282)** — ARM ExecSMP `PrepareContext()` replaces a task's inherited affinity mask without freeing it when `TASKTAG_AFFINITY` is supplied. The selected ARM processor resource has a task-creation caller; leak requires a finite parent affinity. Source-only.
+
 
 ## Other Drivers finding added — 2026-12-09
 
