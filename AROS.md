@@ -16288,7 +16288,7 @@ Vulkan-Hpp function wrapper interval `23101-23700` (GD10223/GD10264 rechecked; n
 **[EK10629](AROS-exec-kernel.md#ek10629) — m68k timer's WAITUNTIL path inverts the expired-time check and compares an absolute deadline with uptime ticks; future WaitX date/time requests can complete immediately.**
 
 
-**[EK10630](AROS-exec-kernel.md#ek10630) — m68k GetSysTime compares fractional microseconds against the previous seconds field, so its tweak can grow on every call, drift the clock, and make successful POSIX time calls return out-of-range subsecond fields.**
+**[EK10630](AROS-exec-kernel.md#ek10630) — m68k GetSysTime compares fractional microseconds against the previous seconds field, so its tweak can grow on every call, drift the clock, return out-of-range POSIX subsecond fields, and make WaitX reject a near-future date/time target.**
 
 **[EK10631](AROS-exec-kernel.md#ek10631) — m68k VBlank delays wrap when converted to a 32-bit frame count.** Normalized delays above about 2.3 years at 60 Hz or 2.7 years at 50 Hz become short delays after unsigned overflow; no maximum is enforced. Conditional long-duration timer bug; source-only.
 
