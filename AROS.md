@@ -22554,3 +22554,6 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 
 **[GD15667](AROS-graphics-desktop.md#gd15667-gadtools-menu-sizing-can-underallocate-partial-menus-after-a-bar-label)** — In the active GadTools menu builder, sizing uses the first NewMenu entry for every item. A partial menu beginning with an `NM_BARLABEL` can undercount later text-item storage, so construction writes beyond the requested allocation. Conditional external partial-menu sequence; optional GadTools. Source-only; see the [full-body sizing pass](AROS-graphics-desktop-coverage.md#gadtools-createmenusa-full-body-sizing-and-partial-menu-pass-gd15667-added-2026-12-09).
+
+
+**[GD15668](AROS-graphics-desktop.md#gd15668-failed-validation-leaks-the-active-gadtools-menu-block)** — With `GTMN_FullMenu` enabled, an invalid menu sequence can be rejected after the contiguous menu block is allocated but before a cleanup head exists; `FreeMenus(NULL)` leaves that block allocated. Repeated caller errors can retain memory. Conditional on malformed input and successful allocation; optional GadTools. Source-only.
