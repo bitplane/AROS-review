@@ -22912,3 +22912,7 @@ Re-read selected `nv30.c`, checked its fixed context-template writes against the
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau NV34 GR init and channel template)
 
 Re-read selected `nv34.c`, checked its context writes against the `0x46dc` instance allocation, and confirmed NV34 selects `nv30_gr_init()` with its chipset-specific RDI setup. The inherited bounded waits remain within OD11194; no separate finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv34-gr-channel-template-and-nv34-specific-init-selection-od11194-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau NV35/NV36 GR channel template)
+
+Re-read selected `nv35.c`, checked context-template writes against the `0x577c` allocation, and confirmed both NV35 and NV36 use this descriptor. Shared NV20 idle-timeout paths remain within OD11194; no new finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv35-gr-channel-template-and-nv35nv36-selector-reconciliation-od11194-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
