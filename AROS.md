@@ -22534,4 +22534,4 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 ## Exec/Kernel finding added — 2026-12-09
 
-**[EK11278](AROS-exec-kernel.md#ek11278)** — x86-64 PC TLSF conversion can omit earlier usable memory chunks, or drop a whole MemHeader when none is large enough to host TLSF control data. The omitted RAM is then unavailable to Exec allocations. Conditional on the firmware memory map and reserved-range layout; default TLSF only (`notlsf` is excluded). Source-only; see the [chunk-preservation caller pass](AROS-exec-kernel-coverage.md#ek11278-pc-tlsf-conversion-chunk-preservation-caller-pass).
+**[EK11278](AROS-exec-kernel.md#ek11278)** — i386 and x86-64 PC TLSF conversion can omit earlier usable memory chunks, or drop a whole MemHeader when none is large enough to host TLSF control data. The omitted RAM is then unavailable to Exec allocations. Conditional on the firmware memory map and reserved-range layout; default TLSF only (`notlsf` is excluded). Source-only; see the [chunk-preservation caller pass](AROS-exec-kernel-coverage.md#ek11278-pc-tlsf-conversion-chunk-preservation-caller-pass).
