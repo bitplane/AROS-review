@@ -22520,3 +22520,5 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[EK11271](AROS-exec-kernel.md#ek11271-ofs-data-size-exceeds-block-payload)** — Parthenope trusts OFS data-block lengths larger than the block payload and copies past its one-block buffer when loading a sufficiently large file. Conditional on corrupted or malformed OFS media; optional Sam440 Parthenope boot. Source-only.
 
 **[EK11272](AROS-exec-kernel.md#ek11272-parthenope-dos-rootblock-outside-partition)** — Parthenope accepts a DOS boot block whose rootblock lies beyond the selected RDB partition and reads that device block during filesystem probing. Conditional on malformed media; optional Sam440 Parthenope. Source-only.
+
+**[EK11273](AROS-exec-kernel.md#ek11273-parthenope-dos-hash-chain-cycle)** — Parthenope DOS lookup can loop indefinitely on a cyclic `next_same_hash` chain with no matching name. Conditional on malformed filesystem metadata; optional Sam440 Parthenope boot. Source-only.
