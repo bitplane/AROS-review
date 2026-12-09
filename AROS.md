@@ -17643,6 +17643,7 @@ Vulkan-Hpp RAII video-format query error-path follow-up (GD10223 expanded; targe
 **[OD9851](AROS-other-drivers.md#od9851) — PCI ATA registers its IRQ before `HIDD_ATABus_Start()` installs the callback; a qualifying interrupt in that startup interval calls through the initially NULL function pointer. Selected i386-PC, x86-64-PC and Sam440 module targets; source timing is conditional. Source-only.**
 
 **[OD1586](AROS-other-drivers.md#od1586) — Poseidon omits the SuperSpeed interrupt `bInterval` upper clamp; malformed values 17–31 narrow to zero, which xHCI maps to its one-microframe interval, and larger values can reach undefined shift behavior on 32-bit-int targets. Conditional on an out-of-spec descriptor and Poseidon/xHCI; practical device behavior is unverified. Source-only.**
+**[OD11947](AROS-other-drivers.md#od11947) — Poseidon can pass a NULL interface name or ID string to `strcmp()` in its exported interface-search API after parser string-allocation failure. No maintained in-tree caller uses those string filters; conditional on an external client. Source-only.**
 
 ## Graphics/Desktop findings added to the master index (2026-11-06)
 
