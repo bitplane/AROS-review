@@ -10156,17 +10156,9 @@ When transparent dragging is enabled, the NULL image2 selects the color-key path
 
 **Trigger and consequence:** enable `MUIA_IconList_DragImageTransparent`, select a classic icon without a NativeIcon, and create its drag image. `IconControlA()` leaves `height` untouched and the zero-only fallback may preserve an arbitrary stack value. The rendering calls can therefore use a wrong region size; if the value is large, the alpha-conversion helper may request a wrapped/small buffer and then traverse beyond it, or fail its allocation and skip the conversion. **Affected configuration:** the Wanderer IconList transparent-drag option; the option defaults to FALSE in IconList construction (`iconlist.c:2362`) and is configurable through Wanderer preferences (`workbench/prefs/wanderer/wpeditor.c:428,596,812,2642`). **Confidence:** high that the classic-icon height output is unwritten and reaches the transparent fallback; the exact runtime consequence depends on the stack value and allocation result. Initialize dimensions from the DiskObject before querying optional native-icon attributes, and validate them against the drag bitmap. No drag image or stack state was exercised; source-only; see the [classic-icon drag-dimension recheck](AROS-graphics-desktop-coverage.md#gd6339-classic-icon-drag-dimension-recheck).
 
-## GD6340
+## GD6340 and GD6341 — withdrawn as duplicate IDs
 
-**Indexed summary:** ScreenMode Preferences accepts incomplete or failed SCRM reads as successful imports.
-
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2441`](AROS-graphics-desktop-coverage.md#L2441), [`AROS-graphics-desktop-coverage.md:L2449`](AROS-graphics-desktop-coverage.md#L2449), [`AROS-graphics-desktop-coverage.md:L2684`](AROS-graphics-desktop-coverage.md#L2684), [`AROS-graphics-desktop-coverage.md:L2687`](AROS-graphics-desktop-coverage.md#L2687). Recheck the cited note and its scope before treating this candidate as confirmed.
-
-## GD6341
-
-**Indexed summary:** ScreenMode Preferences reports export success after chunk writes fail.
-
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2441`](AROS-graphics-desktop-coverage.md#L2441), [`AROS-graphics-desktop-coverage.md:L2449`](AROS-graphics-desktop-coverage.md#L2449), [`AROS-graphics-desktop-coverage.md:L2681`](AROS-graphics-desktop-coverage.md#L2681). Recheck the cited note and its scope before treating this candidate as confirmed.
+The ScreenMode Preferences import candidate is already fully represented by [GD14615](AROS-graphics-desktop.md#gd14615), which records the failed-open, short-read and truncated-read cases and their callers. The export candidate is already represented by [GD14616](AROS-graphics-desktop.md#gd14616), which traces ignored chunk-write and finalization results through the GUI and CLI callers. These older entries are removed from the active finding list to avoid double-counting; the underlying candidates remain active under GD14615 and GD14616. The coverage ledger retains the earlier recheck history. Source-only.
 
 <a id="gd6342"></a>
 
