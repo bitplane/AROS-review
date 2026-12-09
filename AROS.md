@@ -22896,3 +22896,7 @@ Re-read selected `nv17.c`, checked its NV17-specific class table and NV10 callba
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau NV20 GR lifecycle)
 
 Re-read selected `nv20.c` channel allocation/fini, tile, interrupt, VRAM initialization and cleanup paths. Reconciled ignored idle-poll results in channel fini and tile programming with OD11194; no new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv20-gr-channel-lifecycle-tile-programming-and-shared-idle-reconciliation-od11194-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau NV25 GR channel template)
+
+Re-read selected `nv25.c`, checked the specialized context writes against its allocation, and traced inherited NV20 idle callbacks to OD11194. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv25-gr-channel-template-and-shared-callback-reconciliation-od11194-rechecked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
