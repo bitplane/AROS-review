@@ -22527,3 +22527,7 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[EK11276](AROS-exec-kernel.md#ek11276)** — stdc `clock()` returns `DateStamp()` elapsed wall time rather than processor time, so standard CPU-time measurements include idle and blocked time. Conditional on clients relying on the C/POSIX contract; source-only.
 **[EK11277](AROS-exec-kernel.md#ek11277)** — POSIXC `popen()` returns NULL without setting `errno` when asynchronous `SystemTagList()` startup fails, leaving the caller's previous error value in place. Source-only.
 **[OD11930](AROS-other-drivers.md#od11930)** — i8042 mouse initialization drains or polls the shared controller output buffer without distinguishing keyboard bytes, so a pending scan may be lost or misread as a mouse reset response. Conditional on keyboard data being queued during initialization; IRQ routing matters under ExecSMP. Source-only.
+
+## Graphics/Desktop finding added — 2026-12-09
+
+**[GD15661](AROS-graphics-desktop.md#gd15661)** — Wanderer's IconList allocates 16 bytes for a returned 24-byte drag-image structure. With the default x86-64 PC TLSF allocator, an exact-size split leaves only 16 bytes after the AllocVec header; writing the flags field overruns into the next TLSF block header by four bytes. Conditional on building the IconList module and the TLSF split path. The `notlsf` boot option and 32-bit layout are excluded. Source-only; see the [allocator-path recheck](AROS-graphics-desktop-coverage.md#gd15661-selected-managed-allocator-path-recheck).
