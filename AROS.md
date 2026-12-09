@@ -22928,3 +22928,7 @@ Re-read selected `nv44.c`, mapped all tile-register branches to the NV44 descrip
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau NV50 GR trap and context path)
 
 Re-read selected `nv50.c`, checked trap TP/MP iteration and channel lookup/ref release, and confirmed its context generator uses a separate WAIT path from OD10261’s GF100 callbacks. No new finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv50-gr-trap-channel-bind-and-context-program-reconciliation-od10261-applicability-checked-no-new-gd-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau TU102 GR callbacks and topology)
+
+Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and shared context callbacks, and rechecked TU102's existing GD15677/GD15684 topology scope plus GD15678/GD15682/GD15683 shared paths. No new finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-tu102-gr-callback-firmware-and-topology-reconciliation-gd15677gd15678gd15682gd15683-rechecked-gd15684-applicability-checked-no-new-gd-or-unique-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
