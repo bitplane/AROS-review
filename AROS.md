@@ -15789,7 +15789,7 @@ Coverage-link repair: GD10288's coverage link now resolves to the explicit `setr
 
 **[OD3024](AROS-other-drivers.md#od3024) — E1000 ignores selected NVM MAC-read errors and can publish a zero station address.** Conditional on NVM read failure in supported 82540/82542 families. Source-only.
 
-**[OD3025](AROS-other-drivers.md#od3025) — E1000 82541 PHY initialization uses unchecked MDIO results, including an uninitialized saved register value.** Conditional on an enabled PHY script and MDIO error. Source-only.
+**[OD3025](AROS-other-drivers.md#od3025) — E1000 82541 PHY initialization ignores MDIO write failures and can use uninitialized saved or fuse-register values.** Conditional on an enabled PHY script and MDIO error. Source-only.
 
 **[OD3026](AROS-other-drivers.md#od3026) — E1000 management host-interface writer underflows a short unaligned payload length.** Direct helper caller required; no maintained caller was found. Source-only.
 
