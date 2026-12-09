@@ -22932,3 +22932,7 @@ Re-read selected `nv50.c`, checked trap TP/MP iteration and channel lookup/ref r
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau TU102 GR callbacks and topology)
 
 Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and shared context callbacks, and rechecked TU102's existing GD15677/GD15684 topology scope plus GD15678/GD15682/GD15683 shared paths. No new finding or unique source-line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-tu102-gr-callback-firmware-and-topology-reconciliation-gd15677gd15678gd15682gd15683-rechecked-gd15684-applicability-checked-no-new-gd-or-unique-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled.
+
+## Other Drivers finding added — 2026-12-09
+
+**[OD11934](AROS-other-drivers.md#od11934)** — On Nouveau FIFO generations using the legacy RAMFC clear callback, failure to allocate a standalone channel's implicit group leaves `chan->cgrp` NULL. Constructor unwind still calls that callback, which dereferences the group and faults during error cleanup. Conditional on channel-group allocation or ID failure; source-only. See the [caller trace](AROS-other-drivers-coverage.md#nouveau-fifo-implicit-group-failure-cleanup-od11934-added-no-body-or-loc-credit-2026-12-09).
