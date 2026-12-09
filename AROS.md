@@ -22551,3 +22551,6 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 
 **[GD15666](AROS-graphics-desktop.md#gd15666-gadtools-can-turn-a-short-positive-listview-height-negative)** — GadTools subtracts a fixed/font-based correction from ListView height without checking the result; a short positive dimension becomes negative and reaches rendering/item-fit calculations. Conditional on a caller supplying a short ListView; optional GadTools, no default-image reachability established. Source-only; see the [full-body dispatch and dimension pass](AROS-graphics-desktop-coverage.md#gadtools-creategadgeta-full-body-dispatch-and-dimension-pass-gd15666-added-2026-12-09).
+
+
+**[GD15667](AROS-graphics-desktop.md#gd15667-gadtools-menu-sizing-can-underallocate-partial-menus-after-a-bar-label)** — In the active GadTools menu builder, sizing uses the first NewMenu entry for every item. A partial menu beginning with an `NM_BARLABEL` can undercount later text-item storage, so construction writes beyond the requested allocation. Conditional external partial-menu sequence; optional GadTools. Source-only; see the [full-body sizing pass](AROS-graphics-desktop-coverage.md#gadtools-createmenusa-full-body-sizing-and-partial-menu-pass-gd15667-added-2026-12-09).
