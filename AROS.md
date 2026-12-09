@@ -22868,3 +22868,7 @@ Re-read selected `gp10b.c` (already body-credited in Other Drivers), checked its
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau GV100 GR topology scoring)
 
 Re-read selected `gv100.c` (already body-credited in Other Drivers), rechecked OD11191 and the shared GD15677/GD15678/GD15682/GD15683 paths, and added GD15684 for the distinct per-GPC zero-TPC denominator. Hardware reachability remains unestablished. No unique-source coverage credit. See [GD15684](AROS-graphics-desktop.md#gd15684) and the [GV100 ledger entry](AROS-graphics-desktop-coverage.md#nouveau-gv100-gr-trap-scg-topology-scoring-and-firmware-reconciliation-gd15676gd15677gd15678gd15682gd15683-rechecked-gd15684-added-no-unique-loc-credit-2026-12-09). The Graphics/Desktop line denominator remains unreconciled.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau MCP79 GR wrapper reconciliation)
+
+Re-read selected `mcp79.c` (already body-credited in Other Drivers), checked its terminated class table and NV50 constructor delegation, and confirmed it does not install the G84-family TLB-flush callback. GD15679/GD15680 therefore do not apply to this path. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-mcp79-gr-class-wrapper-and-selected-nv50-callback-reconciliation-no-new-finding-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated.
