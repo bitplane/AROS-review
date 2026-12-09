@@ -20326,7 +20326,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD6335](AROS-graphics-desktop.md#gd6335) — VMM usage-query clients can wait forever after result-list allocation failure.** Source-only; see the detailed finding and coverage ledger.
 **[GD6337](AROS-graphics-desktop.md#gd6337) — WAV GSM610 wrapper and selected GSM link library disagree on WAV49 frame packing.** Source-only; see the detailed finding and coverage ledger.
 **[GD6338](AROS-graphics-desktop.md#gd6338) — Diskfont cleanup can unload a still-open font after its accessor count wraps.** Source-only; see the detailed finding and coverage ledger.
-**[GD6339](AROS-graphics-desktop.md#gd6339) — Transparent Wanderer drag rendering reads an uninitialized height for classic icons.** Source-only; see the detailed finding and coverage ledger.
+**[GD6339](AROS-graphics-desktop.md#gd6339) — Transparent Wanderer drag rendering can use an uninitialized classic-icon height.** Source-only; see the detailed finding and coverage ledger.
 **[GD6340](AROS-graphics-desktop.md#gd6340) — ScreenMode Preferences accepts incomplete or failed SCRM reads as successful imports.** Source-only; see the detailed finding and coverage ledger.
 **[GD6341](AROS-graphics-desktop.md#gd6341) — ScreenMode Preferences reports export success after chunk writes fail.** Source-only; see the detailed finding and coverage ledger.
 **[GD6347](AROS-graphics-desktop.md#gd6347) — Serial Preferences' “1.5” stop-bit choice is applied as two stop bits.** Source-only; see the detailed finding and coverage ledger.
