@@ -22626,6 +22626,9 @@ Traced the kernel resource `writeincludes` path through GenModule’s proto, cli
 ## Graphics/Desktop finding added — 2026-12-09
 
 **[GD15672](AROS-graphics-desktop.md#gd15672)** — `DrawGList()` builds a linked clear path for visited sprites, and the clear helper recursively follows it. A sufficiently long Bob list can exhaust the caller's task stack during a repeated draw. This is conditional on client-created list length and target stack size; no maintained large-list caller was found. Source-only.
+**[GD15675](AROS-graphics-desktop.md#gd15675)** — A malformed Gk104 VBIOS training record can decode a remap index above the 512-entry table and make RAM initialization read beyond it. No valid-firmware occurrence was established; source-only.
+**[GD15674](AROS-graphics-desktop.md#gd15674)** — A selected M0209 training record with a zero modulo divides by zero while Nouveau decodes Gk104 memory-training data. Requires malformed/corrupted VBIOS; source-only.
+**[GD15673](AROS-graphics-desktop.md#gd15673)** — If Gk104 VRAM-manager construction fails before its RAM configuration list is initialized, failed-device teardown still calls a destructor that walks that zeroed, uninitialized list. Allocation/manager-failure conditional; source-only.
 
 ## Other Drivers coverage update — 2026-12-09 (PC HPET initialization)
 
@@ -22647,3 +22650,8 @@ Re-read pinned `DrawGList()` and traced its selected animation callers, flag tra
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau NV50 context generator)
 
 Read all 2,948 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxnv50.c`, checked its explicit Nouveau source-list selection, and traced context-program initialization and per-channel context filling. Reviewed the fixed ctxprog capacity and bounded unit/chipset loops; no new finding was established. Graphics/Desktop body coverage is now **577,785/589,956 lines (97.94%)** and **5,319/5,493 represented paths (96.83%)**. The additive three-area body measure is **3,136,743/3,233,240 (97.02%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-nv50-context-generator-full-body-and-caller-pass-one-newly-represented-path-2948-c-code-lines-no-new-gd-2026-12-09).
+
+
+## Graphics/Desktop coverage update — 2026-12-09 (Nouveau Gk104 RAM and BIOS training)
+
+Read all 1,383 C code lines in pinned `nvkm/subdev/fb/ramgk104.c` and 104 in `nvkm/subdev/bios/M0209.c`, traced the selected Gk104 RAM initialization/destruction paths, and reviewed M0209 training-table decoding. Added GD15673-GD15675 for conditional constructor-failure teardown and malformed-firmware parsing cases; the latter's valid-firmware reachability remains unestablished. Graphics/Desktop body coverage is now **579,272/589,956 lines (98.19%)** and **5,321/5,493 represented paths (96.87%)**. The additive three-area body measure is **3,138,230/3,233,240 (97.06%)**; shared paths may be counted more than once. Nouveau is reachable in supported target graphs subject to Mesa/CPU/toolchain gates; no build or hardware behavior was verified. These ledger ratios do not establish whole-subsystem closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gk104-ram-and-m0209-bios-training-full-bodycaller-pass-two-newly-represented-paths-1487-c-code-lines-gd15673-gd15675-added-2026-12-09).
