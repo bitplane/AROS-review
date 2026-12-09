@@ -11488,6 +11488,8 @@ EK8780 disposition (2026-10-30): withdrew the OOP_GetMethod out-of-range-offset 
 
 **[EK8885](AROS-exec-kernel.md#ek8885) — Raspberry Pi ARM32 ET_EXEC relocation can use legal `SHN_ABS` as a section-array index:** affected relocation arms can index `sh[]` and `deltas[]` out of bounds. Whether selected stripped images retain such relocations is unknown. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
+**[EK11283](AROS-exec-kernel.md#ek11283) — Raspberry Pi ARM32 boot ignores a failed relocation after copying ELF sections:** the loader returns failure for unresolved symbols or unsupported relocation types, but the boot caller continues and the kernel scans the reserved range for residents. The generated relocation mix and concrete Resident impact remain unverified. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
+
 **[EK8782](AROS-exec-kernel.md#ek8782) — Failed `log.resource` initialization can leave its embedded low-memory handler linked after the resource base is freed. A later low-memory allocation retry may traverse the freed record; conditional on task-startup failure and later allocation pressure. Source-only. See the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
 **[EK8763](AROS-exec-kernel.md#ek8763) — `logInitialise()` dereferences the provider handle after an unchecked pool allocation; conditional on allocation failure. Source-only. See the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
