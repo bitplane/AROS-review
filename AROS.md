@@ -22562,7 +22562,7 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[GD15669](AROS-graphics-desktop.md#gd15669-vc4-rcl-drops-a-full-256-tile-span-when-the-inclusive-count-narrows-to-zero)** — VC4 narrows a 256-tile inclusive extent to an 8-bit zero in RCL construction, skipping tile loads, bin-list branches and stores while accepting the submission. Optional Raspberry Pi VC4 Gallium; practical reachability depends on the external Mesa producer accepting the maximum extent. Source-only.
 **[EK11279](AROS-exec-kernel.md#ek11279)** — On i386 PC warm restart, `mmap_FindRegion()` returns NULL at a preceding high-address map entry instead of continuing to the low RAM range containing the persisted `SysBase`. Startup then clears the valid pointer and Exec drops the previous reset-proof and Kickstart pointers. Conditional on map entry ordering; source-only.
 
-**[EK11280](AROS-exec-kernel.md#ek11280)** — PC memory-map construction checks that a RAM fragment can hold a `MemHeader`, then calls a constructor that also writes a first `MemChunk`. A fragment shorter than the rounded header plus chunk record can therefore be written past its described end. Conditional on Multiboot map geometry; source-only.
+**[EK11280](AROS-exec-kernel.md#ek11280)** — PC memory-map construction checks only `sizeof(MemHeader)` before creating a header in its first usable RAM fragment; the constructor also writes a first `MemChunk`. If that fragment is shorter than the rounded header plus chunk record, those writes cross its end. Conditional on Multiboot map geometry; source-only.
 
 ## Other Drivers finding added — 2026-12-09
 
