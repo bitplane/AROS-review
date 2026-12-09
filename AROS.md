@@ -22717,6 +22717,8 @@ Read all 73 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/eng
 ## Graphics/Desktop finding added — 2026-12-09
 
 **[GD15678](AROS-graphics-desktop.md#gd15678)** — GK20A and GM20B reject a method netlist with exactly 16 class runs, then suppress the parser error and silently omit those initialization commands. Conditional on that firmware content or a software-netlist allocation failure; no firmware blob was inspected. Source-only.
+**[GD15679](AROS-graphics-desktop.md#gd15679)** — G84/GT200/GT215/MCP89 TLB flush can return success after its completion wait times out; VMM then skips fallback invalidation and proceeds to DMA-unmap the page. Conditional hardware timeout; source-only.
+**[GD15680](AROS-graphics-desktop.md#gd15680)** — G84-family TLB flush holds an irq-saving spinlock across two polling waits of up to two seconds each, potentially deferring local interrupts for close to four seconds. Conditional on a prolonged GR/TLB wait; source-only.
 
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GK20A context and software-firmware parser)
 
@@ -22764,3 +22766,8 @@ Read all 173 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/en
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau TU102 context descriptor and buffers)
 
 Read all 65 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxtu102.c`, traced its selected descriptor, software bundle-init pack and unknown-buffer allocation/fill path, and rechecked GD15677's TU102 z-cull divide. The later GV100 ROP modulo shares that topology and is preempted; no separate reachable candidate was established. Graphics/Desktop body coverage is now **587,114/589,956 lines (99.52%)** and **5,343/5,493 represented paths (97.27%)**. The additive three-area body measure is **3,146,072/3,233,240 (97.30%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-tu102-context-descriptor-bundle-and-unknown-buffer-pass-one-newly-represented-path-65-c-code-lines-gd15677-rechecked-no-new-gd-2026-12-09).
+
+
+## Graphics/Desktop coverage update — 2026-12-09 (Nouveau G84-family GR TLB flush)
+
+Read all 153 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/g84.c`, traced G84/GT200/GT215/MCP89 device selection and the NV50 VMM/PFN-unmap callers, and added GD15679 for false-success after a TLB completion timeout plus GD15680 for the interrupts-off spinlock interval. Graphics/Desktop body coverage is now **587,267/589,956 lines (99.54%)** and **5,344/5,493 represented paths (97.29%)**. The additive three-area body measure is **3,146,225/3,233,240 (97.31%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-g84-family-gr-tlb-flush-and-vmm-caller-pass-one-newly-represented-path-153-c-code-lines-gd15679gd15680-added-2026-12-09).
