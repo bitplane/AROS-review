@@ -20328,7 +20328,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD6338](AROS-graphics-desktop.md#gd6338) — Diskfont cleanup can unload a still-open font after its accessor count wraps.** Source-only; see the detailed finding and coverage ledger.
 **[GD6339](AROS-graphics-desktop.md#gd6339) — Transparent Wanderer drag rendering can use an uninitialized classic-icon height.** Source-only; see the detailed finding and coverage ledger.
 **[GD6347](AROS-graphics-desktop.md#gd6347) — PC Serial HIDD maps 1.5 and 2 stop-bit preferences to the wrong UART settings.** Source-only; see the detailed finding and coverage ledger.
-**[GD6348](AROS-graphics-desktop.md#gd6348) — Boot Preferences crashes importing a GRUB entry truncated before its closing brace.** Source-only; see the detailed finding and coverage ledger.
+**[GD6348](AROS-graphics-desktop.md#gd6348) — Boot Preferences dereferences a NULL line at EOF before a GRUB closing brace.** Source-only; see the detailed finding and coverage ledger.
 **[GD6349](AROS-graphics-desktop.md#gd6349) — Boot Preferences continues saving when either GRUB file open fails.** Source-only; see the detailed finding and coverage ledger.
 **[GD6350](AROS-graphics-desktop.md#gd6350) — Boot Preferences can delete its active GRUB configuration before a failed replacement rename.** Source-only; see the detailed finding and coverage ledger.
 **[GD9404](AROS-graphics-desktop.md#gd9404) — SAGA can ignore its boot-time Shift override on m68k CPU variants.** Source-only; see the detailed finding and coverage ledger.
