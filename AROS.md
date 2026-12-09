@@ -20315,7 +20315,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD6320](AROS-graphics-desktop.md#gd6320) — Intuition signed queue fields reject high message-queue limits.** Source-only; see the detailed finding and coverage ledger.
 **[GD6322](AROS-graphics-desktop.md#gd6322) — VMM partition paging cleanup calls `CloseDevice()` with a NULL request after setup allocation failure.** Source-only; see the detailed finding and coverage ledger.
 **[GD6323](AROS-graphics-desktop.md#gd6323) — VMM timer cleanup waits forever after timer-request allocation failure, blocking statistics startup.** Source-only; see the detailed finding and coverage ledger.
-**[GD6325](AROS-graphics-desktop.md#gd6325) — VMM debug memory-list checker writes past its fixed free-chunk snapshot.** Source-only; see the detailed finding and coverage ledger.
+**[GD6325](AROS-graphics-desktop.md#gd6325) — VMM debug consistency checker writes beyond its per-buffer free-chunk snapshot.** Source-only; see the detailed finding and coverage ledger.
 **[GD6326](AROS-graphics-desktop.md#gd6326) — VMM error-reporting failure can leave virtual-memory allocation disabled.** Source-only; see the detailed finding and coverage ledger.
 **[GD6327](AROS-graphics-desktop.md#gd6327) — VMM statistics dereferences a failed default public-screen lock.** Source-only; see the detailed finding and coverage ledger.
 **[GD6328](AROS-graphics-desktop.md#gd6328) — VMM statistics leaks its public-screen visitor lock when window creation fails.** Source-only; see the detailed finding and coverage ledger.
