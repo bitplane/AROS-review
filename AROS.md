@@ -22811,3 +22811,7 @@ Re-read selected `gk110.c` (already body-credited in Other Drivers), traced GK11
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau GK110B GR cross-area reconciliation)
 
 Re-read selected `gk110b.c` (already body-credited in Other Drivers), checked its generation-specific L1C/SM overrides and selected device/context descriptors, and rechecked GD15676, GD15677, GD15682 and GD15683 through shared callbacks. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gk110b-gr-override-and-shared-path-reconciliation-no-new-finding-or-loc-credit-gd15676gd15677gd15682gd15683-rechecked-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated from this pass.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau GK208 GR cross-area reconciliation)
+
+Re-read selected `gk208.c` (already body-credited in Other Drivers), traced GK208/GK208B selection, table overrides, firmware fallback and shared z-cull/context initialization, and rechecked GD15676, GD15677, GD15682 and GD15683. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gk208-gr-descriptor-and-firmware-fallback-reconciliation-no-new-finding-or-loc-credit-gd15676gd15677gd15682gd15683-rechecked-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated from this pass.
