@@ -30504,3 +30504,7 @@ The captured `gr->data` is the shared golden image copied into each later channe
 ## GD15676 related-source reconciliation — GM107 context tables (no separate finding)
 
 Read the complete pinned `ctxgm107.c` source and traced its selected GM107 context descriptor through the shared GF100 generator. The table packs, callback fields, PPC topology indices, attribute offsets and inherited GK104 alpha/beta helper did not establish a separate defect. The non-firmware FECS bind timeout remains covered by [GD15676](#gd15676); this pass adds no new finding. See the [GM107 context coverage record](AROS-graphics-desktop-coverage.md#nouveau-gm107-context-tables-and-generator-full-bodycaller-pass-one-newly-represented-path-923-c-code-lines-no-new-gd-2026-12-09). No GPU operation or build was exercised; source-only.
+
+## GD15676 related-source reconciliation — GK104 context tables (no separate finding)
+
+Read the complete pinned `ctxgk104.c` body and traced its GK104 descriptor, generated PPC topology masks, and shared GF100/GF117 helpers. No distinct defect was established; the shared non-firmware FECS timeout remains GD15676. See the [GK104 context coverage record](AROS-graphics-desktop-coverage.md#nouveau-gk104-context-tables-and-topology-derived-generators-full-bodycaller-pass-one-newly-represented-path-919-c-code-lines-no-new-gd-2026-12-09). No GPU operation or build was exercised; source-only.
