@@ -10238,9 +10238,11 @@ The Serial Preferences cycle labels its entries `1`, `1.5`, `2` at indexes 0, 1,
 
 ## GD6349
 
-**Indexed summary:** Boot Preferences continues saving when either GRUB file open fails.
+**Boot Preferences can replace a GRUB configuration with an empty temporary file after its source open fails.**
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2519`](AROS-graphics-desktop-coverage.md#L2519), [`AROS-graphics-desktop-coverage.md:L2524`](AROS-graphics-desktop-coverage.md#L2524). Recheck the cited note and its scope before treating this candidate as confirmed.
+The save method opens the current GRUB file and its temporary output, but reports failure only when both opens return `BNULL` (`workbench/prefs/boot/booteditor.c:651-669`). If `old_file` is `BNULL` while `new_file` is valid, the loop calls `FGets(old_file, ...)`; the selected `vbuf_fetch()` returns an error for a NULL handle, `FGetC()` converts that to EOF, and `FGets()` returns NULL (`rom/dos/fread.c:128-143`; `rom/dos/fgetc.c:58-66`; `rom/dos/fgets.c:55-75`). The loop exits with `success` still TRUE. `Close(new_file)` can then succeed on the untouched empty output; the method proceeds to `DeleteFile(grub_config_path)` and, if that succeeds, renames the empty temporary file over the config (`booteditor.c:718-734`).
+
+**Trigger and consequence:** the source open fails while the existing config remains deletable, the temporary file opens and closes successfully, and `DeleteFile()` plus `Rename()` succeed. The source-open failure is ignored because the condition requires both opens to fail; the empty temp file then replaces the existing GRUB config. The separate case where `new_file` alone fails is caught when `FPuts(BNULL, ...)` returns an error and does not reach the delete/rename path. **Affected configuration:** explicitly buildable Boot Preferences for PC i386 and PC x86_64 (`workbench/prefs/boot/mmakefile.src:9-18`); the component is optional from the general Preferences aggregate. **Confidence:** high for the source-handle EOF and success/delete/rename control flow; the required later filesystem operations were not induced. Require both handles to be valid before entering the copy loop, and preserve the old file whenever reading or writing fails. Source-only; see the [Boot Preferences source-open failure recheck](AROS-graphics-desktop-coverage.md#gd6349-source-open-failure-recheck).
 
 ## GD6350
 
