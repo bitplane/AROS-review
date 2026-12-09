@@ -11492,9 +11492,6 @@ EK8780 disposition (2026-10-30): withdrew the OOP_GetMethod out-of-range-offset 
 
 **[EK11284](AROS-exec-kernel.md#ek11284) — Raspberry Pi ARM32 ELF sizing can wrap a large NOBITS extent to zero:** the load pass still clears the full declared section size beyond the reserved region. Conditional on an external ELF with overflowing 32-bit size/alignment arithmetic. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
-**[EK11285](AROS-exec-kernel.md#ek11285) — `AvailFonts()` writes a two-byte header even when the caller's non-NULL buffer is zero or one byte:** the documented shortage path still writes beyond that declared extent. No maintained in-tree caller uses a sub-header buffer; conditional on other or future callers. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
-
-**[EK11286](AROS-exec-kernel.md#ek11286) — `AvailFonts()` dereferences its internal buffer-state allocation without checking for failure:** conditional on the small `BufferInfo` allocation failing. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
 **[EK8782](AROS-exec-kernel.md#ek8782) — Failed `log.resource` initialization can leave its embedded low-memory handler linked after the resource base is freed. A later low-memory allocation retry may traverse the freed record; conditional on task-startup failure and later allocation pressure. Source-only. See the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
