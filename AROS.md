@@ -22545,3 +22545,6 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 
 **[GD15664](AROS-graphics-desktop.md#gd15664-failed-gadtools-listview-construction-relocates-its-supplied-show-selected-gadget)** — If GadTools ListView creation fails after accepting a caller-owned show-selected gadget, the builder leaves that gadget with ListView-specific geometry. Conditional on an external non-null tag and later allocation/object failure; optional GadTools. Source-only; see the [shared-constructor trace](AROS-graphics-desktop-coverage.md#gadtools-shared-constructor-full-body-and-listview-failure-rollback-pass-gd15664-added-2026-12-09).
+
+
+**[GD15665](AROS-graphics-desktop.md#gd15665-gadtools-truncates-long-gadget-label-lengths-before-allocation-and-copy)** — GadTools narrows caller label length to signed `WORD` for allocation and `CopyMem` sizes; a long external label can cause a small allocation followed by a mismatched copy. Conditional on an unusually long label and common narrowing behavior; optional GadTools. Source-only; see the [shared text-helper trace](AROS-graphics-desktop-coverage.md#gadtools-shared-text-helper-full-body-and-label-length-pass-gd15665-added-2026-12-09).
