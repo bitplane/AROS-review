@@ -22535,3 +22535,10 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 ## Exec/Kernel finding added — 2026-12-09
 
 **[EK11278](AROS-exec-kernel.md#ek11278)** — i386 and x86-64 PC TLSF conversion can omit earlier usable memory chunks, or drop a whole MemHeader when none is large enough to host TLSF control data. The omitted RAM is then unavailable to Exec allocations. Conditional on the firmware memory map and reserved-range layout; default TLSF only (`notlsf` is excluded). Source-only; see the [chunk-preservation caller pass](AROS-exec-kernel-coverage.md#ek11278-pc-tlsf-conversion-chunk-preservation-caller-pass).
+
+
+## Graphics/Desktop findings added — 2026-12-09
+
+**[GD15662](AROS-graphics-desktop.md#gd15662-gadtools-palette-starts-rendered-color-indices-at-the-offset-twice)** — GadTools palette rendering seeds the pen mapper with `GTPA_ColorOffset` even though that mapper adds the offset, so initial swatches are shifted twice. Optional GadTools; no in-tree nonzero-offset caller found. Source-only.
+
+**[GD15663](AROS-graphics-desktop.md#gd15663-gadtools-palette-color-table-updates-do-not-request-a-redraw)** — A mutable GadTools palette color-table replacement is stored and returned by `OM_GET`, but does not set the change result that triggers redraw. External setter caller required; optional GadTools. Source-only; see the [palette source trace](AROS-graphics-desktop-coverage.md#gadtools-palette-class-full-body-offset-and-color-table-pass-gd15662-gd15663-added-2026-12-09).
