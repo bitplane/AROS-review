@@ -22948,3 +22948,4 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 **[OD11940](AROS-other-drivers.md#od11940)** — dormant GPIO setter helper calls the getter with an incompatible signature; no checked-in caller. Conditional; source-only.
 
 **[OD11941](AROS-other-drivers.md#od11941)** — EEPROM v4.7 version constant is encoded with the v3 major nibble; no checked-in consumer found. Conditional; source-only.
+**[OD11942](AROS-other-drivers.md#od11942)** — AR5212 accepts AIFS values 0xfd–0xff that its register header documents as hanging a DCU; no checked-in caller supplies them. Conditional HAL-client issue; source-only.
