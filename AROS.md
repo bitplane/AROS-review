@@ -22872,3 +22872,7 @@ Re-read selected `gv100.c` (already body-credited in Other Drivers), rechecked O
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau MCP79 GR wrapper reconciliation)
 
 Re-read selected `mcp79.c` (already body-credited in Other Drivers), checked its terminated class table and NV50 constructor delegation, and confirmed it does not install the G84-family TLB-flush callback. GD15679/GD15680 therefore do not apply to this path. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-mcp79-gr-class-wrapper-and-selected-nv50-callback-reconciliation-no-new-finding-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated.
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau MCP89 GR wrapper reconciliation)
+
+Re-read selected `mcp89.c` (already body-credited in Other Drivers) and confirmed it installs `g84_gr_tlb_flush`, so GD15679/GD15680 apply. The same callback route is tracked in Other Drivers as OD11199; no additional MCP89 defect or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-mcp89-gr-wrapper-and-g84-tlb-callback-cross-area-reconciliation-gd15679gd15680-and-od11199-rechecked-no-new-finding-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated.
