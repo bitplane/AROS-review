@@ -22565,7 +22565,7 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 ## Other Drivers finding added — 2026-12-09
 
-**[OD11931](AROS-other-drivers.md#od11931)** — SuperSpeed hub initialization tests the descriptor type byte after a failed prefix read, before checking `ioerr`; the byte may be indeterminate and controls whether the read failure is logged. Initialization still fails; impact is limited to unreliable diagnostics. Source-only.
+**[OD11931](AROS-other-drivers.md#od11931)** — If a SuperSpeed hub disconnects before its initial descriptor-prefix transfer, hub initialization tests an unwritten stack byte before checking `ioerr`; the byte controls whether the failure is logged. The binding caller receives NULL and no second diagnostic is emitted. Source-only.
 
 ## Graphics/Desktop coverage update — 2026-12-09 (GadTools ListView body pass)
 
