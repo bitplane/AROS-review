@@ -10246,9 +10246,9 @@ The save method opens the current GRUB file and its temporary output, but report
 
 ## GD6350
 
-**Indexed summary:** Boot Preferences can delete its active GRUB configuration before a failed replacement rename.
+**Boot Preferences can lose its active GRUB configuration if the replacement rename fails after deletion.** In the save method, the output file is closed first; then the active `SYS:boot/grub/grub.cfg` is deleted, followed by a rename of `SYS:boot/grub/grub.cfg.tmp` into its place (`workbench/prefs/boot/booteditor.c:718-734`). The selected DOS `DeleteFile()` returns the `ACTION_DELETE_OBJECT` result, while `Rename()` returns the `ACTION_RENAME_OBJECT` status and can report `DOSFALSE` (`rom/dos/deletefile.c:60-63`; `rom/dos/rename.c:66-81,184-201`). The caller propagates that failure, but does not restore the deleted file or remove the temporary file.
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2519`](AROS-graphics-desktop-coverage.md#L2519), [`AROS-graphics-desktop-coverage.md:L2524`](AROS-graphics-desktop-coverage.md#L2524). Recheck the cited note and its scope before treating this candidate as confirmed.
+**Trigger and consequence:** `DeleteFile(grub_config_path)` succeeds and the subsequent `Rename(grub_config_path_tmp, grub_config_path)` fails. Save reports failure, the prior GRUB configuration is already gone, and the generated replacement remains under the `.tmp` name. The source confirms this failure ordering; this review did not establish a specific filesystem/backend cause or induce a rename failure. **Affected configuration:** explicitly buildable Boot Preferences for PC i386 and PC x86_64 (`workbench/prefs/boot/mmakefile.src:9-18`); the target is optional from the general Preferences aggregate. **Confidence:** high for the control flow and consequence conditional on DOS returning rename failure. Replace via a recoverable backup/temporary-file protocol so a failed rename preserves the active configuration. Source-only; see the [GD6350 replacement-failure recheck](AROS-graphics-desktop-coverage.md#gd6350-boot-preferences-delete-before-rename-failure-recheck).
 
 <a id="gd6352"></a>
 
