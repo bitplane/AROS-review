@@ -22799,3 +22799,7 @@ Re-read the full selected `gf117.c` implementation, rechecked its shared zero-TP
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau GF119 GR cross-area reconciliation)
 
 Re-read the full selected `gf119.c` GR implementation and rechecked the shared FECS bind, z-cull, ICMD and ACR initialization paths against GD15676, GD15677, GD15682 and GD15683. The exact body already had a full-body entry in the Other Drivers ledger; no unique-source LOC credit or new finding was added. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gf119-gr-generation-and-shared-context-cross-area-reconciliation-no-new-finding-or-loc-credit-gd15676gd15677gd15682gd15683-rechecked-2026-12-09).
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau GK104-family GR cross-area reconciliation)
+
+Re-read selected `gk104.c` (already body-credited in Other Drivers), traced GK104/GK106/GK107 device selection and shared z-cull/context-control/context-generation paths, and rechecked GD15676, GD15677, GD15682 and GD15683. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gk104-family-gr-descriptor-and-shared-initialization-reconciliation-no-new-finding-or-loc-credit-gd15676gd15677gd15682gd15683-rechecked-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated from this pass.
