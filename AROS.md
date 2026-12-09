@@ -250,7 +250,7 @@ Reverse reconciliation found 191 active Exec/Kernel finding sections that were n
 | [EK140](AROS-exec-kernel.md#ek140) | Framed kernel alerts split overlong header lines and misplace later fields. |
 | [EK179](AROS-exec-kernel.md#ek179) | On i386-PC, if `debug=memory` allocation fails, initialization can dereference NULL or leave a broken RawIO vector. |
 | [EK193](AROS-exec-kernel.md#ek193) | SiFive U core startup symbol contains no RISC-V entry code |
-| [EK194](AROS-exec-kernel.md#ek194) | SiFive U BSS clearing skips a residual byte and writes past the range |
+| [EK194](AROS-exec-kernel.md#ek194) | Native ARM BSS clearing skips a residual byte and writes past the range |
 | [EK195](AROS-exec-kernel.md#ek195) | Optional SiFive U image waits forever instead of handing off to the embedded kernel |
 | [EK197](AROS-exec-kernel.md#ek197) | OpenSBI PLIC initialization trusts firmware source counts beyond the mapped register extent. |
 | [EK224](AROS-exec-kernel.md#ek224) | Efika `KrnMapGlobal` loops on non-page-multiple lengths and leaves partial PTE mappings. |
