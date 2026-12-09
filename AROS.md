@@ -22531,3 +22531,7 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 ## Graphics/Desktop finding added — 2026-12-09
 
 **[GD15661](AROS-graphics-desktop.md#gd15661)** — Wanderer's IconList allocates 16 bytes for a returned 24-byte drag-image structure. With the default x86-64 PC TLSF allocator, an exact-size split leaves only 16 bytes after the AllocVec header; writing the flags field overruns four bytes into the next block's predecessor-pointer field, and MUI reads that field outside the allocation. No later allocator failure is established. Conditional on building the IconList module and the TLSF split path. The `notlsf` boot option and 32-bit layout are excluded. Source-only; see the [allocator-path recheck](AROS-graphics-desktop-coverage.md#gd15661-selected-managed-allocator-path-recheck).
+
+## Exec/Kernel finding added — 2026-12-09
+
+**[EK11278](AROS-exec-kernel.md#ek11278)** — x86-64 PC TLSF conversion can omit earlier usable memory chunks, or drop a whole MemHeader when none is large enough to host TLSF control data. The omitted RAM is then unavailable to Exec allocations. Conditional on the firmware memory map and reserved-range layout; default TLSF only (`notlsf` is excluded). Source-only; see the [chunk-preservation caller pass](AROS-exec-kernel-coverage.md#ek11278-pc-tlsf-conversion-chunk-preservation-caller-pass).
