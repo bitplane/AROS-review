@@ -11478,6 +11478,16 @@ EK8780 disposition (2026-10-30): withdrew the OOP_GetMethod out-of-range-offset 
 
 **[EK8813](AROS-exec-kernel.md#ek8813) — Raspberry Pi ARM32 ELF loading has no image-length bounds:** the helpers read section tables, payloads and relocation metadata from a pointer alone, while selected standalone/package callers know the extent but do not pass it. Scoped to malformed or truncated ELF input; the embedded generated core is not claimed malformed. See the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md). Source-only.
 
+**[EK8811](AROS-exec-kernel.md#ek8811) — Raspberry Pi ARM32 ELF section counts can exhaust the 3 KiB bootstrap stack or overrun `loadElf()`'s relocation VLA:** the VLA is allocated before the header refreshes a stale global count. Generated image sizes remain unverified. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
+
+**[EK8812](AROS-exec-kernel.md#ek8812) — Raspberry Pi ARM32 cumulative BSS tracking writes its sentinel at `tracker[256]` after 256 nonempty NOBITS sections:** the loader cursor is not reset between embedded core and modules. Adjacent data impact and selected image counts are unverified. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
+
+**[EK8814](AROS-exec-kernel.md#ek8814) — Raspberry Pi ARMEB/BE8 PREL31 relocation treats `.ARM.exidx` data as little-endian:** if a loaded image contains this relocation, its data word is byte-swapped incorrectly. Generated relocation inventory remains unverified. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
+
+**[EK8822](AROS-exec-kernel.md#ek8822) — Raspberry Pi ARM32 ELF header rejection is reported as success:** selected standalone/package callers ignore the result and continue without the rejected image or member. Trigger requires a rejected external ELF. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
+
+**[EK8885](AROS-exec-kernel.md#ek8885) — Raspberry Pi ARM32 ET_EXEC relocation can use legal `SHN_ABS` as a section-array index:** affected relocation arms can index `sh[]` and `deltas[]` out of bounds. Whether selected stripped images retain such relocations is unknown. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
+
 **[EK8782](AROS-exec-kernel.md#ek8782) — Failed `log.resource` initialization can leave its embedded low-memory handler linked after the resource base is freed. A later low-memory allocation retry may traverse the freed record; conditional on task-startup failure and later allocation pressure. Source-only. See the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
 **[EK8763](AROS-exec-kernel.md#ek8763) — `logInitialise()` dereferences the provider handle after an unchecked pool allocation; conditional on allocation failure. Source-only. See the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
