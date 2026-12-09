@@ -22548,3 +22548,6 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 
 
 **[GD15665](AROS-graphics-desktop.md#gd15665-gadtools-truncates-long-gadget-label-lengths-before-allocation-and-copy)** — GadTools narrows caller label length to signed `WORD` for allocation and `CopyMem` sizes; a long external label can cause a small allocation followed by a mismatched copy. Conditional on an unusually long label and common narrowing behavior; optional GadTools. Source-only; see the [shared text-helper trace](AROS-graphics-desktop-coverage.md#gadtools-shared-text-helper-full-body-and-label-length-pass-gd15665-added-2026-12-09).
+
+
+**[GD15666](AROS-graphics-desktop.md#gd15666-gadtools-can-turn-a-short-positive-listview-height-negative)** — GadTools subtracts a fixed/font-based correction from ListView height without checking the result; a short positive dimension becomes negative and reaches rendering/item-fit calculations. Conditional on a caller supplying a short ListView; optional GadTools, no default-image reachability established. Source-only; see the [full-body dispatch and dimension pass](AROS-graphics-desktop-coverage.md#gadtools-creategadgeta-full-body-dispatch-and-dimension-pass-gd15666-added-2026-12-09).
