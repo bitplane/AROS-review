@@ -21336,3 +21336,21 @@ Checked `wcscspn()`'s stop-at-NUL/reject-set scan and `wcsspn()`'s accept-set sc
 | `compiler/crt/stdc/wcspbrk.c` | 16 | Full body read; both string terminators, empty accept set, and returned pointer checked; selected `wcstok()` caller traced. |
 
 These five exact paths now have explicit full-body dispositions. This is a bounded manifest/body pass and does not establish whole-StdC or Exec/Kernel completion. No aggregate subsystem denominator or historical path ratio is inferred from this local inventory.
+
+### Selected StdC floating-point marker and infinity constants (four newly dispositioned bodies; 36 `cloc 2.06` C code lines; `__flt_rounds()` rechecked; no new EK; 2026-12-09)
+
+Reconciled the pinned `STDC_LINKLIB`/`STDC_COMMON` entries with the complete bodies of `__stdc_mathinit.c` (4 physical / 2 code lines) and `math/infinity.c` (25 / 12). Re-read `__flt_rounds.c` (23 / 19), whose full-body pass and path/LOC credit were already recorded on 2026-11-14, and traced `FLT_ROUNDS`' inline and external branches in `compiler/crt/stdc/include/aros/stdc/float.h:124-150` through `fegetround()` and the architecture-specific declarations. Its four mode mappings and indeterminate fallback remain consistent with the selected definitions; no new mode-conversion defect was established.
+
+Traced `stdc_startup.c:12-20`'s retained `__stdc_mathinit_ref` relocation to the marker and the `ADD2INIT()` startup-set execution. The generic marker is the no-op implementation; the selected `arch/i386-all/stdc/mmakefile.src:82-87` and `arch/x86_64-all/stdc/mmakefile.src:46-50` link-library targets provide same-basename overrides, and `config/make.tmpl:2528-2536,2618-2620` filters the generic archive member when an architecture-specific link-library object exists. Read both override bodies in full: i386 clears only the x87 rounding-control bits, while x86-64 calls `fesetround(FE_TONEAREST)`; their comments explain the selected hardware-state assumptions. The checked source contract did not establish an independent startup-order or rounding-mode failure. Other architecture startup policies remain outside these two override-body checks.
+
+For `math/infinity.c`, matched the endian-selected byte initializers against the public `math.h` union layouts and the `HUGE_VAL`/`NAN` fallback macros. Checked `AROS_BIG_ENDIAN` definitions for maintained architecture CPU headers, the binary64 infinity byte patterns, and the binary32 quiet-NaN patterns; checked selected math-library `INFINITY`/`NAN` consumers. The implementation explicitly assumes IEEE-754, and the maintained targets inspected use the corresponding endian branches; no independent constant-layout defect was established. The GNU builtin-constant branch avoids these objects, while the fallback constants remain externally usable.
+
+| File | `cloc 2.06` C/header code lines | Review status and remaining scope |
+|---|---:|---|
+| `compiler/crt/stdc/__stdc_mathinit.c` | 2 | Full generic no-op marker body read; selected architecture override and startup retention traced. |
+| `compiler/crt/stdc/math/infinity.c` | 12 | Full body read; endian byte layouts checked against public unions and selected consumers. |
+| `arch/i386-all/stdc/__stdc_mathinit.c` | 12 | Full selected override body read; x87 rounding-control update and init-set registration checked. |
+| `arch/x86_64-all/stdc/__stdc_mathinit.c` | 10 | Full selected override body read; `fesetround(FE_TONEAREST)` and init-set registration checked. |
+| `compiler/crt/stdc/__flt_rounds.c` | 19 | Full body and path already credited in the 2026-11-14 pass; mode mapping and selected `FLT_ROUNDS` callers rechecked with no new defect. |
+
+The four newly dispositioned bodies add 36 C code lines locally; the `__flt_rounds.c` recheck adds no duplicate path or line credit. These are bounded StdC/selected-x86 paths only: non-x86 startup behavior, compiler fallback configurations and broader floating-point implementation correctness remain open. No floating-point operation, test, build or target was run; source-only.
