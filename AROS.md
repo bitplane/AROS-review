@@ -11484,7 +11484,7 @@ EK8780 disposition (2026-10-30): withdrew the OOP_GetMethod out-of-range-offset 
 
 **[EK8814](AROS-exec-kernel.md#ek8814) — Raspberry Pi ARMEB/BE8 PREL31 relocation treats `.ARM.exidx` data as little-endian:** if a loaded image contains this relocation, its data word is byte-swapped incorrectly. Generated relocation inventory remains unverified. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
-**[EK8822](AROS-exec-kernel.md#ek8822) — Raspberry Pi ARM32 ELF header rejection is reported as success:** selected standalone/package callers ignore the result and continue without the rejected image or member. Trigger requires a rejected external ELF. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
+**[EK8822](AROS-exec-kernel.md#ek8822) — Raspberry Pi ARM32 ELF header rejection is reported as success:** selected callers ignore the result; a rejected module is silently omitted, while a rejected embedded core is sized as empty and boot still branches to the unpopulated entry. No malformed checked-in image is established. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
 **[EK8885](AROS-exec-kernel.md#ek8885) — Raspberry Pi ARM32 ET_EXEC relocation can use legal `SHN_ABS` as a section-array index:** affected relocation arms can index `sh[]` and `deltas[]` out of bounds. Whether selected stripped images retain such relocations is unknown. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
