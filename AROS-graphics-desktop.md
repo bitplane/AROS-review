@@ -10230,9 +10230,11 @@ The Serial Preferences cycle labels its entries `1`, `1.5`, `2` at indexes 0, 1,
 
 ## GD6348
 
-**Indexed summary:** Boot Preferences crashes importing a GRUB entry truncated before its closing brace.
+**Boot Preferences dereferences the EOF result while looking for a GRUB entry's closing brace.**
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2519`](AROS-graphics-desktop-coverage.md#L2519), [`AROS-graphics-desktop-coverage.md:L2524`](AROS-graphics-desktop-coverage.md#L2524). Recheck the cited note and its scope before treating this candidate as confirmed.
+`BootEditor__MUIM_PrefsEditor_ImportFH()` opens `SYS:boot/grub/grub.cfg` and loops over `FGets()` results (`workbench/prefs/boot/booteditor.c:601-620`). When `FGets()` returns NULL, the code sets `done = TRUE`, but it still unconditionally evaluates `strstr(line, "}")` (`:621-635`). The selected DOS `FGets()` returns NULL at EOF when it has read no characters (`rom/dos/fgets.c:57-75`); the selected C `strstr()` immediately reads its first-string argument (`compiler/crt/stdc/strstr.c:50-69`), so this call dereferences NULL.
+
+**Trigger and consequence:** the Boot Preferences import path opens the GRUB configuration successfully and reaches EOF without having read a line containing `}`—for example, a file truncated before the end of its first entry or a file with no closing brace. The import handler faults while testing the NULL line pointer, before its `Close(file)` cleanup at `booteditor.c:639-640` or result return. **Affected configuration:** explicitly buildable Boot Preferences for PC i386 and PC x86_64 (`workbench/prefs/boot/mmakefile.src:9-18`); its PC-specific targets are listed at `:12-13`, and the target is optional from the general Preferences aggregate. **Confidence:** high for the EOF return and unconditional NULL use; no file import or runtime fault was exercised. Check the NULL result and exit the loop before searching the line, then return an incomplete-input failure. Source-only; see the [Boot Preferences EOF-line recheck](AROS-graphics-desktop-coverage.md#gd6348-eof-line-recheck).
 
 ## GD6349
 
