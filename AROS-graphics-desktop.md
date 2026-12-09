@@ -10128,9 +10128,13 @@ In `workbench/system/VMM/mem_tracking.c:293-299`, `VMUsageInfo()` allocates the 
 
 ## GD6337
 
-**Indexed summary:** WAV GSM610 is linked without the WAV49 decoder branch.
+**WAV GSM610's wrapper requests WAV49 decoding, but the selected GSM link library compiles out that decoder.**
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L1945`](AROS-graphics-desktop-coverage.md#L1945), [`AROS-graphics-desktop-coverage.md:L2413`](AROS-graphics-desktop-coverage.md#L2413), [`AROS-graphics-desktop-coverage.md:L2415`](AROS-graphics-desktop-coverage.md#L2415), [`AROS-graphics-desktop-coverage.md:L2418`](AROS-graphics-desktop-coverage.md#L2418), [`AROS-graphics-desktop-coverage.md:L2420`](AROS-graphics-desktop-coverage.md#L2420). Recheck the cited note and its scope before treating this candidate as confirmed.
+`wave_gsm610.c` sets `state->handle->wav_fmt = TRUE` and configures a 65-byte block (`workbench/classes/datatypes/wav/wave_gsm610.c:43-48`). Its decoder submits the block as a 33-byte first half and a second half beginning at byte 33 (`:82-90`). The alternate packed-frame parser in `gsm_decode.c` is inside `#ifdef WAV49`; without that define, `wav_fmt` is unused and the ordinary parser checks `GSM_MAGIC` and reads a standalone GSM frame (`workbench/classes/datatypes/wav/gsm/gsm_decode.c:17-18,249-255,256-359`). The local GSM documentation describes WAV49 as a different packing and says it requires the compile-time `WAV49` switch (`gsm/gsm_option.3:100-127`).
+
+The selected link-library manifest sets only `USER_CFLAGS := -DHAVE_UNISTD_H` and builds the GSM library from its listed sources; it does not add `-DWAV49` (`workbench/classes/datatypes/wav/gsm/mmakefile.src:5-28`). The normal WAV link target explicitly depends on that `linklibs-gsm` target and links `gsm` (`workbench/classes/datatypes/wav/mmakefile.src:4,15-39`). The separate upstream-style `gsm/Makefile` does set `WAV49`, but it is not the selected AROS MetaMake recipe for this target.
+
+**Trigger and consequence:** build the WAV datatype through the selected AROS manifests and decode a GSM610 WAV containing the two-frame WAV49 packed blocks expected by this wrapper. The runtime state flag cannot select the WAV49 parser in the linked implementation: the standard-frame parser instead rejects payloads whose first nibble is not `GSM_MAGIC`, or interprets the WAV49 bit layout as ordinary GSM frames when that check happens to pass. The datatype therefore fails to decode or produces incorrect PCM for affected input. **Affected configuration:** explicitly built `workbench-datatypes-wave` and its selected `linklibs-gsm` dependency; default package/image selection is not claimed. **Confidence:** high for the manifest flags, conditional compilation and wrapper/parser mismatch; no build or WAV decode was run. Enable `WAV49` for this link library or use an input parser that matches its selected codec format. Source-only; see the [WAV/GSM compile-flag recheck](AROS-graphics-desktop-coverage.md#gd6337-wav49-compile-flag-recheck).
 
 ## GD6338
 
