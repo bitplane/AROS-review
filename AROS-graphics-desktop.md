@@ -10050,17 +10050,19 @@ The handler build defines `DEBUG` in its module flags (`workbench/system/VMM/mma
 
 **Disposition:** withdrawn from the active AROS bug list. `ReportError()` increments `VMD_NestCnt` before attempting to create its reporter task and does not decrement it if task creation fails or an error task already exists (`workbench/system/VMM/globals.c:105-145`). That counter imbalance is real in the C routine, but the proposed consequence—disabling later virtual-memory allocation—depends on consumers of `VMD_NestCnt`. The only checked-in reader is in `workbench/system/VMM/m68k/mem_trace.asm:330,708`, which is not listed in the VMM handler source manifest. The pinned AROS manifest selects `patches_aros.c`, whose `AllocMemPatch()` is empty (`workbench/system/VMM/mmakefile.src:4-24`; `patches_aros.c:111-122`). The remaining selected C code only increments/decrements the counter; no AROS path tests it. Therefore the counter imbalance does not establish the reported allocation-disable effect for the selected AROS build. Retain the counter-management observation in coverage notes, but do not count GD6326 as an active AROS finding. No task-creation failure, alert, allocation, or build was induced; source-only.
 
-## GD6327
+<a id="gd6327"></a>
+## GD6327 — VMM statistics dereferences a failed default public-screen lock [conditional]
 
-**Indexed summary:** VMM statistics dereferences a failed default public-screen lock.
+After timer setup, `Init_Stat()` calls `LockPubScreen(NULL)` and immediately reads the returned screen's font and RastPort without checking for NULL (`workbench/system/VMM/stat.c:181-183`). The selected `LockPubScreen()` contract explicitly allows NULL on failure (`rom/intuition/lockpubscreen.c:26-49`). For a NULL/default request, its implementation attempts to open the Workbench screen when no default/Workbench screen is available (`:130-140,183-220`), but this still can return NULL: `OpenWorkBench()` returns failure if Intuition is not initialized or if `OpenScreenTagList()` fails (`rom/intuition/openworkbench.c:85-87,256-271`).
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2386`](AROS-graphics-desktop-coverage.md#L2386). Recheck the cited note and its scope before treating this candidate as confirmed.
+**Trigger and consequence:** start the VMM handler with statistics enabled, get past timer initialization, then have default public-screen acquisition and its Workbench fallback fail. `Init_Stat()` dereferences NULL at `stat.c:182` before it can return an initialization error; the statistics task can fault instead of reporting failure to the manager. **Affected configuration:** optional VMM handler with `CurrentConfig.StatEnabled`; the caller is common across its CPU targets. **Confidence:** high for the unchecked nullable return and source-level fault; the screen-open failure was not induced. Check the result and return an initialization error before reading screen fields. Source-only; see the [VMM statistics screen-failure recheck](AROS-graphics-desktop-coverage.md#gd6327-stat-screen-failure-recheck).
 
-## GD6328
+<a id="gd6328"></a>
+## GD6328 — VMM statistics leaks its public-screen visitor lock when window creation fails [conditional]
 
-**Indexed summary:** VMM statistics leaks its public-screen visitor lock when window creation fails.
+`Init_Stat()` acquires and retains a public-screen visitor lock with `LockPubScreen(NULL)` (`workbench/system/VMM/stat.c:181`). It releases the lock only after `OpenWindowTagList()` succeeds (`:210-218`). If window creation returns NULL, the function returns `ERR_NO_STATWINDOW` without calling `UnlockPubScreen()`; subsequent `Cleanup_Stat()` has no saved screen pointer and does not release it (`stat.c:210-215,228-239`). Intuition's `LockPubScreen()` increments the screen node's `psn_VisitorCount` (`rom/intuition/lockpubscreen.c:141-149,207-219`), and `CloseScreen()` refuses to close a public screen while that count is nonzero (`rom/intuition/closescreen.c:329-339`).
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2386`](AROS-graphics-desktop-coverage.md#L2386). Recheck the cited note and its scope before treating this candidate as confirmed.
+**Trigger and consequence:** with optional VMM statistics enabled, successfully lock the default/Workbench public screen, then fail the statistics-window open. Initialization reports the error and the statistics task signals the manager, but the visitor count remains elevated, preventing closure of that public screen for the remainder of the session. **Affected configuration:** VMM handler with `CurrentConfig.StatEnabled`, after timer and screen-lock setup succeed; common caller across CPU targets. **Confidence:** high for the missing unlock and Intuition's visitor-count effect; window-open failure was not induced. Release the acquired screen lock on the failure branch (and retain the screen pointer for cleanup). Source-only; see the [VMM statistics screen-failure recheck](AROS-graphics-desktop-coverage.md#gd6327-stat-screen-failure-recheck).
 
 ## GD6329
 
