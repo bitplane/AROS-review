@@ -30512,3 +30512,7 @@ Read the complete pinned `ctxgk104.c` body and traced its GK104 descriptor, gene
 ## GD15676 related-source reconciliation — GF108 context tables (no separate finding)
 
 Read the complete pinned `ctxgf108.c` body and traced its descriptor, attribute/alpha buffer offsets, and inherited GF100/GF104 pack data through the shared context path. No distinct defect was established; the shared FECS bind timeout remains GD15676. See the [GF108 context coverage record](AROS-graphics-desktop-coverage.md#nouveau-gf108-context-tables-and-attribute-generator-full-bodycaller-pass-one-newly-represented-path-752-c-code-lines-no-new-gd-2026-12-09). No GPU operation or build was exercised; source-only.
+
+## GD15676 related-source reconciliation — GK110/GK110B context tables (no separate finding)
+
+Read the complete pinned `ctxgk110.c` body and traced its context descriptor and shared register packs into both GK110 and GK110B descriptors. No separate defect was established; the common non-firmware FECS timeout remains GD15676. See the [GK110 context coverage record](AROS-graphics-desktop-coverage.md#nouveau-gk110-context-tables-and-generation-callbacks-full-bodycaller-pass-one-newly-represented-path-810-c-code-lines-no-new-gd-2026-12-09). No GPU operation or build was exercised; source-only.
