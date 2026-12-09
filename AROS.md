@@ -22622,3 +22622,7 @@ Read the complete 76-line HPET `GetCSAttrsA()` body, traced its generated resour
 ## Exec/Kernel coverage update — 2026-12-09 (generated kernel vector ABI trace)
 
 Traced the kernel resource `writeincludes` path through GenModule’s proto, clib, and inline writers and strengthened EK11202’s generated-call lineage for the `KrnFreeCPUMask()` configured/implemented return-type mismatch. No new finding or source-body/path/LOC credit was added, and generated artifacts/compiler behavior remain unverified. See the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md#kernel-resource-generated-header-abi-lineage-ek11202-strengthened-no-new-finding-or-bodypathloc-credit-2026-12-09).
+
+## Graphics/Desktop finding added — 2026-12-09
+
+**[GD15672](AROS-graphics-desktop.md#gd15672)** — `DrawGList()` builds a linked clear path for visited sprites, and the clear helper recursively follows it. A sufficiently long Bob list can exhaust the caller's task stack during a repeated draw. This is conditional on client-created list length and target stack size; no maintained large-list caller was found. Source-only.
