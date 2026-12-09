@@ -22573,9 +22573,9 @@ Read the complete pinned `workbench/libs/gadtools/listviewclass.c` body (778 `cl
 
 **[EK11281](AROS-exec-kernel.md#ek11281)** — Native ARM and AArch64 startup accept `notlsf` but skip both TLSF and ordinary MemHeader construction, then pass the uninitialized header to the boot resident scanner. Raspberry Pi boot loaders propagate `/chosen/bootargs` through `KRN_CmdLine`; SiFive U has the same dormant branch but no live route into `kernel_cstart()`. Conditional on boot arguments and target reachability; source-only.
 
-**[EK11282](AROS-exec-kernel.md#ek11282)** — ARM ExecSMP `PrepareContext()` replaces a task's inherited affinity mask without freeing it when `TASKTAG_AFFINITY` is supplied. The selected ARM processor resource has a task-creation caller; leak requires a finite parent affinity. Source-only.
+*EK11282 withdrawn as a duplicate of EK8918; the ARM processor caller evidence is recorded in the existing finding.*
 
 
 ## Other Drivers finding added — 2026-12-09
 
-**[OD11932](AROS-other-drivers.md#od11932)** — Raspberry Pi ARM USB2OTG passes an embedded unit field as an owned task affinity mask. Exec later frees that address as an AllocMem mask on task cleanup, and ARM `PrepareContext()` can also leak the task's inherited allocated mask when replacing it. The invalid-free consequence requires worker task cleanup; no ordinary removal route was established. Source-only; see the [affinity ownership trace](AROS-other-drivers.md#od11932).
+**[OD11932](AROS-other-drivers.md#od11932)** — Raspberry Pi ARM USB2OTG passes an embedded unit field as an owned task affinity mask. Exec later frees that address as an AllocMem mask on task cleanup. The invalid-free consequence requires worker task cleanup; no ordinary removal route was established. Source-only; see the [affinity ownership trace](AROS-other-drivers.md#od11932).
