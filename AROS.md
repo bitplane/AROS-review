@@ -22787,3 +22787,7 @@ Read all 121 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/en
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau GF108 GR cross-area reconciliation)
 
 Re-read the full selected `gf108.c` GR implementation and matched it to its earlier 119-line full-body entry in the Other Drivers ledger. No new finding or unique-source LOC credit was added. This check exposed that the Graphics/Desktop historical line denominator has only 112 lines of apparent headroom, fewer than this 119-line selected body; the denominator remains unreconciled and the prior percentage is not updated from this cross-area pass. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gf108-family-gr-generation-pass-and-cross-area-full-body-reconciliation-no-new-finding-or-loc-credit-2026-12-09).
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau GF110 GR cross-area reconciliation)
+
+Re-read the full selected `gf110.c` GR descriptor and matched it to its earlier 99-line full-body entry in the Other Drivers ledger. No additional finding or unique-source LOC credit was added. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gf110-gr-generation-pass-and-cross-area-full-body-reconciliation-no-new-finding-or-loc-credit-2026-12-09).
