@@ -22698,7 +22698,7 @@ Read all 318 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/en
 
 ## Graphics/Desktop finding added — 2026-12-09
 
-**[GD15677](AROS-graphics-desktop.md#gd15677)** — GF117, GK110B, GK20A, and GM20B z-cull initialization divide by zero if the reported topology has no active TPCs and prerequisite allocations succeed. This is conditional; no supported device state with an empty TPC topology was established. Source-only.
+**[GD15677](AROS-graphics-desktop.md#gd15677)** — GF117, GK110B, GK20A, GM20B, and GM200 z-cull initialization divide by zero if the reported topology has no active TPCs and prerequisite allocations succeed. This is conditional; no supported device state with an empty TPC topology was established. Source-only.
 
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GF117 context and topology callbacks)
 
@@ -22726,3 +22726,8 @@ Read all 53 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/eng
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GM20B context main)
 
 Read all 53 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxgm20b.c`, traced its GM20B descriptor and Tegra instance-memory path, and rechecked GD15677 and GD15678 through shared callbacks and software-netlist loading. No distinct GM20B-only defect was established. Graphics/Desktop body coverage is now **585,953/589,956 lines (99.32%)** and **5,335/5,493 represented paths (97.12%)**. The additive three-area body measure is **3,144,911/3,233,240 (97.27%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gm20b-context-main-and-shared-software-netlisttopology-pass-one-newly-represented-path-53-c-code-lines-gd15678-and-gd15677-expanded-2026-12-09).
+
+
+## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GM200 context generators)
+
+Read all 92 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxgm200.c`, traced its selected GM200 topology callbacks and NV50 instance-memory path, and rechecked GD15677. No separate defect was established in the GM200 context generators. Graphics/Desktop body coverage is now **586,045/589,956 lines (99.34%)** and **5,336/5,493 represented paths (97.14%)**. The additive three-area body measure is **3,145,003/3,233,240 (97.27%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gm200-context-generators-and-topology-callback-pass-one-newly-represented-path-92-c-code-lines-gd15677-scope-expanded-2026-12-09).
