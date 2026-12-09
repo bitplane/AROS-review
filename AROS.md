@@ -22698,7 +22698,7 @@ Read all 318 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/en
 
 ## Graphics/Desktop finding added — 2026-12-09
 
-**[GD15677](AROS-graphics-desktop.md#gd15677)** — GF117, GK110B, GK20A, GM20B, and GM200 z-cull initialization divide by zero if the reported topology has no active TPCs and prerequisite allocations succeed. This is conditional; no supported device state with an empty TPC topology was established. Source-only.
+**[GD15677](AROS-graphics-desktop.md#gd15677)** — 17 Nouveau GR descriptors across GF117 through GA102 families divide by zero in z-cull initialization when hardware reports no active TPCs and prerequisite allocations succeed. The empty topology is conditional; no supported device state was established. Source-only.
 
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GF117 context and topology callbacks)
 
@@ -22751,3 +22751,12 @@ Read all 28 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/eng
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GP107 context descriptor)
 
 Read all 29 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxgp107.c`, traced its small GP107 topology and inherited GP102 attribute / GP100 SM-ID callbacks, and checked the corresponding array bounds and size arithmetic. No separate defect was established. Graphics/Desktop body coverage is now **586,876/589,956 lines (99.48%)** and **5,341/5,493 represented paths (97.23%)**. The additive three-area body measure is **3,145,834/3,233,240 (97.30%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gp107-context-descriptor-and-small-topology-sizing-pass-one-newly-represented-path-29-c-code-lines-no-new-gd-2026-12-09).
+
+
+## Graphics/Desktop finding scope update — 2026-12-09 (GD15677 across Nouveau GR families)
+
+A descriptor census expanded GD15677 from the five initially traced families to all 17 GR descriptors that select the shared unguarded z-cull divisors: 15 use `gf117_gr_init_zcull()` and TU102/GA102 use the parallel `tu102_gr_init_zcull()`. Traced the matching NV50 zero-length allocation path through `nvkm_mm_tail()` (correcting the earlier `mm_head()` reference) and the GK20A instance-memory rows. The later GV100 context ROP mapping also divides by zero for GV100/TU102/GA102, but GR initialization reaches z-cull first, so this is a related preempted site under the same condition, not a separate finding. See [GD15677](AROS-graphics-desktop.md#gd15677) and the [GV100 review](AROS-graphics-desktop-coverage.md#nouveau-gv100-context-callbacks-and-empty-topology-reconciliation-gd15677-scope-expanded-2026-12-09).
+
+## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GV100 context callbacks)
+
+Read all 173 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxgv100.c`, checked its context callbacks and topology-derived mapping, and reconciled the related zero-TPC paths. Expanded GD15677 across 17 Nouveau GR descriptors; no separate reachable finding was established for the later GV100 ROP modulo because the z-cull divide occurs first. Graphics/Desktop body coverage is now **587,049/589,956 lines (99.51%)** and **5,342/5,493 represented paths (97.25%)**. The additive three-area body measure is **3,146,007/3,233,240 (97.30%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gv100-context-callbacks-and-empty-topology-reconciliation-gd15677-scope-expanded-2026-12-09).
