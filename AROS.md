@@ -19199,7 +19199,7 @@ Graphics HIDD failed-init root ownership correction (GD9626 confirmed; 2026-11-1
 
 **[OD11670](AROS-other-drivers.md#od11670)** — On the selected i386-PC and x86_64-PC paths, serial mouse resynchronization can spin forever inside the synchronous UART receive interrupt callback when a three-byte group has no Microsoft header bit. Legacy serialmouse HIDD; source-only.
 
-**[OD11671](AROS-other-drivers.md#od11671)** — Nouveau MST accepts four setup writes before an I²C read but masks the count to two bits, so all four setup writes are omitted. Selected Nouveau MST I²C-over-AUX path; source-only.
+**[OD11671](AROS-other-drivers.md#od11671)** — Nouveau MST accepts four setup writes before an I²C read but masks the count to two bits, so all four setup writes are omitted. No maintained in-tree four-write client was found; conditional on an MST I²C client using that sequence. Source-only.
 
 **[OD11672](AROS-other-drivers.md#od11672)** — Nouveau MST ignores ACK and notification parse failures; truncated replies can overwrite bandwidth with zero or make a present port appear disconnected. Conditional on malformed device/link responses; source-only.
 
