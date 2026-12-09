@@ -10010,11 +10010,16 @@ The callback is registered when the HIDD object is created and removed on its di
 
 **Confidence:** High for the arithmetic and UI consequence; the triggering memory configuration was not run. Source-only.
 
-## GD6322
+<a id="gd6322"></a>
+## GD6322 — Direct-partition VMM cleanup passes a NULL request to `CloseDevice()` [conditional]
 
-**Indexed summary:** VMM partition paging cleanup calls `CloseDevice()` with a NULL request after setup allocation failure.
+`OpenPageFileAsPartition()` computes `PartSize` before allocating its reply ports or I/O requests (`workbench/system/VMM/pageio.c:191-212`). If creation of either initial `MsgPort` fails, or creation of the first `TrapInfo[0].IOPacket` fails, the function returns `ERR_NOT_ENOUGH_MEM` while `PartSize` is nonzero and `TrapInfo[0].IOPacket` is still NULL (`pageio.c:197-205`). `InitPageHandler()` propagates that error, and `PageHandler()` enters `Cleanup_PageHandler()` (`workbench/system/VMM/pagehandler.c:142-145,534-554`). Cleanup calls `ClosePageFile()` whenever `PartSize != 0` (`pagehandler.c:220-224`); for `PD_PART`, `ClosePageFile()` calls `CloseDevice()` on `TrapInfo[0].IOPacket` without a NULL check (`pageio.c:473-480`).
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2371`](AROS-graphics-desktop-coverage.md#L2371), [`AROS-graphics-desktop-coverage.md:L2406`](AROS-graphics-desktop-coverage.md#L2406). Recheck the cited note and its scope before treating this candidate as confirmed.
+Exec's `CloseDevice()` dereferences its request before testing `io_Device` (`rom/exec/closedevice.c:61-72`). Its documented safe cases are a cleared request or one that failed to open; NULL is not safe. In contrast, when a later request allocation fails after `TrapInfo[0].IOPacket` exists, cleanup passes a valid cleared request, which the API contract permits. `DeleteIORequest()` and `DeleteMsgPort()` are NULL-safe, but they are reached only after the invalid `CloseDevice(NULL)` call. The page-handler sends its startup-failure signal only after cleanup, while `LaunchPageHandler()` waits for that signal (`pagehandler.c:551-554`; `workbench/system/VMM/VM_Manager_Init.c:54-83,88-130`). Thus the early allocation-failure path can fault the worker during cleanup and leave the manager blocked waiting for startup status.
+
+**Trigger and consequence:** start the optional VMM handler in direct-partition mode (`PD_PART`) with a valid nonempty partition, then fail either initial message-port allocation or allocation of the first I/O request. `PartSize` remains nonzero and the first request pointer remains NULL, so failure cleanup calls `CloseDevice(NULL)`. Later request-allocation failures and `OpenDevice()` failure do not establish this NULL-request trigger.
+
+**Affected configuration:** builds selecting the VMM handler and configured for direct-partition paging; this is optional Workbench functionality, not a claim about every default image. The failure happens during page-handler startup, before later VMM memory-range initialization. **Confidence:** high for the source-level trigger and NULL dereference; allocation failure and the resulting worker/manager behavior were not reproduced. Guard the close on a non-NULL request and track whether device opening succeeded. Source-only; see the [VMM partition setup/cleanup recheck](AROS-graphics-desktop-coverage.md#gd6322-partition-setup-cleanup-recheck).
 
 ## GD6323
 
