@@ -20324,7 +20324,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD6332](AROS-graphics-desktop.md#gd6332) — VMM token extraction overruns fixed-size ARexx and MMU-config buffers.** Source-only; see the detailed finding and coverage ledger.
 **[GD6333](AROS-graphics-desktop.md#gd6333) — optional VMM library startup dereferences NULL commodity parameters before replying.** Source-only; see the detailed finding and coverage ledger.
 **[GD6335](AROS-graphics-desktop.md#gd6335) — VMM usage-query clients can wait forever after result-list allocation failure.** Source-only; see the detailed finding and coverage ledger.
-**[GD6337](AROS-graphics-desktop.md#gd6337) — WAV GSM610 is linked without the WAV49 decoder branch.** Source-only; see the detailed finding and coverage ledger.
+**[GD6337](AROS-graphics-desktop.md#gd6337) — WAV GSM610 wrapper and selected GSM link library disagree on WAV49 frame packing.** Source-only; see the detailed finding and coverage ledger.
 **[GD6338](AROS-graphics-desktop.md#gd6338) — Diskfont can unload a font after its 16-bit accessor count wraps to zero.** Source-only; see the detailed finding and coverage ledger.
 **[GD6339](AROS-graphics-desktop.md#gd6339) — Transparent Wanderer drag rendering reads an uninitialized height for classic icons.** Source-only; see the detailed finding and coverage ledger.
 **[GD6340](AROS-graphics-desktop.md#gd6340) — ScreenMode Preferences accepts incomplete or failed SCRM reads as successful imports.** Source-only; see the detailed finding and coverage ledger.
