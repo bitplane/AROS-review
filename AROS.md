@@ -22720,6 +22720,13 @@ Read all 73 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/eng
 **[GD15679](AROS-graphics-desktop.md#gd15679)** — G84/GT200/GT215/MCP89 TLB flush can return success after its completion wait times out; VMM then skips fallback invalidation and proceeds to DMA-unmap the page. Conditional hardware timeout; source-only.
 **[GD15680](AROS-graphics-desktop.md#gd15680)** — G84-family TLB flush holds an irq-saving spinlock across two polling waits of up to two seconds each, potentially deferring local interrupts for close to four seconds. Conditional on a prolonged GR/TLB wait; source-only.
 
+## Graphics/Desktop findings added — 2026-12-09
+
+**[GD15681](AROS-graphics-desktop.md#gd15681)** — GA102-family NET_img firmware parsing trusts fixed-header, table, and region lengths before conversion and required-region use. Conditional on malformed or truncated installed firmware; source-only.
+**[GD15682](AROS-graphics-desktop.md#gd15682)** — GF100-family GR context generation discards internal-command busy/idle timeout results and can continue to capture a golden context image. Conditional on hardware command timeout; source-only.
+**[GD15683](AROS-graphics-desktop.md#gd15683)** — ACR bootstrap failure returns from GR initialization with MC state uncleared while Exec leaves the subdevice marked enabled, allowing retry to report success without rerunning init. Conditional on managed-firmware bootstrap failure; source-only.
+**[GD15684](AROS-graphics-desktop.md#gd15684)** — GV100/TU102/GA102 GR SM topology scoring divides by a per-GPC TPC count without checking for zero. The code path is established; occurrence on supported hardware is unverified and low confidence. Source-only.
+
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GK20A context and software-firmware parser)
 
 Read all 53 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxgk20a.c`, traced its selected firmware-generated context lists and callers, and rechecked GD15677 through the GK20A instance-memory path. Added conditional finding GD15678 for the 16-class parser boundary and ignored parser errors; no firmware blob containing that count was established. Graphics/Desktop body coverage is now **585,900/589,956 lines (99.31%)** and **5,334/5,493 represented paths (97.11%)**. The additive three-area body measure is **3,144,858/3,233,240 (97.27%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gk20a-context-main-and-software-firmware-parser-pass-one-newly-represented-path-53-c-code-lines-gd15678-added-gd15677-scope-expanded-2026-12-09).
@@ -22856,3 +22863,8 @@ Re-read selected `gp108.c` (already body-credited in Other Drivers), checked v2 
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau GP10B GR reconciliation)
 
 Re-read selected `gp10b.c` (already body-credited in Other Drivers), checked its Tegra topology/context and paired GM20B/GP10B ACR descriptors, and traced shared GD15677/GD15678/GD15682/GD15683 paths. The no-firmware callback returns `-ENODEV`, excluding GD15676. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gp10b-gr-tegra-descriptor-and-shared-acrloader-reconciliation-gd15676gd15677gd15678gd15682gd15683-rechecked-no-new-finding-or-loc-credit-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated.
+
+
+## Graphics/Desktop review note — 2026-12-09 (Nouveau GV100 GR topology scoring)
+
+Re-read selected `gv100.c` (already body-credited in Other Drivers), rechecked OD11191 and the shared GD15677/GD15678/GD15682/GD15683 paths, and added GD15684 for the distinct per-GPC zero-TPC denominator. Hardware reachability remains unestablished. No unique-source coverage credit. See [GD15684](AROS-graphics-desktop.md#gd15684) and the [GV100 ledger entry](AROS-graphics-desktop-coverage.md#nouveau-gv100-gr-trap-scg-topology-scoring-and-firmware-reconciliation-gd15676gd15677gd15678gd15682gd15683-rechecked-gd15684-added-no-unique-loc-credit-2026-12-09). The Graphics/Desktop line denominator remains unreconciled.
