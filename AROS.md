@@ -22565,3 +22565,7 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 ## Other Drivers finding added — 2026-12-09
 
 **[OD11931](AROS-other-drivers.md#od11931)** — SuperSpeed hub initialization tests the descriptor type byte after a failed prefix read, before checking `ioerr`; the byte may be indeterminate and controls whether the read failure is logged. Initialization still fails; impact is limited to unreliable diagnostics. Source-only.
+
+## Graphics/Desktop coverage update — 2026-12-09 (GadTools ListView body pass)
+
+Read the complete pinned `workbench/libs/gadtools/listviewclass.c` body (778 `cloc 2.06` C code lines) and checked its selected manifest/method registration and direct callers. Rechecked GD10503, GD15105, and GD5775; no new candidate was established. This advances Graphics/Desktop source-body coverage to 574,275/589,956 lines (97.34%) and its represented-path measure to 5,316/5,493 (96.78%). The additive three-area body measure is 3,133,055/3,233,203 (96.90%); shared paths may be counted more than once. File percentages apply only to represented ledger paths, not a reconciled subsystem-wide denominator. See the [coverage ledger](AROS-graphics-desktop-coverage.md#gadtools-listview-class-full-body-and-caller-reconciliation-gd10503gd15105gd5775-rechecked-no-new-gd-2026-12-09).
