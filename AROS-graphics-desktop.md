@@ -30516,3 +30516,7 @@ Read the complete pinned `ctxgf108.c` body and traced its descriptor, attribute/
 ## GD15676 related-source reconciliation — GK110/GK110B context tables (no separate finding)
 
 Read the complete pinned `ctxgk110.c` body and traced its context descriptor and shared register packs into both GK110 and GK110B descriptors. No separate defect was established; the common non-firmware FECS timeout remains GD15676. See the [GK110 context coverage record](AROS-graphics-desktop-coverage.md#nouveau-gk110-context-tables-and-generation-callbacks-full-bodycaller-pass-one-newly-represented-path-810-c-code-lines-no-new-gd-2026-12-09). No GPU operation or build was exercised; source-only.
+
+## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GK208 context tables)
+
+Read all 520 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/engine/gr/ctxgk208.c`, traced its selected GK208 descriptor and shared context-generation helpers, and rechecked GD15676. No separate defect was established. Graphics/Desktop body coverage is now **584,616/589,956 lines (99.09%)** and **5,327/5,493 represented paths (96.98%)**. The additive three-area body measure is **3,143,574/3,233,240 (97.23%)**; shared paths may be counted more than once. These ledger measures do not establish subsystem-wide selected-file or caller/configuration/platform closure. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gk208-context-tables-and-generator-caller-pass-one-newly-represented-path-520-c-code-lines-no-new-gd-2026-12-09).
