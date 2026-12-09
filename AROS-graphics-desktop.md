@@ -10105,17 +10105,19 @@ The same helper is also used by the optional MMU-range configuration parser. `Bu
 
 **Trigger and consequence:** open the optional `vmm.library` path so it starts the handler with NULL parameters, and let the preceding initialization reach the unconditional `FilePart()` call. The manager dereferences NULL before `Init_VM_Manager()` returns, so it never sends the ready or failed startup message and the library's `WaitPort()` remains blocked. Standard commodity startup supplies non-NULL parameters and does not take this path. **Affected configuration:** explicitly built/used VMM library target (`workbench/system/VMM/vmm.lib/mmakefile.src`); this is not a claim about the default Workbench handler startup. **Confidence:** high for the explicit NULL message and unguarded dereference/handshake ordering; no library open or task behavior was exercised. Guard the diagnostic and all later preferences-path uses when `CxParams` is NULL, or provide library-mode defaults. Source-only; see the [NULL-parameter library-start caller recheck](AROS-graphics-desktop-coverage.md#gd6333-library-null-parameter-recheck).
 
-## GD6334
+## GD6334 — withdrawn
 
-**Indexed summary:** VMM memory usage can dereference a missing tracked task name.
+The earlier candidate relied on `CreateTrackInfo()` adding a tracking node with a NULL `TaskName`, then `VMUsageInfo()` dereferencing that pointer. That state is possible if `EnterTaskName()` fails at `workbench/system/VMM/mem_tracking.c:153-162`; `VMUsageInfo()` does dereference each node's `TaskName` at `:302-307`.
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2400`](AROS-graphics-desktop-coverage.md#L2400). Recheck the cited note and its scope before treating this candidate as confirmed.
+However, the only checked-in caller of `CreateTrackInfo()` is `_CreateTrackInfo` from `workbench/system/VMM/m68k/mem_trace.asm:53,393`. The selected AROS handler manifest lists `mem_tracking.c` but no `mem_trace.asm` (`workbench/system/VMM/mmakefile.src:4-37`), and the selected `patches_aros.c` implementation of `AllocMemPatch()` is an empty stub (`:111-121`). The checked-in AROS build therefore has no established path that populates `TrackAllocList` through this failure sequence. `VMUsageInfo()`'s NULL dereference is not promoted as an AROS bug without a selected producer. This entry is retained only as audit history; it is withdrawn from the active index. No allocation failure or runtime behavior was exercised; source-only.
 
 ## GD6335
 
-**Indexed summary:** VMM memory usage can leave clients waiting after result-list allocation failure.
+**VMM usage queries can wait forever when the result-list allocation fails.**
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2400`](AROS-graphics-desktop-coverage.md#L2400), [`AROS-graphics-desktop-coverage.md:L2404`](AROS-graphics-desktop-coverage.md#L2404), [`AROS-graphics-desktop-coverage.md:L2571`](AROS-graphics-desktop-coverage.md#L2571). Recheck the cited note and its scope before treating this candidate as confirmed.
+In `workbench/system/VMM/mem_tracking.c:293-299`, `VMUsageInfo()` allocates the returned `struct List`. If `DoOrigAllocMem()` fails, it returns immediately before reaching the reply signal at `:311-313`. `VM_Manager()` dispatches `VMCMD_AskVMUsage` to this function and unconditionally sets `NoReply = TRUE` (`workbench/system/VMM/VM_Manager.c:349-354`), so the normal message-reply path is suppressed even when `VMUsageInfo()` returned early. Both maintained clients submit a nonzero reply signal and wait for it: the GUI client at `workbench/system/VMM/tools/VMMUsage.c:244-262`, and the CLI at `VMMUsageCLI.c:37-56`.
+
+**Trigger and consequence:** while the VMM handler is running, issue a usage query when allocation of the result-list header fails. The manager neither signals the requester nor returns through its normal reply path; either maintained client remains blocked in `Wait()` for that request. The allocation-failure branch leaves the output list unset, and neither client gets a chance to handle the failed response. **Affected configuration:** the VMM handler plus a usage-query client; `VMMUsage` and `VMMUsageCLI` are optional standalone targets (`workbench/system/VMM/tools/makefile` and `workbench/system/VMM/tools/makefile.gcc`), so no default-image inclusion is claimed. The public query structure and command are declared in `workbench/system/VMM/include/VMM_Stat.h:72-93`. **Confidence:** high for the source control flow and signal wait; allocation failure and client blocking were not induced. Initialize the output to NULL and send a failure reply/signal on every path, then have clients handle a failed result. Source-only; see the [VMM usage-query caller recheck](AROS-graphics-desktop-coverage.md#gd6335-result-allocation-failure-recheck).
 
 <a id="gd6336"></a>
 ## GD6336
