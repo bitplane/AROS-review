@@ -10098,11 +10098,12 @@ The same helper is also used by the optional MMU-range configuration parser. `Bu
 
 **Trigger and consequence:** submit an ARexx command containing a token longer than its selected destination, or start the handler with an MMU config line whose parsed field exceeds 19 characters. The copy and NUL terminator write past the local array, potentially damaging adjacent stack state or faulting the VMM task. **Affected configuration:** VMM handler ARexx interface; additionally, builds that load `ENV:VMM_MMU.config` for the MMU-table path. **Confidence:** high for the unchecked copies and size boundaries; no oversized message or malformed config was used. Pass each destination's capacity to the helper, reject overlong tokens, and validate the MMU fields before copying. Source-only; see the [shared token-extraction caller census](AROS-graphics-desktop-coverage.md#gd6332-token-copy-caller-recheck).
 
-## GD6333
+<a id="gd6333"></a>
+## GD6333 — optional VMM library startup dereferences absent commodity parameters before replying [conditional]
 
-**Indexed summary:** VMM startup dereferences absent commodity parameters on its library-start path.
+`Init_VM_Manager()` explicitly permits `CxParams == NULL` for startup from `vmm.library` and guards the initial commodity setup accordingly (`workbench/system/VMM/VM_Manager_Init.c:441-459`). Later, after config loading and other setup, it unconditionally evaluates `FilePart(CxParams->PrefsPath)` as an argument to `bug()` (`:671-680`). The library starter constructs the startup message with `StartupParams = 0`, sends it to the manager, and waits on its starter port (`workbench/system/VMM/vmm.lib/vmm_init.c:47-57`). The manager calls `Init_VM_Manager()` before constructing the ready/failed reply (`workbench/system/VMM/VM_Manager.c:601-639`).
 
-**Surviving review evidence:** [`AROS-graphics-desktop-coverage.md:L2398`](AROS-graphics-desktop-coverage.md#L2398), [`AROS-graphics-desktop-coverage.md:L2404`](AROS-graphics-desktop-coverage.md#L2404). Recheck the cited note and its scope before treating this candidate as confirmed.
+**Trigger and consequence:** open the optional `vmm.library` path so it starts the handler with NULL parameters, and let the preceding initialization reach the unconditional `FilePart()` call. The manager dereferences NULL before `Init_VM_Manager()` returns, so it never sends the ready or failed startup message and the library's `WaitPort()` remains blocked. Standard commodity startup supplies non-NULL parameters and does not take this path. **Affected configuration:** explicitly built/used VMM library target (`workbench/system/VMM/vmm.lib/mmakefile.src`); this is not a claim about the default Workbench handler startup. **Confidence:** high for the explicit NULL message and unguarded dereference/handshake ordering; no library open or task behavior was exercised. Guard the diagnostic and all later preferences-path uses when `CxParams` is NULL, or provide library-mode defaults. Source-only; see the [NULL-parameter library-start caller recheck](AROS-graphics-desktop-coverage.md#gd6333-library-null-parameter-recheck).
 
 ## GD6334
 
