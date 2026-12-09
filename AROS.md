@@ -22716,7 +22716,7 @@ Read all 73 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/eng
 
 ## Graphics/Desktop finding added — 2026-12-09
 
-**[GD15678](AROS-graphics-desktop.md#gd15678)** — GK20A and GM20B reject a method netlist with exactly 16 class runs, then suppress the parser error and silently omit those initialization commands. Conditional on that firmware content or a software-netlist allocation failure; no firmware blob was inspected. Source-only.
+**[GD15678](AROS-graphics-desktop.md#gd15678)** — Nouveau firmware method conversion can report success while omitting method initialization after an exactly-16-class list or allocation failure. Traced in GK20A/GM20B, GM200-loader families, and GA102/103/104/106/107; conditional on firmware contents or allocation failure. Source-only.
 **[GD15679](AROS-graphics-desktop.md#gd15679)** — G84/GT200/GT215/MCP89 TLB flush can return success after its completion wait times out; VMM then skips fallback invalidation and proceeds to DMA-unmap the page. Conditional hardware timeout; source-only.
 **[GD15680](AROS-graphics-desktop.md#gd15680)** — G84-family TLB flush holds an irq-saving spinlock across two polling waits of up to two seconds each, potentially deferring local interrupts for close to four seconds. Conditional on a prolonged GR/TLB wait; source-only.
 
@@ -22823,3 +22823,8 @@ Re-read selected `gk20a.c` (already body-credited in Other Drivers), rechecked t
 ## Graphics/Desktop review note — 2026-12-09 (Nouveau GM107 GR cross-area reconciliation)
 
 Re-read selected `gm107.c` (already body-credited in Other Drivers), reconciled its bounded BIOS register-table path, and rechecked shared GD15676/GD15677/GD15682/GD15683 paths. GM107 selects the GF100 generic firmware/no-firmware loader, not the GK20A netlist parser. No new finding or unique-source line credit. See the [coverage ledger](AROS-graphics-desktop-coverage.md#nouveau-gm107-gr-descriptor-bios-callbacks-and-shared-initialization-reconciliation-no-new-finding-or-loc-credit-gd15676gd15677gd15682gd15683-rechecked-2026-12-09). Graphics/Desktop line denominator remains unreconciled; no percentage is updated.
+
+
+## Graphics/Desktop review note — 2026-12-09 (GD15678 GM200/GA102 caller scope expansion)
+
+The GM200 GR re-read traced `gm200_gr_load()` into the shared method converter and through the common context generator's empty `.mthd` fallback. A separate GA102 trace confirmed region 7 calls the same converter and ignores its return. Expanded GD15678 to these selected firmware callers and their affected families; no new finding ID or coverage credit. See [GD15678](AROS-graphics-desktop.md#gd15678) and the [GM200 loader ledger entry](AROS-graphics-desktop-coverage.md#nouveau-gm200-gr-acr-loader-topology-maps-and-method-list-fallback-reconciliation-gd15677gd15678gd15682gd15683-rechecked-gd15678-scope-expanded-no-new-finding-or-loc-credit-2026-12-09).
