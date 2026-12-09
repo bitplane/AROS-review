@@ -18447,6 +18447,7 @@ Datatype aggregate scope correction (2026-11-09; no source-body/LOC credit): con
 
 **[FS-088](AROS-filesystems.md#fs-088) — Read-only NTFS places `ERROR_DISK_WRITE_PROTECTED` in `dp_Res1`; DOS treats the positive value as bytes written. Buffered output can therefore be cleared and reported successful without reaching disk. Conditional on using the built NTFS handler; source-only.**
 **[FS-089](AROS-filesystems.md#fs-089) — AFS leaks its handler allocation on failed startup, and can also leak its timer port and signal when timer setup fails. Conditional on an AFS startup failure; source-only.**
+**[FS-090](AROS-filesystems.md#fs-090)** — FAT can retain the DOS-list write lock when an unsupported internal volume-change subtype reaches its private packet handler. The maintained producer uses only the two supported subtypes; source-only.
 **[FS-047](AROS-filesystems.md#fs-047-pfs3-does-not-check-its-internal-message-port-allocations) — PFS3/PFS3DS do not check their notification and sleep-port allocations; a failed allocation is dereferenced after the handler has replied that startup succeeded. Requires a requested PFS3/PFS3DS mount and memory or signal exhaustion; source-only.**
 **[GD15088](AROS-graphics-desktop.md#gd15088) — VC4 display DMA timeout clears the busy state and releases/reuses resources even when the DMA channel failed to quiesce. Conditional on a transfer failure followed by hardware reset failure; optional Raspberry Pi VC4 Gallium HIDD. Source-only.**
 
