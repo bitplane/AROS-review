@@ -22987,6 +22987,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Graphics/Desktop follow-up — 2026-12-10
 
 **[GD15690](AROS-graphics-desktop.md#gd15690)** — BetterString deletes selected text before growing its content buffer for pasted replacement text; if that allocation fails, the deletion remains and the action still reports as handled. Under the same memory pressure, its undo snapshot may also be lost. Conditional on selected text and allocation failure; source-only.
+**[GD15691](AROS-graphics-desktop.md#gd15691)** — BetterString returns only the last nonempty `CHRS` chunk from a multi-chunk clipboard stream and retains earlier chunk buffers in its shared pool. Conditional on a multi-chunk FTXT clipboard input; source-only.
 
 ## Exec/Kernel follow-up — 2026-12-10
 
