@@ -23008,3 +23008,4 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-10
 
 **[EK11294](AROS-exec-kernel.md#ek11294)** — `getdelim()` and `getline()` return a partial record as success when the underlying stream errors after yielding data, despite the stream error flag and errno being set. Conditional on a backend read failure after partial input; source-only.
+**[EK11295](AROS-exec-kernel.md#ek11295)** — POSIXC `fgets()` returns partial input as success after a DOS backend read error and does not set the stream error flag; short input may be marked as EOF. Conditional on a backend error after partial input; source-only.
