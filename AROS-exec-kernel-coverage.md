@@ -14395,6 +14395,7 @@ POSIXC stdio input/output/status full-body pass (EK10651 added; 2026-11-03; seve
 | `compiler/crt/posixc/rewind.c` | 7 | Full 46-line body read; delegates to `fseek(stream, 0, SEEK_SET)` then clears EOF/error flags; no checked-in direct caller beyond CRT tests. |
 | `compiler/crt/posixc/ferror.c` | 7 | Full 48-line body read; returns only the stream error flag; EK10651 cross-check. |
 | `compiler/crt/posixc/fread.c` | 41 | Full body read; DOS read errors set errno and stream error flag; short reads set EOF status. |
+| `compiler/crt/posixc/fgets.c` | 45 | Full 101-line body rechecked with DOS `FGets()`/`FGetC()`; partial read errors return a buffer without stream error state (EK11295); the size-one overflow is EK10652. |
 | `compiler/crt/posixc/fwrite.c` | 40 | Full 82-line body read; DOS error maps errno but omits stream error flag; EK10651 added. |
 | `compiler/crt/posixc/getdelim.c` | 62 | Full 117-line body read; null arguments, initial allocation, growth, overflow, and partial-input error return checked (EK11294). |
 | `compiler/crt/posixc/getline.c` | 8 | Full 49-line body read; delegates to `getdelim()` with newline delimiter. |
@@ -21845,3 +21846,7 @@ Rechecked the affected-build condition for the task-storage free-list race. `rom
 ### POSIXC `getdelim()` input-error return recheck (EK11294 added; no body/path/LOC credit; 2026-12-10)
 
 Re-traced `getdelim()`'s EOF branch through selected `fgetc()` and the shared `__getc.c` implementation. A nonzero DOS `IoErr()` sets `__POSIXC_STDIO_ERROR` before `fgetc()` returns `EOF`; if the current call has already accumulated bytes, `getdelim()`'s `len == 0` check is false and it returns the partial count after adding a NUL terminator. The stream error flag and mapped `errno` remain set. `getline()` delegates to `getdelim()`, so it shares the result. This contradicts their documented error return contract on a backend failure after partial input. Added EK11294 to the report and index. The function bodies and paths already had full credit; no source-body, represented-path or LOC totals change. No stream failure, application, or build was exercised; source-only.
+
+### POSIXC `fgets()` partial-read error propagation recheck (EK11295 added; no new body/path/LOC credit; 2026-12-10)
+
+Re-read the POSIXC `fgets()` return branch against DOS `FGets()`, DOS `FGetC()` and the DOS buffered read helper. `FGetC()` returns `EOF` both at normal end-of-file and when `vbuf_fetch()` reports a read error; `FGets()` does not inspect `IoErr()` and returns a nonempty buffer after either condition. POSIXC `fgets()` maps `IoErr()` only when `FGets()` returns NULL, so its non-NULL partial buffer path returns success without `__POSIXC_STDIO_ERROR`; a short non-newline result can instead set the EOF flag. Added EK11295; the same body already has full source/path credit in the 2026-11-03 selected POSIXC stdio pass, so no totals change. No backend error, stream, application or build was exercised; source-only.
