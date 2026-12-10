@@ -23043,3 +23043,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Graphics/Desktop follow-up — 2026-12-10
 
 **[GD15696](AROS-graphics-desktop.md#gd15696)** — The standalone legacy Muimaster test uses `CL_DropText->mcc_Class` without checking whether `MUI_CreateCustomClass()` returned NULL. Conditional on class creation failure in the old SMakefile test target; sample-only, not a current AROS MetaMake or default-product path; source-only.
+
+## Exec/Kernel follow-up — 2026-12-10
+
+**[EK11305](AROS-exec-kernel.md#ek11305)** — AROS POSIXC `getopt_long()` routes option-error messages to an empty `warnx()` stub even when `opterr` is enabled, so invalid or incomplete options return an error code without the requested explanation. Conditional on use of the public POSIXC implementation; no direct AROS-target caller was found; source-only.
