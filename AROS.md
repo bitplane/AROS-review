@@ -20112,7 +20112,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 
 **[EK506](AROS-exec-kernel.md#ek506-hosted-bootstrap-config-arguments-allocation-failure)** — With a custom Unix/MinGW hosted config containing a first, nonempty `arguments` directive, host allocation failure leaves the destination NULL for the following copy and can terminate bootstrap. The checked-in configs do not enable the directive; source-only, not reproduced.
 
-**[OD11819](AROS-other-drivers.md#od11819-i8042-mouse-probe-discards-keyboard-scancodes)** — The selected PC i8042 mouse probe drains unclassified controller bytes. A pending keyboard scan code can be lost; IRQ suppression is directly supported on non-ExecSMP builds, while x86-64 ExecSMP also depends on routing/timing not established from source. Conditional on keyboard input during the probe; source-only, not reproduced.
+**[OD11819](AROS-other-drivers.md#od11819-i8042-mouse-probe-discards-keyboard-scancodes)** — The selected PC i8042 mouse probe consumes unclassified shared-buffer bytes. A pending keyboard scan can be lost, and a scan consumed as the auxiliary-port or BAT response can abort mouse initialization or be mistaken for success. IRQ routing remains conditional on x86-64 ExecSMP. Source-only, not reproduced.
 **[OD2320](AROS-other-drivers.md#od2320)** — If either PC i8042 controller task cannot be created, its constructor waits for a completion signal that no task can send, blocking driver initialization. Conditional on task-creation failure; source-only.
 **[OD2321](AROS-other-drivers.md#od2321)** — Early keyboard-worker resource failures dereference its unset parent-task field before sending completion, leaving the constructor blocked. Conditional on setup failure; source-only.
 **[OD3345](AROS-other-drivers.md#od3345)** — After PC IRQ-node allocation fails, the i8042 keyboard HIDD can still be published without an IRQ handler; later removal reaches EK09’s NULL-token fault. Conditional on allocation failure and removal; source-only.
@@ -22553,7 +22553,7 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[EK11275](AROS-exec-kernel.md#ek11275)** — POSIXC exposes multiple required `_SC_*` queries, including `_SC_CHILD_MAX`, `_SC_OPEN_MAX`, `_SC_STREAM_MAX`, `_SC_TZNAME_MAX`, and `_SC_VERSION`, but `sysconf()` rejects them with `EINVAL`. Source-only.
 **[EK11276](AROS-exec-kernel.md#ek11276)** — stdc `clock()` returns `DateStamp()` elapsed wall time rather than processor time, so standard CPU-time measurements include idle and blocked time. Conditional on clients relying on the C/POSIX contract; source-only.
 **[EK11277](AROS-exec-kernel.md#ek11277)** — POSIXC `popen()` returns NULL without setting `errno` when asynchronous `SystemTagList()` startup fails, leaving the caller's previous error value in place. Source-only.
-**[OD11930](AROS-other-drivers.md#od11930)** — i8042 mouse initialization consumes shared-buffer keyboard bytes, losing a key transition or misreading a scan as the mouse BAT response; a non-`0xAA` byte makes it remove the mouse IRQ handler. Conditional on a pending scan during initialization; IRQ routing matters under ExecSMP. Source-only.
+**[OD11930](AROS-other-drivers.md#od11930)** — Duplicate of OD11819; the reset/BAT-specific consequences are consolidated under that canonical finding. Retained as a compatibility anchor.
 
 ## Graphics/Desktop finding added — 2026-12-09
 
