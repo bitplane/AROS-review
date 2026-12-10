@@ -23001,3 +23001,4 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Other Drivers follow-up — 2026-12-10
 
 **[OD11951](AROS-other-drivers.md#od11951)** — CDVDFS documents and accepts `cdcontrol unicodetable`, but the handler has no matching `CDCMD_UNICODETABLE` dispatch and rejects the request with error 999; the utility still exits with status zero. Optional `cdcontrol` target; source-only.
+**[OD11952](AROS-other-drivers.md#od11952)** — Disposing a disconnected nested USB hub frees its child-pointer array without disposing the downstream device objects, retaining their allocations, owned resources, and USB library open-count contributions. Conditional on a nested hub with an enumerated child; optional `hidd-usb` target; source-only.
