@@ -22993,4 +22993,4 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-10
 
 **[EK11291](AROS-exec-kernel.md#ek11291)** — Sam460 startup can wrap its Fast RAM region endpoint at 4 GiB; larger decoded bank totals can also wrap the byte-size argument. Conditional on a PPC460 memory layout reaching that range; source-only.
-**[EK11292](AROS-exec-kernel.md#ek11292)** — A clean i386-PC kernel make can evaluate architecture include flags before their generated files exist, leaving the current compile with generic sample headers. Source-level build candidate; the exact compile outcome was not reproduced.
+**[EK11292](AROS-exec-kernel.md#ek11292)** — Clean i386-PC and m68k-Amiga kernel builds can evaluate architecture include flags before their generated files exist, leaving compilation with generic sample headers. Source-level build candidate; exact compile outcomes were not reproduced.
