@@ -14396,7 +14396,7 @@ POSIXC stdio input/output/status full-body pass (EK10651 added; 2026-11-03; seve
 | `compiler/crt/posixc/ferror.c` | 7 | Full 48-line body read; returns only the stream error flag; EK10651 cross-check. |
 | `compiler/crt/posixc/fread.c` | 41 | Full body read; direct `FRead()` error sentinel sets errno/error flag, but underlying DOS `Read()` failures are normalized to EOF by `vbuf_fetch()` and misclassified by the short-count path (EK11296). |
 | `compiler/crt/posixc/fgets.c` | 45 | Full 101-line body rechecked with DOS `FGets()`/`FGetC()`; partial read errors return a buffer without stream error state (EK11295); the size-one overflow is EK10652. |
-| `compiler/crt/posixc/fwrite.c` | 40 | Full 82-line body read; DOS error maps errno but omits stream error flag; EK10651 added. |
+| `compiler/crt/posixc/fwrite.c` | 40 | Full 82-line body read; DOS error maps errno but omits stream error flag (EK10651); a later block failure discards prior successful-element count (EK11297). |
 | `compiler/crt/posixc/getdelim.c` | 62 | Full 117-line body read; null arguments, initial allocation, growth, overflow, and partial-input error return checked (EK11294). |
 | `compiler/crt/posixc/getline.c` | 8 | Full 49-line body read; delegates to `getdelim()` with newline delimiter. |
 
@@ -21858,3 +21858,7 @@ Corrected the earlier blanket note that DOS read errors set the POSIXC stream er
 ### POSIXC `vfscanf()` input-error result recheck (no new finding or body/path/LOC credit; 2026-12-10)
 
 Checked the selected `VFSCANF_DIRECT_DOS` callback path against `__getc.c` and the shared stdc `__vcscan()` result logic. A DOS input error sets `__POSIXC_STDIO_ERROR` in the callback and returns `EOF`; `__vcscan()` returns `EOF` when no assignment has completed and returns the completed assignment count otherwise (`compiler/crt/posixc/vfscanf.c:165-174`; `compiler/crt/stdc/__vcscan.c:565-568`). Thus no additional input-error result defect was established. The `vfscanf.c` BUG comment claiming it returns zero on stream error is stale and does not match this path; the ignored pre-read `Flush()` failure remains EK10654. Bodies and paths are already credited. No stream error or scan was induced; source-only.
+
+### POSIXC `fwrite()` partial element-count failure recheck (EK11297 added; no new body/path/LOC credit; 2026-12-10)
+
+Re-read the DOS `FWrite()` block loop and POSIXC wrapper result mapping. `FWrite()` returns `EOF` immediately on a later `FWriteChars()` failure, without returning its loop index; POSIXC converts that sentinel to zero even if earlier complete elements were accepted. Added EK11297 for the lost completed-element count, separate from EK10651's missing stream error indicator. Updated the per-file ledger row. Bodies and paths were credited previously; no source-body, represented-path or LOC totals change. No write failure or build was exercised; source-only.
