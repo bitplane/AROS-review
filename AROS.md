@@ -23013,3 +23013,8 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 **[EK11297](AROS-exec-kernel.md#ek11297)** — If a later DOS block write fails, POSIXC `fwrite()` returns zero and loses the count of earlier successful elements. Conditional on a later write/flush failure; distinct from EK10651's missing stream error flag. Source-only.
 **[EK11298](AROS-exec-kernel.md#ek11298)** — POSIXC `fseek()` beyond EOF on a writable stream writes zero-filled gap data before returning, immediately extending the file. Confirmed with the RAMFS handler; distinct from the seek/write-error and concurrent EOF-snapshot findings. Source-only.
 **[EK11299](AROS-exec-kernel.md#ek11299)** — POSIXC read-only `fseek()` beyond EOF fails on RAMFS because the handler rejects past-end positions and the engine only zero-fills writable streams. Conditional on a read-only file and a handler with this seek limitation; source-only.
+
+
+## Exec/Kernel follow-up — 2026-12-10
+
+**[EK11300](AROS-exec-kernel.md#ek11300)** — POSIXC applies O_APPEND only with a one-time seek at open; after lseek/fseek changes the file position, descriptor and stdio writes can overwrite from that position instead of appending. Also affects O_APPEND enabled later through F_SETFL. Confirmed on the source path for RAMFS; source-only.
