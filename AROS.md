@@ -20349,7 +20349,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD6318](AROS-graphics-desktop.md#gd6318) — G.72x WAV treats the auxiliary-block byte count as signed and decodes from before the input block.** Source-only; see the detailed finding and coverage ledger.
 **[GD6319](AROS-graphics-desktop.md#gd6319) — Wanderer Preferences truncates 64-bit AvailMem values in screen-title memory fields.** Source-only; see the detailed finding and coverage ledger.
 **[GD6320](AROS-graphics-desktop.md#gd6320) — Intuition signed queue fields reject high message-queue limits.** Source-only; see the detailed finding and coverage ledger.
-**[GD6322](AROS-graphics-desktop.md#gd6322) — VMM partition paging cleanup calls `CloseDevice()` with a NULL request after setup allocation failure.** Source-only; see the detailed finding and coverage ledger.
+**[GD6322](AROS-graphics-desktop.md#gd6322) — VMM partition-mode paging cleanup calls `CloseDevice()` with a NULL request after setup allocation failure.** Source-only; see the detailed finding and coverage ledger.
 **[GD6323](AROS-graphics-desktop.md#gd6323) — VMM timer cleanup waits forever after timer-request allocation failure, blocking statistics startup.** Source-only; see the detailed finding and coverage ledger.
 **[GD6325](AROS-graphics-desktop.md#gd6325) — VMM debug consistency checker writes beyond its per-buffer free-chunk snapshot.** Source-only; see the detailed finding and coverage ledger.
 **[GD6327](AROS-graphics-desktop.md#gd6327) — VMM statistics dereferences NULL when default screen acquisition fails.** Source-only; see the detailed finding and coverage ledger.
