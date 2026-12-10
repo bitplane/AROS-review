@@ -113,9 +113,9 @@ A further selected PC caller is RTL8029, whose existing driver-level finding is 
 LPe32002 is another selected PC caller: `lpe_request_irq()` ignores the token stored by `AddIntServer(INTB_KERNEL + unit->lpeu_IRQ, ...)`, sets `lpeu_IntsAdded`, and reports success (`workbench/devs/networks/lpe32002/lpe32002_hw.c:701-712`; caller `lpe32002_init.c:333-356`). The selected PC kernel can return NULL for an out-of-range IRQ or interrupt-node allocation failure (`arch/all-pc/kernel/addirqhandler.c:79-110`). LPe32002 Close/unit teardown later routes that NULL token through `RemIntServer()` (`lpe32002_hw.c:714-724`; `workbench/devs/networks/lpe32002/unit.c:833-836`), reaching the same dereference. Driver-specific effects are recorded once in OD11918; no additional EK finding is added. The explicit LPe32002 module target is named for i386 and x86_64 (`workbench/devs/networks/lpe32002/mmakefile.src:4-5,20-23`).
 
 <a id="ek10"></a>
-### EK10 — IRQ handler data update races with IRQ execution/removal [high impact, high confidence; SMP]
+### EK10 — Historical alias for EK8774
 
-`rom/kernel/modifyirqhandler.c:63-73` uses local `Disable()` but no `kb_IntrSpinLock`. IRQ execution walks handlers under that lock in read mode (`rom/kernel/addirqhandler.c:154-173`), and removal takes it in write mode (`rom/kernel/remirqhandler.c:60-77`). Trigger: modify on one CPU while IRQ executes or removes the node on another. Consequence: handler can observe a mixed pair of old/new data pointers, or modifier can write into freed node memory.
+EK10 was the earlier short-form description of the `KrnModifyIRQHandler()` data race. The authoritative finding is [EK8774](#ek8774), which traces the generic ExecSMP and unlocked PC dispatch paths, affected configurations, and conditional caller-owned data lifetime. EK10 is retained for legacy cross-references and is not a separate candidate.
 
 <a id="ek11"></a>
 ### EK11 — Legacy alias for the ExecSMP exception-handler snapshot cap; see EK9100
