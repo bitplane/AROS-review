@@ -18534,6 +18534,8 @@ Datatype aggregate scope correction (2026-11-09; no source-body/LOC credit): con
 
 **[OD2956](AROS-other-drivers.md#od2956) — OHCI root-hub port methods index MMIO without validating the port.** Port zero maps `HcRhPortStatus[port - 1]` to the preceding `HcRhStatus`; `PortReset()` also accepts ports above the descriptor count. Normal selected hub loops use valid 1-based ports, so this requires a direct caller passing an invalid port. Source-only.
 
+**[OD9883](AROS-other-drivers.md#od9883) — OHCI can miss replaying a root-hub change across a concurrent resume.** Requires a later off/on transition and cross-CPU overlap in a custom ExecSMP build that includes the OHCI HIDD; no checked-in ExecSMP product route or repeated in-tree transition is established. Subsequent controller notification may recover the scan. Source-only.
+
 **[OD2959](AROS-other-drivers.md#od2959) — OHCI WDH completion handling can follow a completed descriptor into pipe/HID state freed by concurrent disposal.** Requires the optional OHCI HIDD in an ExecSMP configuration, a matching controller, and cross-CPU completion/disposal overlap. No checked-in ExecSMP product route to this HIDD is established; custom/explicit configuration only. Source-only.
 
 **[EK10945](AROS-exec-kernel.md#ek10945) — VMM library startup leaks its result message on InitReady and InitFailed; an OpenLibs() error strands the original request, and the MUI path can leave a published commodities port pointing at its exited starter task. Optional VMM startup paths; distinct from EK428 and EK9488. Source-only.**
