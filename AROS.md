@@ -11494,7 +11494,7 @@ EK8780 disposition (2026-10-30): withdrew the OOP_GetMethod out-of-range-offset 
 
 **[EK11287](AROS-exec-kernel.md#ek11287) — m68kemu ASL requester creation treats tag-list copy allocation failure as an intentional NULL tag list:** native ASL can return a default-configured requester as success, losing the guest's requested tags. The x86-64 PC boot package selects m68kemu; the defect requires guest use with configuration tags and low-memory marshalling failure. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
-**[EK11289](AROS-exec-kernel.md#ek11289) — Removing a later IRQ or exception callback can invalidate a saved-successor list walk:** covers MinGW, non-ExecSMP generic dispatchers, and Efika. Conditional on a callback removing a later sibling; no maintained in-tree pair was established. EK11069 was consolidated here as a historical alias. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
+**[EK11289](AROS-exec-kernel.md#ek11289) — Removing a later IRQ or exception callback can invalidate a saved-successor list walk:** covers MinGW, non-ExecSMP generic dispatchers, and Efika. The PC override has a separate unlocked-chain finding under EK9263. Conditional on a callback removing a later sibling; no maintained in-tree pair was established. EK11069 was consolidated here as a historical alias. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 **EK11288 withdrawn as duplicate of EK9432 and EK9894; the NewStackSwap layout/callback details are incorporated into those findings.**
 
 
