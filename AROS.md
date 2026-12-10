@@ -23006,6 +23006,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 **[OD11953](AROS-other-drivers.md#od11953)** — AROSTCP’s default `debug_sana=1` retries its `OFFLINE|CONNECT|DISCONNECT` request after 17 SANA-II drivers reject a bit in that mask. Their ONLINE fallback can keep the retry going while up; with RTL8139’s synchronous path, the loop can keep `sana_poll()` from returning. Carrier-change callbacks are missed. Conditional on AROSTCP using an affected driver; source-only.
 
 **[OD11954](AROS-other-drivers.md#od11954)** — At the reviewed source pin, AROSTCP’s POSIXC fd.library read/write hooks use an unpinned socket pointer, and its ioctl hook accesses socket fields without synchronization; POSIXC `fcntl(F_GETFL/F_SETFL)` also reaches that hook; last close can free the socket before clearing the descriptor. Conditional on concurrent worker I/O/ioctl and owner `CloseSocket()`; optional integration; source-only. The later checkout adds validation and lifetime protection outside this finding’s source snapshot.
+**[OD11955](AROS-other-drivers.md#od11955)** — POSIXC `FIONBIO` updates the shared socket-state word without the `splnet()` lock, so a concurrent TCP state transition can be overwritten even while the socket remains alive. Conditional on concurrent socket operations; optional fd.library integration; source-only. The later checkout adds the missing state lock.
 
 ## Exec/Kernel follow-up — 2026-12-10
 
