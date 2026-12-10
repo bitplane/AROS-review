@@ -195,7 +195,7 @@
 
 **[EK373](AROS-exec-kernel.md#ek373) — WaitX reports successful exit when ReadArgs rejects the command line.** Source details and affected configuration are in the linked finding.
 
-**[EK814](AROS-exec-kernel.md#ek814) — Sam440 accepts IRQs outside the active UIC range.** PPC440 accepts 64–127 but never dispatches them; both variants index beyond the mask array for 128–239. Source details and affected configuration are in the linked finding.
+**[EK814](AROS-exec-kernel.md#ek814) — Sam440 accepts IRQs outside the active UIC range.** PPC440 accepts 64–127 but never dispatches them; both variants index beyond the mask array for 128–239. The selected PPC460 EMAC table supplies IRQ 144 by adding the UIC2 base twice; see OD11956 for that caller-specific defect.
 
 **[EK816](AROS-exec-kernel.md#ek816) — Efika last-handler removal can set the wrong main-IRQ disable bit, leaving IRQs 4–19 unmasked without a handler. The follow-on effect requires a pending/asserted source; no ordinary in-tree last-handler removal was established. See the [mask and caller trace](AROS-exec-kernel-coverage.md#L4640). Source-only.
 
@@ -23007,6 +23007,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 
 **[OD11954](AROS-other-drivers.md#od11954)** — At the reviewed source pin, AROSTCP’s POSIXC fd.library read/write hooks use an unpinned socket pointer, and its ioctl hook accesses socket fields without synchronization; POSIXC `fcntl(F_GETFL/F_SETFL)` also reaches that hook; last close can free the socket before clearing the descriptor. Conditional on concurrent worker I/O/ioctl and owner `CloseSocket()`; optional integration; source-only. The later checkout adds validation and lifetime protection outside this finding’s source snapshot.
 **[OD11955](AROS-other-drivers.md#od11955)** — POSIXC `FIONBIO` updates the shared socket-state word without the `splnet()` lock, so a concurrent TCP state transition can be overwritten even while the socket remains alive. Conditional on concurrent socket operations; optional fd.library integration; source-only. The later checkout adds the missing state lock.
+**[OD11956](AROS-other-drivers.md#od11956)** — The PPC460 EMAC unit table adds `INTR_UIC2_BASE` to an IRQ macro that already includes it, registering both units on IRQ 144. `KrnAddIRQHandler()` accepts that value, then the UIC enable path indexes past its four-word array; unit 1 also reuses EMAC0 instead of EMAC1. Conditional on loading the PowerPC EMAC device on PPC460EX-B; source-only. See EK814 for the kernel-side UIC bounds.
 
 ## Exec/Kernel follow-up — 2026-12-10
 
