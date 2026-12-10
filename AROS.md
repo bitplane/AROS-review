@@ -18538,6 +18538,8 @@ Datatype aggregate scope correction (2026-11-09; no source-body/LOC credit): con
 
 **[OD2959](AROS-other-drivers.md#od2959) — OHCI WDH completion handling can follow a completed descriptor into pipe/HID state freed by concurrent disposal.** Requires the optional OHCI HIDD in an ExecSMP configuration, a matching controller, and cross-CPU completion/disposal overlap. No checked-in ExecSMP product route to this HIDD is established; custom/explicit configuration only. Source-only.
 
+**[OD2960](AROS-other-drivers.md#od2960) — NVMe controller removal omits Root disposal and leaks the object allocation/class count.** The generic remove gate blocks while a child bus is registered; the conditional trigger is failed NVMe bus setup followed by a direct `HW_RemoveDriver()` call. No in-tree NVMe removal caller was found; source-only.
+
 **[EK10945](AROS-exec-kernel.md#ek10945) — VMM library startup leaks its result message on InitReady and InitFailed; an OpenLibs() error strands the original request, and the MUI path can leave a published commodities port pointing at its exited starter task. Optional VMM startup paths; distinct from EK428 and EK9488. Source-only.**
 
 **[EK10946](AROS-exec-kernel.md#ek10946) — `vmm.library` leaks its startup message and loaded handler if `CreateNewProc()` fails:** cleanup removes the starter port and closes DOS but does not free the message or unload the segment; `NP_FreeSeglist` only applies to a created process. Conditional on process creation failure after both allocations. Source-only.
