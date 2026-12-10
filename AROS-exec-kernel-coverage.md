@@ -14512,7 +14512,7 @@ This pass adds eight paths and 170 C/header lines to the Exec/Kernel checkpoint:
 
 
 <a id="posixc-signal-set-and-build-review-ek10659-ek10661"></a>
-POSIXC signal-set, mask and build-list pass (EK10659-EK10661 added; 2026-11-03; twelve previously uncredited paths, 227 C code lines): read all bodies for `sigaction`, `sigaddset`, `sigdelset`, `sigemptyset`, `sigfillset`, `sigismember`, `siglongjmp`, `sigpending`, `sigprocmask`, `sigsetjmp`, `sigsuspend` and `kill`; traced `raise()` and `signal()` dispatch in stdc and the shared signal data accessor. EK10659: membership uses the unshifted signal number as a mask, unlike add/delete. EK10660: set operations compute the word index without validating signal range against the fixed four-word sigset. EK10661: both signal-jump translation units are named in POSIXC's selected source list but unconditionally `#error`; `POSIXC_ARCH` provides no replacements, so module-build failure is inferred from the manifest. `sigpending()`'s empty set and `kill()`'s ENOSYS are documented platform limitations; `sigsetjmp`/`siglongjmp` are explicitly unimplemented per CPU, but their unconditional build inclusion is separately reported. `sigsuspend()`'s CTRL-C-only behavior is documented as the platform's synchronous-signal compromise; no extra finding added. No signal operation or build was run; source-only.
+POSIXC signal-set, mask and build-list pass (EK10659-EK10661 added; 2026-11-03; twelve previously uncredited paths, 227 C code lines): read all bodies for `sigaction`, `sigaddset`, `sigdelset`, `sigemptyset`, `sigfillset`, `sigismember`, `siglongjmp`, `sigpending`, `sigprocmask`, `sigsetjmp`, `sigsuspend` and `kill`; traced `raise()` and `signal()` dispatch in stdc and the shared signal data accessor. EK10659: membership uses the unshifted signal number as a mask, unlike add/delete. EK10660: set operations compute the word index without validating signal range against the fixed four-word sigset. The generic signal-jump C files are `#error` placeholders, but all nine CPU-specific POSIXC makefiles select assembly replacements; the generated module rules filter same-named generic objects when those architecture objects are present, so EK10661's claimed build failure is withdrawn. `sigpending()`'s empty set and `kill()`'s ENOSYS are documented platform limitations; `sigsuspend()`'s CTRL-C-only behavior is documented as the platform's synchronous-signal compromise. The later complete assembly-body pass found EK11302: nonzero `savesigs` is ignored by all selected `sigsetjmp()`/`siglongjmp()` pairs. No signal operation or build was run; source-only.
 
 | File | `cloc 2.06` C code lines | Review status and remaining scope |
 |---|---:|---|
@@ -14522,10 +14522,10 @@ POSIXC signal-set, mask and build-list pass (EK10659-EK10661 added; 2026-11-03; 
 | `compiler/crt/posixc/sigemptyset.c` | 11 | Full 43-line body read; clears all sigset words. |
 | `compiler/crt/posixc/sigfillset.c` | 13 | Full 50-line body read; fills all sigset words; no separate issue established. |
 | `compiler/crt/posixc/sigismember.c` | 14 | Full 46-line body read; bit query and range validation checked; EK10659-EK10660. |
-| `compiler/crt/posixc/siglongjmp.c` | 1 | Full 62-line translation unit read; unconditional `#error`, listed in selected manifest; EK10661. |
+| `compiler/crt/posixc/siglongjmp.c` | 1 | Full placeholder translation unit read; its `#error` is bypassed by selected CPU-specific assembly overrides; EK10661 withdrawn. |
 | `compiler/crt/posixc/sigpending.c` | 14 | Full 55-line body read; null validation and documented empty pending-set behavior checked. |
 | `compiler/crt/posixc/sigprocmask.c` | 42 | Full 95-line body read; mask update operation and old-mask output checked. |
-| `compiler/crt/posixc/sigsetjmp.c` | 1 | Full one-line translation unit read; unconditional `#error`, listed in selected manifest; EK10661. |
+| `compiler/crt/posixc/sigsetjmp.c` | 1 | Full placeholder translation unit read; its `#error` is bypassed by selected CPU-specific assembly overrides; EK10661 withdrawn. |
 | `compiler/crt/posixc/sigsuspend.c` | 38 | Full 97-line body read; temporary mask save/restore and CTRL-C wait checked. |
 | `compiler/crt/posixc/kill.c` | 11 | Full 46-line body read; explicit ENOSYS TODO, tracked as known incomplete API. |
 
@@ -21885,3 +21885,30 @@ Re-traced ftruncate()/ftruncate64() through __dos64_setfilesize() and the RAMFS 
 POSIXC recent stream-candidate pinned-source reconciliation (EK11294-EK11301; 2026-12-10; no new finding or body/path/LOC credit): verified the recently added findings against source files at `282a0454356dc2b9554ab023997d7f7ca24fc03e`, rather than the newer working checkout. EK11294-EK11299 remain consistent with the pinned implementations; specifically the pinned DOS `vbuf_fetch()` normalizes negative `Read()` results to zero (`rom/dos/fread.c:174-187`), the pinned `FWrite()` returns `EOF` on a later failed block (`rom/dos/fwrite.c:70-82`), and RAMFS seek/write behavior is at `commands.c:703-739,637-670` and `filesystem.c:876-946`. EK11300's one-time append seek and stored flag are at `compiler/crt/posixc/__fdesc.c:524-537`; the write helper is `__dos64_write()` at `__dos64.c:156-172`. EK11301's DOS64 fallback is at `__dos64.c:34-50,116-133`; RAMFS size validation and shrink loop are at `filesystem.c:639-713`, with packet dispatch at `commands.c:813-836`. Corrected stale newer-checkout line references in the detailed EK11300/EK11301 sections. Findings remain conditional as described; this pass adds no reviewed-body, represented-path, or LOC credit. No I/O, file operation, build or runtime behavior was exercised; source-only.
 
 Pinned RAMFS `ftruncate()` candidate family recheck (EK9242/EK9244/EK11090 retained; 2026-12-10; no new finding or body/path/LOC credit): compared all three existing report traces with the pinned `ftruncate.c`/`ftruncate64.c` flows (`:78-114`) and RAMFS implementation. `ChangeFileSize()` allocates extension blocks from the `MEMF_ANY` muddy pool and preserves the existing prefix (`rom/filesys/ram/commands.c:117-123,813-836`; `filesystem.c:624-759,1282-1319`); its shrink pass clamps open positions to the new EOF (`filesystem.c:741-756`). The zero-fill pass still ignores `FWrite()` and `Flush()` results, while `InternalFlush()` clears write mode after a failed DOS write (`rom/dos/internalflush.c:40-51`). `CmdSetProtect()` updates object protection without checking live openings (`commands.c:1731-1753`), permitting EK9242's inter-packet protection-change condition. The wrappers' separate position/size/resize/fill lock intervals and stale initial size support EK11090's concurrent-write schedule. These rechecks confirm existing conditional findings only; no file-size operation, protection change, concurrent schedule, or build was exercised. Source-only.
+
+## POSIXC CPU-specific signal-jump assembly body pass (EK11302 added; EK10661 withdrawn; 18 new paths, 499 `cloc 2.06` Assembly code lines; 2026-12-10)
+
+Read the complete `sigsetjmp.s` and `siglongjmp.s` bodies for AArch64, ARM, ARMEB, i386, m68k, PPC, RISC-V ILP32, RISC-V LP64, and x86-64. Each target's POSIXC makefile selects both assembly objects; confirmed `%build_archspecific`/`build_module` uses architecture object names to suppress the generic C `#error` placeholders (`compiler/crt/posixc/mmakefile.src:343-347`; `config/make.tmpl:2106-2121,3235-3251`). The original EK10661 build-failure claim is withdrawn. The selected assembly pairs contain machine-state save/restore sequences but ignore the `savesigs` argument and do not save/restore `PosixCIntBase->sigmask`; added EK11302. Full source-body accounting for these 18 paths is new, while API/caller/runtime closure remains open.
+
+| Source path | `cloc 2.06` Assembly code lines | Review status |
+|---|---:|---|
+| `arch/aarch64-all/posixc/sigsetjmp.s` | 20 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/aarch64-all/posixc/siglongjmp.s` | 22 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/arm-all/posixc/sigsetjmp.s` | 20 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/arm-all/posixc/siglongjmp.s` | 21 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/armeb-all/posixc/sigsetjmp.s` | 20 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/armeb-all/posixc/siglongjmp.s` | 21 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/i386-all/posixc/sigsetjmp.s` | 21 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/i386-all/posixc/siglongjmp.s` | 26 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/m68k-all/posixc/sigsetjmp.s` | 13 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/m68k-all/posixc/siglongjmp.s` | 18 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/ppc-all/posixc/sigsetjmp.s` | 49 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/ppc-all/posixc/siglongjmp.s` | 53 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/riscv-all/crt/posixc/sigsetjmp.s` | 33 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/riscv-all/crt/posixc/siglongjmp.s` | 36 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/riscv64-all/crt/posixc/sigsetjmp.s` | 33 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/riscv64-all/crt/posixc/siglongjmp.s` | 36 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/x86_64-all/posixc/sigsetjmp.s` | 24 | Full body read; signal-mask save/restore contract checked; EK11302. |
+| `arch/x86_64-all/posixc/siglongjmp.s` | 33 | Full body read; signal-mask save/restore contract checked; EK11302. |
+
+The 18 paths add 499 fully read code lines to the Exec/Kernel ledger, changing the reconciled body measure from 325,221/380,290 to **325,720/380,789 (85.54%)**, and represented paths from 2,213 to **2,231**. Exec/Kernel still has no reconciled whole-area selected-file denominator. The additive three-area body measure changes from 3,195,455/3,255,506 to **3,195,954/3,256,005 (98.16%)**. The signal-mask finding is separate from EK10663's `raise()` dispatch behavior. No jump, signal operation, build or runtime behavior was exercised; source-only.
