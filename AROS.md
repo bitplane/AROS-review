@@ -19390,7 +19390,7 @@ Graphics HIDD failed-init root ownership correction (GD9626 confirmed; 2026-11-1
 
 **[OD11712](AROS-other-drivers.md#od11712)** — Efika PCI MapPCI ignores MMU mapping failure and returns the original BAR address. Conditional on PTE exhaustion with a selected Radeon card; source-only.
 
-**[OD11713](AROS-other-drivers.md#od11713)** — PC i8042 mouse setup leaks its timer.device reference, IORequest and MsgPort when probing fails; successful-object disposal also omits cleanup. Source-only.
+**[OD11713](AROS-other-drivers.md#od11713)** — PC i8042 mouse setup leaks its timer.device reference, IORequest and MsgPort when mouse detection fails or IRQ-node allocation fails; successful-object disposal also omits cleanup. Source-only.
 **[OD11714](AROS-other-drivers.md#od11714)** — Speechcore returns success for a zero-length invalid translation request without producing a NUL-terminated result. Direct API caller required; source-only.
 **[OD11715](AROS-other-drivers.md#od11715)** — RTL8029’s optional PDEBUG log narrows an inline string pointer to 32-bit `LONG` before `%s`; conditional on a debug build on 64-bit with a high unit-name address. Source-only.
 
