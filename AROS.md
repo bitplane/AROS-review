@@ -282,7 +282,7 @@ Reverse reconciliation found 191 active Exec/Kernel finding sections that were n
 | [EK498](AROS-exec-kernel.md#ek498) | Public `LOGMA_Type` expands to an unbalanced C expression; no checked-in client uses it. |
 | [EK499](AROS-exec-kernel.md#ek499) | `logGetEntryAttrs()` leaves the exported `LOGMA_Level` output untouched; external API contract remains qualified. |
 | [EK516](AROS-exec-kernel.md#ek516) | Apple Silicon ELF loading can leave code hunks non-executable after an RWX mapping fallback. |
-| [EK547](AROS-exec-kernel.md#ek547) | Efika ARM debug input returns UART status bits as character data. |
+| [EK547](AROS-exec-kernel.md#ek547) | Efika and ARM-native BCM2708 debug input can return UART status bits as character data. |
 | [EK559](AROS-exec-kernel.md#ek559) | m68k Exec AVL traversal thunks pass guest nodes and comparators to native code without ABI conversion. |
 | [EK574](AROS-exec-kernel.md#ek574) | A pthread TLS destructor can deadlock when it deletes a key [high functional impact; high source confidence for a destructor that calls `pthread_key_delete`] |
 | [EK631](AROS-exec-kernel.md#ek631) | Task-resource slot IDs are permanently consumed when FreeTaskStorageSlot cannot allocate its free-list node [low task-resource capacity impact; high source confidence under allocation failure followed by later reuse] |
