@@ -19130,6 +19130,7 @@ Graphics HIDD failed-init root ownership correction (GD9626 confirmed; 2026-11-1
 **[OD3630](AROS-other-drivers.md#od3630) — SANA-II scan setup leaks its pool when a later allocation fails [conditional]; source-only.**
 **[OD3631](AROS-other-drivers.md#od3631) — SANA-II keepalive timeout retains freed driver state after live removal [external dynamic-removal caller required]; source-only.**
 **[OD3632](AROS-other-drivers.md#od3632) — SANA-II hardware-mode allocation failures dereference NULL and leak partial arrays [conditional]; source-only.**
+**[OD3943](AROS-other-drivers.md#od3943) — WirelessManager accepts a failed SANA-II online request and can remain offline after Prism2 card reinsertion [conditional]; source-only.**
 **[OD3946](AROS-other-drivers.md#od3946) — SANA-II association leaks its temporary SSID buffer [conditional]; source-only.**
 **[OD3633](AROS-other-drivers.md#od3633) — Oversized SANA-II WPA IE is discarded and BWFM falls back to open security [external caller required]; source-only.**
 **[OD3634](AROS-other-drivers.md#od3634) — BWFM continues the join after WPA/RSN setup commands fail [conditional]; source-only.**
