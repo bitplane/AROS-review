@@ -23061,3 +23061,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Other Drivers follow-up — 2026-12-10
 
 **[OD11961](AROS-other-drivers.md#od11961)** — On the AArch64 Raspberry Pi non-GIC timer route, a positive high `eclock=` value can make the initial compare interval truncate below the later rearm helper's 10µs minimum. If the counter passes the sampled compare before it is written, the first timer IRQ is missed; a subsequent MICROHZ queue-head request can rearm it. Conditional on target timing and configuration; BCM2711/2712's VBlank fallback is excluded; source-only.
+
+## Exec/Kernel follow-up — 2026-12-10
+
+**[EK11307](AROS-exec-kernel.md#ek11307)** — An early LDDemon resident fallback can initialize `dos64.library` before its `RTF_AFTERDOS` resident walk, which later initializes and publishes the same ROM tag again. Requires an early DOS64 client before `CliInit()` reaches the AFTERDOS walk; no maintained default boot-handler trigger was established. Source-only.
