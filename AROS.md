@@ -23057,3 +23057,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Other Drivers follow-up — 2026-12-10
 
 **[OD11960](AROS-other-drivers.md#od11960)** — Classic Bluetooth class scanning offers only the first 16 eligible SDP services per pass, although enumeration retains up to 32, and it does not schedule continuation. A later supported HIDP service can remain unbound when earlier services are not accepted. Conditional on a registered BR/EDR device with the stated service layout and BTHID loaded; no default-image inclusion or runtime behavior is claimed.
+
+## Other Drivers follow-up — 2026-12-10
+
+**[OD11961](AROS-other-drivers.md#od11961)** — On the AArch64 Raspberry Pi non-GIC timer route, a positive high `eclock=` value can make the initial compare interval truncate below the later rearm helper's 10µs minimum. If the counter passes the sampled compare before it is written, the first timer IRQ is missed; a subsequent MICROHZ queue-head request can rearm it. Conditional on target timing and configuration; BCM2711/2712's VBlank fallback is excluded; source-only.
