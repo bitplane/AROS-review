@@ -17881,7 +17881,7 @@ USB class aggregate/package selection correction (OD USB class scope; 2026-11-06
 **[OD11477](AROS-other-drivers.md#od11477) — USB HID configuration can free action nodes while its input worker traverses them on ExecSMP.** Conditional on concurrent report processing and GUI mutation; USB HID appears in the x86-64 PC and OpenSBI package class lists. Source-only.
 
 
-**[OD3724](AROS-other-drivers.md#od3724) — Virtual Bluetooth pending-read and unit-port queue operations lack cross-CPU synchronization on ExecSMP.** A direct `AbortIO()` can overlap the unit task's queue operations; conditional on an external abort caller and concurrent scheduling. `vbthci.device` is selected on x86-64 PC and OpenSBI RISC-V64. Source-only.
+**[OD3724](AROS-other-drivers.md#od3724) — Virtual Bluetooth pending-read and unit-port queue operations lack cross-CPU synchronization on ExecSMP.** A direct `AbortIO()` can overlap the unit task's queue operations; conditional on an external abort caller and concurrent scheduling. The defect applies to the x86-64 PC `smp` variant; OpenSBI and single-CPU x86-64 builds are excluded. Source-only.
 
 **[OD11478](AROS-other-drivers.md#od11478) — Virtual Bluetooth acknowledges LE connection cancellation but later reports the pending direct connection as successful.** A selected disconnect during direct LE connection setup can therefore be followed by a connected link. Selected x86-64 PC/OpenSBI RISC-V64 Bluetooth aggregate; source-only.
 
