@@ -17475,7 +17475,7 @@ Vulkan-Hpp RAII video-format query error-path follow-up (GD10223 expanded; targe
 
 **[OD4314](AROS-other-drivers.md#od4314) — VideoCore GPU free-memory queries include the 16-KiB hardware cursor allocation.** The optional BCM283x VideoCore HIDD leaves the cursor buffer counted as available; downstream sizing effects depend on callers. Source-only.
 
-**[OD4317](AROS-other-drivers.md#od4317) — VideoCore HIDD initialization failure does not release acquired cursor, DMA, and IRQ resources.** Conditional on successful resource acquisition followed by an initialization failure; source-only.
+**OD4317** — duplicate alias of [GD6256](AROS-graphics-desktop.md#gd6256); retained anchor at [OD4317](AROS-other-drivers.md#od4317) for older links, not a separate active finding.
 
 **[OD11428](AROS-other-drivers.md#od11428) — Amiga keyboard HIDD passes a failed timer-request allocation to `OpenDevice()`.** The selected Exec implementation dereferences the null request before the driver's intended failure handling; conditional on memory pressure; source-only.
 
