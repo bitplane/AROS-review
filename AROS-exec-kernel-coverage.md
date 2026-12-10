@@ -14432,7 +14432,7 @@ POSIXC formatted-I/O wrapper and flush pass (EK10654 added; 2026-11-03; four pre
 | `compiler/crt/posixc/vscanf.c` | 10 | Full 65-line body read; passes standard input, format and caller `va_list` to selected `vfscanf()`; inherits EK10654. |
 | `compiler/crt/posixc/putchar.c` | 10 | Full 46-line body read; delegates to selected `fputc()` on stdout and propagates its character/EOF result. |
 | `compiler/crt/posixc/puts.c` | 17 | Full 64-line body read; checks both `fputs()` calls and `fflush()`; returns EOF on any failure and a valid nonnegative success result. |
-| `compiler/crt/posixc/vfscanf.c` | 66 | Full 176-line body read; direct DOS input/unput callbacks and ignored pre-read Flush result checked; EK10654 added. |
+| `compiler/crt/posixc/vfscanf.c` | 66 | Full 176-line body read; direct DOS input/unput error flags and scanner EOF/assignment-count result checked; ignored pre-read Flush result is EK10654. Stale BUG comment about returning zero on stream error is not an implementation defect. |
 | `compiler/crt/posixc/vprintf.c` | 22 | Full 62-line body read; delegates to `vfprintf()` with configured stdout. |
 | `compiler/crt/posixc/printf.c` | 16 | Full 279-line body read; delegates formatting to `vfprintf()` and then calls `fflush(stdout)` without checking its result (EK10818); the shared formatter callback failure is EK10722. |
 
@@ -21854,3 +21854,7 @@ Re-read the POSIXC `fgets()` return branch against DOS `FGets()`, DOS `FGetC()` 
 ### POSIXC `fread()` DOS read-error propagation recheck (EK11296 added; no new body/path/LOC credit; 2026-12-10)
 
 Corrected the earlier blanket note that DOS read errors set the POSIXC stream error flag. DOS `Read()` returns `-1` and sets `IoErr()` on failure, but `vbuf_fetch()` turns `size <= 0` into zero, resets the filehandle buffer bounds, and returns `EOF`. `FRead()` then returns the accumulated short block count; POSIXC `fread()` sees a nonnegative short count and sets the EOF flag without consulting `IoErr()`. Its explicit `cnt == -1` error branch covers separate `FETCHERR` paths, not this backend `Read()` failure. Added EK11296 and corrected the per-file row. The bodies and paths were credited previously; source-body, represented-path and LOC totals are unchanged. No file/device read or build was exercised; source-only.
+
+### POSIXC `vfscanf()` input-error result recheck (no new finding or body/path/LOC credit; 2026-12-10)
+
+Checked the selected `VFSCANF_DIRECT_DOS` callback path against `__getc.c` and the shared stdc `__vcscan()` result logic. A DOS input error sets `__POSIXC_STDIO_ERROR` in the callback and returns `EOF`; `__vcscan()` returns `EOF` when no assignment has completed and returns the completed assignment count otherwise (`compiler/crt/posixc/vfscanf.c:165-174`; `compiler/crt/stdc/__vcscan.c:565-568`). Thus no additional input-error result defect was established. The `vfscanf.c` BUG comment claiming it returns zero on stream error is stale and does not match this path; the ignored pre-read `Flush()` failure remains EK10654. Bodies and paths are already credited. No stream error or scan was induced; source-only.
