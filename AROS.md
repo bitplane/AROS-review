@@ -23052,3 +23052,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Other Drivers follow-up — 2026-12-10
 
 **[OD3976](AROS-other-drivers.md#od3976)** — After a prior nonempty Prism2 scan, a failed later SANA-II scan leaves the old result count and current input tag list in the request. WirelessManager ignores the request error and parses those fields as a result array, which can fault or produce invalid scan metadata. Conditional on the failed-scan sequence; source-only.
+
+## Other Drivers follow-up — 2026-12-10
+
+**[OD11960](AROS-other-drivers.md#od11960)** — Classic Bluetooth class scanning offers only the first 16 eligible SDP services per pass, although enumeration retains up to 32, and it does not schedule continuation. A later supported HIDP service can remain unbound when earlier services are not accepted. Conditional on a registered BR/EDR device with the stated service layout and BTHID loaded; no default-image inclusion or runtime behavior is claimed.
