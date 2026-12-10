@@ -23018,3 +23018,8 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-10
 
 **[EK11300](AROS-exec-kernel.md#ek11300)** — POSIXC applies O_APPEND only with a one-time seek at open; after lseek/fseek changes the file position, descriptor and stdio writes can overwrite from that position instead of appending. The same gap applies when F_SETFL accepts an O_APPEND update. Confirmed on the source path for RAMFS; source-only.
+
+
+## Exec/Kernel follow-up — 2026-12-10
+
+**[EK11301](AROS-exec-kernel.md#ek11301)** — On 32-bit POSIXC/RAMFS, LONG_MIN reaches signed-overflowing size validation; if it wraps, the shrink loop can continue past the empty block list and dereference NULL. Conditional on 32-bit configuration and compiler behavior; source-only.
