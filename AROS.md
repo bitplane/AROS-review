@@ -23005,7 +23005,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 **[OD11952](AROS-other-drivers.md#od11952)** — Disposing a disconnected nested USB hub frees its child-pointer array without disposing the downstream device objects, retaining their allocations, owned resources, and USB library open-count contributions. Conditional on a nested hub with an enumerated child; optional `hidd-usb` target; source-only.
 **[OD11953](AROS-other-drivers.md#od11953)** — AROSTCP’s default `debug_sana=1` retries its `OFFLINE|CONNECT|DISCONNECT` request after 17 SANA-II drivers reject a bit in that mask. Their ONLINE fallback can keep the retry going while up; with RTL8139’s synchronous path, the loop can keep `sana_poll()` from returning. Carrier-change callbacks are missed. Conditional on AROSTCP using an affected driver; source-only.
 
-**[OD11954](AROS-other-drivers.md#od11954)** — With AROSTCP fd.library hooks, a pthread worker can retain an unpinned socket pointer from `FD_GetData()` while its owner closes the last socket reference; the hook may then enter `soreceive()` with the freed object. Conditional on concurrent `CloseSocket()` and POSIXC worker I/O; optional AROSTCP integration; source-only.
+**OD11954 withdrawn:** the suspected use-after-free is prevented by AROSTCP’s shared syscall semaphore, descriptor revalidation, and socket reference increment before I/O; last close clears the descriptor before freeing the socket. [Source recheck](AROS-other-drivers.md#withdrawn-candidate-od11954--posixc-socket-hooks-can-use-a-socket-after-its-last-close).
 
 ## Exec/Kernel follow-up — 2026-12-10
 
