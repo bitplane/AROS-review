@@ -22974,3 +22974,8 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Graphics/Desktop follow-up — 2026-12-10
 
 **[GD15688](AROS-graphics-desktop.md#gd15688)** — LinuxFB ignores fbdev's current viewport offsets and targets the mapped virtual framebuffer origin; conditional on nonzero initial x/y offset. Source-only.
+
+
+## Graphics/Desktop follow-up — 2026-12-10
+
+**[GD15689](AROS-graphics-desktop.md#gd15689)** — IntelGMA startup failure unwind omits disposal of its successfully allocated display meta-class; conditional on a later initialization failure. Source-only.
