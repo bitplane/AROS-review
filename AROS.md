@@ -23047,3 +23047,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-10
 
 **[EK11305](AROS-exec-kernel.md#ek11305)** — AROS POSIXC `getopt_long()` routes option-error messages to an empty `warnx()` stub even when `opterr` is enabled, so invalid or incomplete options return an error code without the requested explanation. Conditional on use of the public POSIXC implementation; no direct AROS-target caller was found; source-only.
+
+## Exec/Kernel follow-up — 2026-12-10
+
+**[EK11306](AROS-exec-kernel.md#ek11306)** — Lazy POSIXC `random()` initialization copies only 32 bytes of a 32-word TYPE_3 table, so after a few unseeded calls the generator reads state words left uninitialized in the allocation. Conditional on using `random()` before an explicit seed/state setup; source-only.
