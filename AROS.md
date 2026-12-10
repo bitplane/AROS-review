@@ -23017,4 +23017,4 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 
 ## Exec/Kernel follow-up — 2026-12-10
 
-**[EK11300](AROS-exec-kernel.md#ek11300)** — POSIXC applies O_APPEND only with a one-time seek at open; after lseek/fseek changes the file position, descriptor and stdio writes can overwrite from that position instead of appending. Also affects O_APPEND enabled later through F_SETFL. Confirmed on the source path for RAMFS; source-only.
+**[EK11300](AROS-exec-kernel.md#ek11300)** — POSIXC applies O_APPEND only with a one-time seek at open; after lseek/fseek changes the file position, descriptor and stdio writes can overwrite from that position instead of appending. The same gap applies when F_SETFL accepts an O_APPEND update. Confirmed on the source path for RAMFS; source-only.
