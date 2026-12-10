@@ -21801,3 +21801,7 @@ Traced the same generated include-flag omission through the selected Sam440 kern
 ### EK11243 invalid-stream trigger audit (withdrawn; no body/path/LOC credit; 2026-12-10)
 
 Rechecked pinned POSIXC `ftell()`, `fgetpos()`, `fdopen()` and `fclose()` against their documented stream lifecycle. `ftell()` does return zero on failed descriptor lookup and `fgetpos()` propagates that as success, but `fdopen()` cannot construct a POSIXC `FILE` from an unowned/free descriptor, while `fclose()` says no further access to the stream is possible and frees its record. The candidate requires a closed or otherwise invalidated stream; no supported caller path was established. Replaced the detailed finding with a withdrawal rationale and left it out of `AROS.md`; no body/path/LOC credit change.
+
+### POSIXC `fflush(NULL)` direct-caller census (EK11244 scoped; no body/path/LOC credit; 2026-12-10)
+
+Searched the pinned C/C++/header tree for direct `fflush(NULL)` expressions. The selected POSIXC implementation has one production call in `compiler/crt/posixc/__vfork.c:386-388`; it runs after the child-completion wait and ignores the returned status. Three additional direct calls occur in `developer/debug/devtest/devtest.c`, whose explicit target is a debug test program. Thus the valid API invocation is confirmed, but no maintained POSIXC caller was found that branches on the false `EOF`; EK11244 remains an API result-contract finding, with its practical caller consequence narrowed. No body/path/LOC credit; no stream or build was exercised.
