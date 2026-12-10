@@ -23039,3 +23039,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-10
 
 **[EK11304](AROS-exec-kernel.md#ek11304)** — The optional Hyper-V debugger reports successful initialization even when allocation of its NMI exception-handler node fails, leaving its prompt unavailable without propagating the failure. Conditional on low memory during explicit debugger initialization; source-only.
+
+## Graphics/Desktop follow-up — 2026-12-10
+
+**[GD15696](AROS-graphics-desktop.md#gd15696)** — The standalone legacy Muimaster test uses `CL_DropText->mcc_Class` without checking whether `MUI_CreateCustomClass()` returned NULL. Conditional on class creation failure in the old SMakefile test target; sample-only, not a current AROS MetaMake or default-product path; source-only.
