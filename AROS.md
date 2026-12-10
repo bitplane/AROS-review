@@ -18726,7 +18726,7 @@ Graphics HIDD failed-init root ownership correction (GD9626 confirmed; 2026-11-1
 
 **[EK313](AROS-exec-kernel.md#ek313) — task.resource inserts task-list entries without the ExecSMP list lock.** Source-only.
 
-**[EK629](AROS-exec-kernel.md#ek629) — ExecSMP interrupt-server traversal can race removal and free of an active server node on PC VBlank and Raspberry Pi AArch64 SMP (conditional list use-after-free; high source confidence).** Source-only.
+**[EK629](AROS-exec-kernel.md#ek629) — ExecSMP interrupt-server traversal can race removal and free of an active server node on PC and Raspberry Pi ARM/AArch64 VBlank (conditional list use-after-free; high source confidence).** Source-only.
 
 **[EK647](AROS-exec-kernel.md#ek647) — Efika publishes a partial OpenFirmware tree, then treats the missing-node list sentinel as a real device.** Source-only.
 
