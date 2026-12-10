@@ -22968,3 +22968,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 **[OD11948](AROS-other-drivers.md#od11948)** — Printer class reads write completion status from its optional bulk IN stream instead of the bulk OUT stream; when IN is absent, Poseidon returns -1. Conditional; source-only.
 **[OD11949](AROS-other-drivers.md#od11949)** — CDC ACM, CP210x, PL2303, and Palm HotSync serial writes inspect bulk IN error status instead of bulk OUT status; a failed output transfer can be reported as successful. Conditional; source-only.
 **[OD3864](AROS-other-drivers.md#od3864)** — EEPROM-write-enabled AR5416 HAL references an `ar5416EepromWrite` callback with no in-tree definition. Write options default off; source-only.
+
+## Graphics/Desktop follow-up — 2026-12-10
+
+**[GD15688](AROS-graphics-desktop.md#gd15688)** — LinuxFB ignores fbdev's current viewport offsets and targets the mapped virtual framebuffer origin; conditional on nonzero initial x/y offset. Source-only.
