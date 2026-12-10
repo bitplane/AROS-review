@@ -11494,7 +11494,7 @@ EK8780 disposition (2026-10-30): withdrew the OOP_GetMethod out-of-range-offset 
 
 **[EK11287](AROS-exec-kernel.md#ek11287) — m68kemu ASL requester creation treats tag-list copy allocation failure as an intentional NULL tag list:** native ASL can return a default-configured requester as success, losing the guest's requested tags. The x86-64 PC boot package selects m68kemu; the defect requires guest use with configuration tags and low-memory marshalling failure. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
-**[EK11289](AROS-exec-kernel.md#ek11289) — Removing a later IRQ or exception callback can invalidate the active `ForeachNodeSafe()` walk:** non-SMP generic dispatchers and the Efika custom dispatchers save the next node before invoking a callback, while removal frees that node immediately. Conditional on one callback removing a later sibling in its chain; no such maintained callback pair was established. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
+**[EK11289](AROS-exec-kernel.md#ek11289) — Removing a later IRQ or exception callback can invalidate a saved-successor list walk:** covers MinGW, non-ExecSMP generic dispatchers, and Efika. Conditional on a callback removing a later sibling; no maintained in-tree pair was established. EK11069 was consolidated here as a historical alias. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 **EK11288 withdrawn as duplicate of EK9432 and EK9894; the NewStackSwap layout/callback details are incorporated into those findings.**
 
 
@@ -19685,7 +19685,7 @@ Graphics HIDD failed-init root ownership correction (GD9626 confirmed; 2026-11-1
 
 **[GD15350](AROS-graphics-desktop.md#gd15350)** — MUI closes AppWindow-enabled native windows without unregistering their Workbench registrations; repeated reopen cycles leak entries, and application disposal leaves stale message-port pointers. A later address-reuse match can route an optional Wanderer file drop through the stale port, fault, or leave its sender waiting for a reply. Source-only.
 **[GD15351](AROS-graphics-desktop.md#gd15351)** — On ExecSMP, a documented `ClearMenuStrip()` can acquire `MenuLock` after menu startup is queued but before the input handler takes it; menu-task window/menu dereferences can then overlap close or menu-data teardown. Source-only.
-**[EK11069](AROS-exec-kernel.md#ek11069)** — MinGW IRQ dispatch can dereference a cached successor after a callback removes and frees that later handler node. Conditional on callback-time removal; source-only.
+**EK11069 is a historical alias consolidated into [EK11289](AROS-exec-kernel.md#ek11289); it is not a separate candidate.**
 
 **[EK11070](AROS-exec-kernel.md#ek11070)** — Console completion's Home key selects the last match and End selects the first in its multi-match chooser. Conditional on windowed completion with multiple matches; source-only.
 
