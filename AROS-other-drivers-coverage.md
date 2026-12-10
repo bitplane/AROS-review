@@ -11080,9 +11080,9 @@ The file was missing from the prior Other Drivers inventory; this full pass adds
 
 | Selected source/configuration file | `cloc` code lines | Review state |
 |---|---:|---|
-| `vcgfx_init.c` | 137 | Full body and failure-path review completed. OD4317: common failure path omits unwind of acquired DMA channel/buffers, cursor allocation, and BCM283x PV IRQ handler. OD4324: after successful GPU MemHeader registration, a later graphics.library/AddDisplayDriver failure leaves the embedded header linked in Exec MemList; generated autoinit then frees the HIDD base, leaving a dangling entry. |
+| `vcgfx_init.c` | 137 | Full body and failure-path review completed. GD6256 (cross-area): common failure path omits unwind of acquired DMA channel/buffers, cursor allocation, and BCM283x PV IRQ handler. OD4324: after successful GPU MemHeader registration, a later graphics.library/AddDisplayDriver failure leaves the embedded header linked in Exec MemList; generated autoinit then frees the HIDD base, leaving a dangling entry. |
 | `vcgfx_hiddclass.c` | 572 | Full body and registered caller pass completed. OD4314 cursor setup/free accounting; OD4315-OD4316 mode allocation/cleanup; OD4318 HVS4 cursor/overlay callers traced; OD11047 records the failed-DMA fallback guard's missing horizontal-overlap check. |
-| `vcgfx_dma.c` | 355 | Full body and selected caller/fallback pass completed. OD4317: later module-init failure leaks the acquired channel, IRQ, and DMA buffers. |
+| `vcgfx_dma.c` | 355 | Full body and selected caller/fallback pass completed. GD6256 (cross-area): later module-init failure leaks the acquired channel, IRQ, and DMA buffers. |
 | `vcgfx_memory.c` | 173 | Full body and direct in-tree caller census completed; OD4314. |
 | `vcgfx_sdtv.c` | 44 | Full body read; SDTV mode branch is hard-disabled by `sdtv_active = FALSE`; no mode allocation occurs in the selected behavior. |
 | `vcgfx_hdmi.c` | 148 | Full body and selected generic mode-enumerator ownership pass completed; HDMI mode inputs are copied by Sync construction. OD4316 covers missing temporary cleanup; OD4315 is in the pixel-format path. |
@@ -11095,7 +11095,7 @@ The file was missing from the prior Other Drivers inventory; this full pass adds
 | `vcgfx_bitmapclass.c` (shared include fragment) | 276 | Full body read; both OnBM and OffBM expansions reviewed. Traced active uncached framebuffer paths, generic superclass fallbacks and selected HIDD callers; no additional independent issue established. |
 | `vcgfx_bitmap.h` | 45 | Full header read; VideoCore bitmap attributes, overlay descriptor, shared instance layout and index macros reconciled with both bitmap classes and Gallium/HVS callers. |
 | `vcgfx_hardware.h` | 22 | Full header read; `InitGfxHW` declaration matches its implementation. `RefreshArea` has no definition or in-module caller; no defect established. |
-| `vcgfx_hidd.h` | 143 | Full header read; selected class state, attribute-base ordering, DMA/cursor constants and function declarations reconciled with implementations. OD4314/OD4317 remain the applicable findings. |
+| `vcgfx_hidd.h` | 143 | Full header read; selected class state, attribute-base ordering, DMA/cursor constants and function declarations reconciled with implementations. OD4314 remains active; GD6256 is the cross-area canonical failed-init finding. |
 | `vcgfx_hvs.h` | 145 | Full header read; HVS/PV register constants, list/kernel/slot bounds, shared state layout and APIs reconciled with HVS4/HVS5 implementations and dispatch. |
 | `vcgfx_hvs5.h` | 65 | Full header read; HVS5 register/list layout and function contracts reconciled with implementation and BCM2711 dispatch. |
 | `vcgfx_neon.h` | 142 | Full header read; aligned and unaligned copy/fill/color-expansion paths checked against callers and DMA fallbacks; no independent issue established. |
@@ -20471,9 +20471,9 @@ The file was missing from the prior Other Drivers inventory; this full pass adds
 
 | Selected source/configuration file | `cloc` code lines | Review state |
 |---|---:|---|
-| `vcgfx_init.c` | 137 | Full body and failure-path review completed. OD4317: common failure path omits unwind of acquired DMA channel/buffers, cursor allocation, and BCM283x PV IRQ handler. OD4324: after successful GPU MemHeader registration, a later graphics.library/AddDisplayDriver failure leaves the embedded header linked in Exec MemList; generated autoinit then frees the HIDD base, leaving a dangling entry. |
+| `vcgfx_init.c` | 137 | Full body and failure-path review completed. GD6256 (cross-area): common failure path omits unwind of acquired DMA channel/buffers, cursor allocation, and BCM283x PV IRQ handler. OD4324: after successful GPU MemHeader registration, a later graphics.library/AddDisplayDriver failure leaves the embedded header linked in Exec MemList; generated autoinit then frees the HIDD base, leaving a dangling entry. |
 | `vcgfx_hiddclass.c` | 572 | Full body and registered caller pass completed. OD4314 cursor setup/free accounting; OD4315-OD4316 mode allocation/cleanup; OD4318 HVS4 cursor/overlay callers traced; OD11047 records the failed-DMA fallback guard's missing horizontal-overlap check. |
-| `vcgfx_dma.c` | 355 | Full body and selected caller/fallback pass completed. OD4317: later module-init failure leaks the acquired channel, IRQ, and DMA buffers. |
+| `vcgfx_dma.c` | 355 | Full body and selected caller/fallback pass completed. GD6256 (cross-area): later module-init failure leaks the acquired channel, IRQ, and DMA buffers. |
 | `vcgfx_memory.c` | 173 | Full body and direct in-tree caller census completed; OD4314. |
 | `vcgfx_sdtv.c` | 44 | Full body read; SDTV mode branch is hard-disabled by `sdtv_active = FALSE`; no mode allocation occurs in the selected behavior. |
 | `vcgfx_hdmi.c` | 148 | Full body and selected generic mode-enumerator ownership pass completed; HDMI mode inputs are copied by Sync construction. OD4316 covers missing temporary cleanup; OD4315 is in the pixel-format path. |
@@ -20486,7 +20486,7 @@ The file was missing from the prior Other Drivers inventory; this full pass adds
 | `vcgfx_bitmapclass.c` (shared include fragment) | 276 | Full body read; both OnBM and OffBM expansions reviewed. Traced active uncached framebuffer paths, generic superclass fallbacks and selected HIDD callers; no additional independent issue established. |
 | `vcgfx_bitmap.h` | 45 | Full header read; VideoCore bitmap attributes, overlay descriptor, shared instance layout and index macros reconciled with both bitmap classes and Gallium/HVS callers. |
 | `vcgfx_hardware.h` | 22 | Full header read; `InitGfxHW` declaration matches its implementation. `RefreshArea` has no definition or in-module caller; no defect established. |
-| `vcgfx_hidd.h` | 143 | Full header read; selected class state, attribute-base ordering, DMA/cursor constants and function declarations reconciled with implementations. OD4314/OD4317 remain the applicable findings. |
+| `vcgfx_hidd.h` | 143 | Full header read; selected class state, attribute-base ordering, DMA/cursor constants and function declarations reconciled with implementations. OD4314 remains active; GD6256 is the cross-area canonical failed-init finding. |
 | `vcgfx_hvs.h` | 145 | Full header read; HVS/PV register constants, list/kernel/slot bounds, shared state layout and APIs reconciled with HVS4/HVS5 implementations and dispatch. |
 | `vcgfx_hvs5.h` | 65 | Full header read; HVS5 register/list layout and function contracts reconciled with implementation and BCM2711 dispatch. |
 | `vcgfx_neon.h` | 142 | Full header read; aligned and unaligned copy/fill/color-expansion paths checked against callers and DMA fallbacks; no independent issue established. |
@@ -43721,3 +43721,8 @@ Updated the duplicated active inventory rows for `ahi.c`, EMU10kx, SB128 and VIA
 ### VideoCore DMA alias endpoint boundary recheck (no new finding or coverage credit; 2026-12-10)
 
 Rechecked the pinned `vc4_dma_addressable()` helper and each selected caller (`arch/arm-native/soc/broadcom/2708/hidd/vcgfx/vcgfx_dma.c:50-53,81-89,104-122,215-218,314-319,366-372,421-425,500-505`). The helper tests both the first byte and the one-past-end address with the strict `< BCM2708_DMA_MAX_ADDR` predicate (`arch/arm-native/soc/broadcom/2708/include/hardware/bcm2708_dma.h:156-158`); consequently, a range whose one-past-end is exactly the 1-GiB boundary is rejected even though its last byte is within the alias. The checked transfer callers return failure for that range and their selected bitmap callers retain the NEON fallback already traced in this VideoCore review. This is a conservative performance-boundary observation, not a data-correctness defect; no finding was added. All relevant source bodies already carry full-body/path/LOC credit. No allocation placement, DMA, build, or runtime behavior was exercised; source-only.
+
+
+### VideoCore failed-init finding deduplication (OD4317 folded into GD6256; no source-body/path/LOC credit; 2026-12-10)
+
+Compared the active OD4317 detail with GD6256 and the pinned VideoCore initialization and cleanup paths. Both entries described the same successful HVS IRQ/cursor/DMA acquisitions followed by the later graphics.library or AddDisplayDriver failure and the same incomplete common cleanup. GD6256 is retained as the canonical finding because its detail includes the ARM32/AArch64 package routes, BCM2712 early exit, conditional HVS5 registration, and the qualification that an installed handler remains masked until takeover; execution of that handler after failed initialization is not established. Recast OD4317's detailed section as a duplicate alias, preserved its anchor for prior links, removed it as a second active index finding, and changed current per-file inventory rows to cross-reference GD6256. The distinct GPU MemHeader dangling-list consequence remains OD4324. Dated historical notes mentioning OD4317 are retained as history. No source-body, represented-path, LOC, or runtime claim changes. Source-only.
