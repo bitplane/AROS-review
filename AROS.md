@@ -22989,3 +22989,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Graphics/Desktop follow-up — 2026-12-10
 
 **[GD15690](AROS-graphics-desktop.md#gd15690)** — BetterString deletes selected text before growing its content buffer for pasted replacement text; if that allocation fails, the deletion remains and the action still reports as handled. Under the same memory pressure, its undo snapshot may also be lost. Conditional on selected text and allocation failure; source-only.
+
+## Exec/Kernel follow-up — 2026-12-10
+
+**[EK11291](AROS-exec-kernel.md#ek11291)** — Sam460 startup can wrap its Fast RAM region endpoint at 4 GiB; larger decoded bank totals can also wrap the byte-size argument. Conditional on a PPC460 memory layout reaching that range; source-only.
