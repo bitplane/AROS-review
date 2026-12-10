@@ -15185,7 +15185,7 @@ Reconciled the non-withdrawn detailed OD headings against this index. Added 201 
 
 **[OD11096](AROS-other-drivers.md#od11096-usb-hid-mouse-discards-wheel-report-magnitude) — The optional USB HID mouse class turns any nonzero wheel delta into one notch, dropping additional movement encoded in larger reports.** Applies when a relative Z/Wheel report has magnitude greater than one; see the source trace.
 
-**[EK568](AROS-exec-kernel.md#ek568) — pthread timed-lock cleanup can pass an unqueued timer request to `AbortIO()`, whose timer implementation removes it as if it were linked.** The main trigger is a contended timed lock with a zero converted interval; see the [timer cleanup trace](AROS-exec-kernel-coverage.md#pthread-timed-lock-cleanup-ek568).
+**[EK568](AROS-exec-kernel.md#ek568) — pthread timer cleanup can abort a request before submission.** A zero converted interval can send an unqueued request to the timer abort vector; failed `OpenTimerDevice()` cleanup can also call `AbortIO()` with a NULL device and indeterminate request flags. See the [timer cleanup trace](AROS-exec-kernel-coverage.md#pthread-timed-lock-cleanup-ek568).
 
 **[GD14467](AROS-graphics-desktop.md#gd14467-planar-bltbitmap-downward-overlap) — Generic planar `BltBitMap()` walks overlapping rows top-to-bottom even when the destination is below the source, so `MoveRaster()` can propagate overwritten rows while scrolling.** Applies to downward overlapping copies through generic software bitmaps; HIDD backends are outside the finding.
 
