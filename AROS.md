@@ -22997,3 +22997,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 
 **[OD3934](AROS-other-drivers.md#od3934)** — SonixcamTool does not check its image-done `AllocSignal()` after `CreateMsgPort()` consumes the last free task signal. With exactly one signal available at port creation, the subsequent call returns -1 and the capture callback/waiter evaluate negative shift counts; exact wake behavior is compiler/target-dependent. Source-only.
 **[OD11950](AROS-other-drivers.md#od11950)** — SonixcamTool returns from a failed text-bitmap allocation without `FreeText()`, retaining a successfully opened custom-font reference. Conditional on `TEXT`, `FONT`, successful font open, and bitmap allocation failure. Source-only.
+
+## Other Drivers follow-up — 2026-12-10
+
+**[OD11951](AROS-other-drivers.md#od11951)** — CDVDFS documents and accepts `cdcontrol unicodetable`, but the handler has no matching `CDCMD_UNICODETABLE` dispatch and rejects the request with error 999; the utility still exits with status zero. Optional `cdcontrol` target; source-only.
