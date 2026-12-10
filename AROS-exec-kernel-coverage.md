@@ -14396,7 +14396,7 @@ POSIXC stdio input/output/status full-body pass (EK10651 added; 2026-11-03; seve
 | `compiler/crt/posixc/ferror.c` | 7 | Full 48-line body read; returns only the stream error flag; EK10651 cross-check. |
 | `compiler/crt/posixc/fread.c` | 41 | Full body read; DOS read errors set errno and stream error flag; short reads set EOF status. |
 | `compiler/crt/posixc/fwrite.c` | 40 | Full 82-line body read; DOS error maps errno but omits stream error flag; EK10651 added. |
-| `compiler/crt/posixc/getdelim.c` | 62 | Full 117-line body read; null arguments, initial allocation, growth, and overflow handling checked. |
+| `compiler/crt/posixc/getdelim.c` | 62 | Full 117-line body read; null arguments, initial allocation, growth, overflow, and partial-input error return checked (EK11294). |
 | `compiler/crt/posixc/getline.c` | 8 | Full 49-line body read; delegates to `getdelim()` with newline delimiter. |
 
 The six-path input/status pass and this eleven-path stdio pass add seventeen selected paths and 503 C/header lines to the Exec/Kernel checkpoint: **1,476/1,778 paths (83.0%)** and **284,977/368,131 C/header lines (77.4%)**. Counts follow the existing selected-source ledger; percentages are rounded to one decimal place.
@@ -21841,3 +21841,7 @@ Followed the `setjmp` function-list entry (`compiler/crt/stdc/stdc.conf:416-419`
 ### EK9125 task.resource build-scope confirmation (no new finding or coverage credit; 2026-12-10)
 
 Rechecked the affected-build condition for the task-storage free-list race. `rom/task/task_intern.h:28` unconditionally defines `TASKRES_ENABLE`; the SMP conditional below only repeats the definition if absent. `rom/task/mmakefile.src` includes both `AllocTaskStorageSlot` and `FreeTaskStorageSlot` in `TASKRES_FUNCS`, which are compiled into the task resource. Therefore `TASKRES_ENABLE` is not an optional feature gate for these functions; applicability is limited by the selected task.resource build and ExecSMP configuration. Updated EK9125's affected-configuration wording. Existing body and path credit is unchanged. No build or runtime schedule was exercised; source-only.
+
+### POSIXC `getdelim()` input-error return recheck (EK11294 added; no body/path/LOC credit; 2026-12-10)
+
+Re-traced `getdelim()`'s EOF branch through selected `fgetc()` and the shared `__getc.c` implementation. A nonzero DOS `IoErr()` sets `__POSIXC_STDIO_ERROR` before `fgetc()` returns `EOF`; if the current call has already accumulated bytes, `getdelim()`'s `len == 0` check is false and it returns the partial count after adding a NUL terminator. The stream error flag and mapped `errno` remain set. `getline()` delegates to `getdelim()`, so it shares the result. This contradicts their documented error return contract on a backend failure after partial input. Added EK11294 to the report and index. The function bodies and paths already had full credit; no source-body, represented-path or LOC totals change. No stream failure, application, or build was exercised; source-only.
