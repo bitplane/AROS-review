@@ -11493,6 +11493,8 @@ EK8780 disposition (2026-10-30): withdrew the OOP_GetMethod out-of-range-offset 
 **[EK11284](AROS-exec-kernel.md#ek11284) — Raspberry Pi ARM32 ELF sizing can wrap a large NOBITS extent to zero:** the load pass still clears the full declared section size beyond the reserved region. Conditional on an external ELF with overflowing 32-bit size/alignment arithmetic. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 
 **[EK11287](AROS-exec-kernel.md#ek11287) — m68kemu ASL requester creation treats tag-list copy allocation failure as an intentional NULL tag list:** native ASL can return a default-configured requester as success, losing the guest's requested tags. The x86-64 PC boot package selects m68kemu; the defect requires guest use with configuration tags and low-memory marshalling failure. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
+
+**[EK11289](AROS-exec-kernel.md#ek11289) — Removing a later IRQ or exception callback can invalidate the active `ForeachNodeSafe()` walk:** non-SMP generic dispatchers and the Efika custom dispatchers save the next node before invoking a callback, while removal frees that node immediately. Conditional on one callback removing a later sibling in its chain; no such maintained callback pair was established. Source-only; see the [Exec/Kernel coverage ledger](AROS-exec-kernel-coverage.md).
 **EK11288 withdrawn as duplicate of EK9432 and EK9894; the NewStackSwap layout/callback details are incorporated into those findings.**
 
 
