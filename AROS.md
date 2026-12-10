@@ -22985,3 +22985,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Graphics/Desktop follow-up — 2026-12-10
 
 **[GD15689](AROS-graphics-desktop.md#gd15689)** — IntelGMA startup failure unwind omits disposal of its successfully allocated display meta-class; conditional on a later initialization failure. Source-only.
+
+## Graphics/Desktop follow-up — 2026-12-10
+
+**[GD15690](AROS-graphics-desktop.md#gd15690)** — BetterString deletes selected text before growing its content buffer for pasted replacement text; if that allocation fails, the deletion remains and the action still reports as handled. Under the same memory pressure, its undo snapshot may also be lost. Conditional on selected text and allocation failure; source-only.
