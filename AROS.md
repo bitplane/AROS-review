@@ -16453,7 +16453,6 @@ Vulkan-Hpp function wrapper interval `23101-23700` (GD10223/GD10264 rechecked; n
 
 <a id="ek10660"></a>**EK10660 — POSIXC signal-set functions do not validate signal numbers before indexing.** Invalid values can index outside the four-word set. See [finding](AROS-exec-kernel.md#ek10660) and [coverage](AROS-exec-kernel-coverage.md#posixc-signal-set-and-build-review-ek10659-ek10661). Source-only.
 
-<a id="ek10661"></a>**EK10661 — POSIXC build list includes signal-jump sources with unconditional `#error`.** Both listed files stop compilation and no per-CPU replacements are checked in. See [finding](AROS-exec-kernel.md#ek10661) and [coverage](AROS-exec-kernel-coverage.md#posixc-signal-set-and-build-review-ek10659-ek10661). Source-only.
 
 <a id="ek10662"></a>**EK10662 — Default signal reporting writes an unrestricted task name into a 50-byte buffer.** `__sig_default()` uses `sprintf()` with task names copied at their full length. See [finding](AROS-exec-kernel.md#ek10662) and [coverage](AROS-exec-kernel-coverage.md#posixc-signal-implementation-review-ek10662-ek10663). Source-only.
 
@@ -23023,3 +23022,4 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-10
 
 **[EK11301](AROS-exec-kernel.md#ek11301)** — On 32-bit POSIXC/RAMFS, LONG_MIN reaches signed-overflowing size validation; if it wraps, the shrink loop can continue past the empty block list and dereference NULL. Conditional on 32-bit configuration and compiler behavior; source-only.
+**[EK11302](AROS-exec-kernel.md#ek11302)** — `sigsetjmp(env, nonzero)` does not save the POSIXC signal mask, and `siglongjmp()` does not restore it. The non-restored mask remains observable through `sigprocmask()` and affects mask-dependent APIs such as `sigsuspend()`. Present in all nine checked CPU-specific POSIXC assembly targets; source-only.
