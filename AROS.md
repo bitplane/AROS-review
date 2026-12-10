@@ -20738,7 +20738,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD5974](AROS-graphics-desktop.md#gd5974) — Cocoa startup reports success when its input poller cannot be launched.**
 **[GD5975](AROS-graphics-desktop.md#gd5975) — Cocoa's input poller busy-spins if it cannot open DOS.**
 **[GD5976](AROS-graphics-desktop.md#gd5976) — LinuxFB leaks its graphics HIDD object when nested display construction fails.**
-**[GD5977](AROS-graphics-desktop.md#gd5977) — LinuxFB builds zero gamma-table steps for DirectColor channels wider than eight bits.**
+**[GD5977](AROS-graphics-desktop.md#gd5977) — LinuxFB builds zero gamma-table steps for DirectColor channels wider than eight bits.** Intuition invokes `SetGamma` on its display-change path when LinuxFB reports gamma support; fbdev channel widths remain conditional.
 **[GD5978](AROS-graphics-desktop.md#gd5978) — LinuxFB fails to restore and close the host console after framebuffer setup failure or removal.**
 **[GD5979](AROS-graphics-desktop.md#gd5979) — IntelGMA can accept an unsuccessful EDID read and misclassify the display path.** Its two callers inspect the full uninitialized/partial buffer after a failed transfer; residual bytes can conditionally pass the EDID header/checksum gate and select PIPE_A or add bogus timings. Explicit optional target; source-only.
 **[GD5980](AROS-graphics-desktop.md#gd5980) — IntelGMA's solid-line rasterizer narrows valid line spans and slope terms to signed 16-bit values.**
