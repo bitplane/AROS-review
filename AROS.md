@@ -22736,6 +22736,7 @@ Read all 73 C code lines in pinned `workbench/hidds/nouveau/drm/nouveau/nvkm/eng
 **[GD15684](AROS-graphics-desktop.md#gd15684)** — GV100/TU102/GA102 GR SM topology scoring divides by a per-GPC TPC count without checking for zero. The code path is established; occurrence on supported hardware is unverified and low confidence. Source-only.
 **[GD15685](AROS-graphics-desktop.md#gd15685)** — GV100/TU102/GA102 SM-ID mapping trusts the reported TPC total and per-PPC masks to agree; a mismatch can duplicate or omit active SM coordinates. Conditional on inconsistent hardware topology; low trigger confidence; source-only.
 **[GD15686](AROS-graphics-desktop.md#gd15686)** — Optional VulkanProbe can fall back to another GPU and still report the RX 9060 XT target milestone as successful. Conditional diagnostic false positive; source-only.
+**[GD15687](AROS-graphics-desktop.md#gd15687)** — Vulkan HIDD returns a 64-bit buffer device address through pointer-sized `IPTR`, truncating it on 32-bit targets. Conditional on direct HIDD method use; no in-tree caller found.
 
 ## Graphics/Desktop coverage update — 2026-12-09 (Nouveau GK20A context and software-firmware parser)
 
