@@ -23052,3 +23052,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-10
 
 **[EK11306](AROS-exec-kernel.md#ek11306)** — Lazy POSIXC `random()` initialization copies only 32 bytes of a 32-word TYPE_3 table, so after a few unseeded calls the generator reads state words left uninitialized in the allocation. Conditional on using `random()` before an explicit seed/state setup; source-only.
+
+## Other Drivers follow-up — 2026-12-10
+
+**[OD3976](AROS-other-drivers.md#od3976)** — After a prior nonempty Prism2 scan, a failed later SANA-II scan leaves the old result count and current input tag list in the request. WirelessManager ignores the request error and parses those fields as a result array, which can fault or produce invalid scan metadata. Conditional on the failed-scan sequence; source-only.
