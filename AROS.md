@@ -22487,7 +22487,7 @@ Latest reconciled source-body ledger totals for the active Graphics/Desktop, Exe
 **[GD15654](AROS-graphics-desktop.md#gd15654)** — Nouveau window and immediate cursor callbacks can return channel-space timeouts that the atomic commit discards; software state retires while hardware programming may be stale. Optional HIDD; conditional on window-buffer or cursor-FIFO timeout. Source-only.
 
 
-**[EK11244](AROS-exec-kernel.md#ek11244)** — POSIXC `fflush(NULL)` returns `EOF` after a successful traversal instead of zero. Source-level result-contract mismatch; source-only.
+**[EK11244](AROS-exec-kernel.md#ek11244)** — POSIXC `fflush(NULL)` returns `EOF` after successful flushes; the selected `__vfork()` caller ignores that return. Conditional on a client relying on the status; source-only.
 
 **[EK11245](AROS-exec-kernel.md#ek11245)** — A POSIXC pthread worker's `fflush(NULL)` visits only its per-task stream list and can omit output streams opened by the parent task. Conditional on a parent stream and worker flush; source-only.
 
