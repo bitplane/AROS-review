@@ -19393,7 +19393,7 @@ Graphics HIDD failed-init root ownership correction (GD9626 confirmed; 2026-11-1
 
 **[GD15254](AROS-graphics-desktop.md#gd15254)** — Commodities reverses multi-event translation chains. FKey's multi-character insertion is an in-tree caller; source-only.
 
-**[GD15255](AROS-graphics-desktop.md#gd15255)** — `MUI_RequestA()` stores more than 32 gadget buttons past its fixed stack array. Conditional on an app-backed caller exceeding the assumed limit; source-only.
+**[GD15255](AROS-graphics-desktop.md#gd15255)** — app-backed `MUI_RequestA()` writes out of bounds when parsing reaches gadget entry 33; the overflow occurs before checking whether that button was constructed. The later setup loop also reads past the array if construction succeeds. No checked-in caller with 33 entries was found; source-only.
 
 **[GD15256](AROS-graphics-desktop.md#gd15256)** — `MUI_RequestA()` consumes other windows’ app-wide return IDs; the Wanderer Info About requester can swallow its own window-close request, and matching IDs can become wrong button results. Conditional on another app return ID during a request; source-only.
 
