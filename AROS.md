@@ -18404,7 +18404,7 @@ PSI CLI and application-construction failure recheck (2026-11-08; no new GD or b
 
 **[OD1029](AROS-other-drivers.md#od1029) — ACPI battery percentage calculations can wrap for large valid capacity values.** Multiplying 32-bit remaining capacity by 100 before division can make the telemetry percentage, and fallback low-battery classification, too small. Conditional on remaining capacity above 42,949,672; source-only.
 
-**[OD1198](AROS-other-drivers.md#od1198) — USB timer helpers ignore `AllocSignal()` failure before waiting.** Under task signal exhaustion, the failed bit becomes 255 and reaches `WaitIO()`/`WaitPort()`; the delay or timer completion path can wait on an invalid signal mask. Optional Workbench USB stack; source-only.
+**[OD1198](AROS-other-drivers.md#od1198) — USB timer helpers ignore `AllocSignal()` failure before waiting.** Under task signal exhaustion, the failed bit becomes 255 and reaches `WaitIO()`/`WaitPort()`; the delay or timer completion path can wait on an invalid signal mask. The standalone OHCI HIDD has a related conditional timer-port cleanup path through `FreeSignal()`. Optional USB driver paths; source-only.
 
 **[OD9543](AROS-other-drivers.md#od9543) — Speechcore can read before the phoneme arrays when a custom rewrite rule skips left context at the initial sentinel.** The unsigned index wraps and matching reads outside the arrays. Requires a custom decoded speech resource; source-only.
 
