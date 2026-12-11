@@ -23145,3 +23145,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-11
 
 **[EK11315](AROS-exec-kernel.md#ek11315)** — The m68k emulator returns a non-NULL guest address for zero-sized `AllocMem`, `AllocVec`, and `AllocPooled` requests, contrary to native Exec's explicit NULL guarantee. Conditional on guest use and code relying on that result; source-only.
+
+## Exec/Kernel follow-up — 2026-12-11
+
+**[EK11316](AROS-exec-kernel.md#ek11316)** — The Sam440 aggregate depends on an undeclared kernel target and never selects the actual kernel link rule. On a clean in-tree build graph, the boot menu's `boot/sam440/kernel` output is therefore not generated; no build or boot was run.
