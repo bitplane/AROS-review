@@ -20738,7 +20738,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD5951](AROS-graphics-desktop.md#gd5951) — LogView's Event ID filter accepts input but never filters entries by ID.**
 **[GD5954](AROS-graphics-desktop.md#gd5954) — Hook-based ScreenDepth notifications leave `snm_Code` uninitialized.**
 **[GD5955](AROS-graphics-desktop.md#gd5955) — DisplayAlert can perform an unaligned word load on m68k for a valid multi-line message.**
-**[GD5956](AROS-graphics-desktop.md#gd5956) — Failed screen-decoration construction leaves `GetAttr()`'s user-buffer output unwritten, then Intuition uses the uninitialized size.**
+**[GD5956](AROS-graphics-desktop.md#gd5956) — Failed decorator-object construction leaves `GetAttr()`'s user-buffer output unwritten, then Intuition uses an uninitialized size.**
 **[GD5957](AROS-graphics-desktop.md#gd5957) — The X11 cursor-shape method dereferences a failed host cursor-image allocation.**
 **[GD5958](AROS-graphics-desktop.md#gd5958) — X11 display initialization dereferences a failed visual-info allocation.**
 **[GD5959](AROS-graphics-desktop.md#gd5959) — X11 host-library rollback closes the X11 handle twice when libc loading fails.**
