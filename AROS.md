@@ -23139,3 +23139,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 **[OD11971](AROS-other-drivers.md#od11971)** — Trackdisk accesses CMOS ports without the battclock lock. A concurrent battclock call can change the global CMOS index between selection and data access; limited to a conditional overlap with Trackdisk initialization.
 **[OD11972](AROS-other-drivers.md#od11972)** — AArch64 Raspberry Pi `ReadEClock()` can report a frequency different from its tick cadence: BCM2711/2712 default to a reported 100 Hz over a 50 Hz VBlank heartbeat, while BCM2708-compatible non-GIC rearming caps the tick rate at 100 kHz. Elapsed-time conversions can be wrong on those configured routes.
 **[OD11973](AROS-other-drivers.md#od11973)** — AArch64 Raspberry Pi timer initialization accepts a zero `eclock` value, publishes a zero EClock frequency, then divides by that value to compute its period. Compiler/runtime manifestation is unverified.
+
+## Exec/Kernel follow-up — 2026-12-11
+
+**[EK11315](AROS-exec-kernel.md#ek11315)** — The m68k emulator returns a non-NULL guest address for zero-sized `AllocMem`, `AllocVec`, and `AllocPooled` requests, contrary to native Exec's explicit NULL guarantee. Conditional on guest use and code relying on that result; source-only.
