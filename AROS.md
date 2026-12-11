@@ -23097,3 +23097,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Other Drivers follow-up — 2026-12-11
 
 **[OD11965](AROS-other-drivers.md#od11965)** — On ExecSMP, AROSX GUI and HID workers can still be executing module code after their start/exit lifetime markers allow class expunge: the GUI pins late and drops its pin before return; HID release observes a cleared task pointer before return. Conditional on cross-CPU lifecycle/flush overlap; source-only.
+
+## Other Drivers follow-up — 2026-12-11
+
+**[OD11966](AROS-other-drivers.md#od11966)** — AROSX publishes successfully even when one of four controller-slot initializations fails; a later matching gamepad scan dereferences the missing slot while assigning a controller. Conditional on partial initialization followed by a matching interface scan; source-only.
