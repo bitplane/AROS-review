@@ -23120,3 +23120,11 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Other Drivers follow-up — 2026-12-11
 
 **[OD11968](AROS-other-drivers.md#od11968)** — PC battclock spins without a timeout while RTC update-in-progress remains set, retaining its semaphore and blocking clock calls. Conditional on a failed/nonconforming RTC or virtual RTC.
+
+## Other Drivers follow-up — 2026-12-11
+
+**[OD11969](AROS-other-drivers.md#od11969)** — PC battclock checks UIP once, then reads the calendar without ensuring the sample stayed stable. A scheduler/interrupt delay across the update can return a mixed timestamp; conditional on the RTC rollover window.
+
+## Other Drivers follow-up — 2026-12-11
+
+**[OD11970](AROS-other-drivers.md#od11970)** — PC battclock writes calendar fields without waiting for UIP or inhibiting update cycles with SET. A save overlapping an update can leave the clock stale or partly updated; exact effect depends on RTC implementation.
