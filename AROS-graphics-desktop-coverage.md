@@ -29708,3 +29708,7 @@ Reconciled the complete pinned `rom/graphics/ispointinregion.c` body with `Which
 ### GD5956 decorator failure continuation recheck (no new finding or body/path/LOC credit; 2026-12-11)
 
 Traced the NULL `ScrDecorObj` case beyond `int_LoadDecorator()` through `OpenScreen()` and `int_InitDecorator()`. The standard non-MorphOS `DoMethodA()` inline in `compiler/include/clib/alib_protos.h:305-317` returns zero for a NULL object; `OpenScreen()` assigns that result to `ok` and enters its failure cleanup instead of dispatching through NULL (`rom/intuition/decoration.c:141-176`; `rom/intuition/openscreen.c:2141-2147`). The decorator constructor's output-size read remains the independent GD5956 defect. No null-dispatch finding is retained. Existing source bodies were already credited; no class failure, screen open, or build was induced; source-only.
+
+### GD5956 SKINS configuration selection check (no new finding or body/path/LOC credit; 2026-12-11)
+
+Reconciled the `OpenScreen()` decorator branch with the pinned target configuration: `rom/intuition/mmakefile.src` builds `kernel-intuition` without defining `SKINS`, and a pinned whole-tree search found no other `SKINS` definition in the active MetaMake configuration. The only explicit definition is in the legacy `rom/intuition/Makefile`, which also defines `__MORPHOS__`; it is not the selected AROS module manifest. Therefore the reviewed AROS target selects the non-SKINS `int_LoadDecorator()` path containing GD5956. Existing report scope stands; no build or screen open was performed; source-only.
