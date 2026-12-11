@@ -23081,3 +23081,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Other Drivers follow-up — 2026-12-11
 
 **[OD11962](AROS-other-drivers.md#od11962)** — The optional AROSX class publishes `arosx.library` before assigning its class backpointer. An ExecSMP client on another CPU can open and call an event-handler vector during initialization, when the zero backpointer makes the method use invalid class state. Conditional on the explicit optional class target and a concurrent client; no default-image inclusion or runtime reproduction is claimed.
+
+## Exec/Kernel follow-up — 2026-12-11
+
+**[EK11314](AROS-exec-kernel.md#ek11314)** — If a `CLI_SYSTEM` or `CLI_RUN` startup cannot allocate its child `CommandLineInterface`, the child replies early without freeing the `ExtArg` transferred in the startup packet, and the parent does not reclaim it. Low-impact leak, conditional on the stated low-memory path; source-only.
