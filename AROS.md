@@ -23139,7 +23139,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 **[OD11970](AROS-other-drivers.md#od11970)** — PC battclock writes calendar fields without waiting for UIP or inhibiting update cycles with SET. A save overlapping an update can leave the clock stale or partly updated; exact effect depends on RTC implementation.
 **[OD11971](AROS-other-drivers.md#od11971)** — Trackdisk accesses CMOS ports without the battclock lock. A concurrent battclock call can change the global CMOS index between selection and data access; limited to a conditional overlap with Trackdisk initialization.
 **[OD11972](AROS-other-drivers.md#od11972)** — AArch64 Raspberry Pi `ReadEClock()` can report a frequency different from its tick cadence: BCM2711/2712 default to a reported 100 Hz over a 50 Hz VBlank heartbeat, while BCM2708-compatible non-GIC rearming caps the tick rate at 100 kHz. Elapsed-time conversions can be wrong on those configured routes.
-**[OD11973](AROS-other-drivers.md#od11973)** — AArch64 Raspberry Pi timer initialization accepts a zero `eclock` value, publishes a zero EClock frequency, then divides by that value to compute its period. Compiler/runtime manifestation is unverified.
+**[OD11973](AROS-other-drivers.md#od11973)** — AArch64 Raspberry Pi timer initialization accepts a zero `eclock` value and publishes an invalid zero EClock frequency; the period calculation then reaches C division-by-zero undefined behavior. A zero initial period and missed compare are conditional on compiler output and timing.
 
 ## Exec/Kernel follow-up — 2026-12-11
 
