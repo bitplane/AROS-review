@@ -20750,7 +20750,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD5974](AROS-graphics-desktop.md#gd5974) — Cocoa startup reports success when its input poller cannot be launched.**
 **[GD5975](AROS-graphics-desktop.md#gd5975) — Cocoa's input poller busy-spins if it cannot open DOS.**
 **[GD5976](AROS-graphics-desktop.md#gd5976) — LinuxFB leaks its graphics HIDD object when nested display construction fails.**
-**[GD5977](AROS-graphics-desktop.md#gd5977) — LinuxFB builds zero gamma-table steps for DirectColor channels wider than eight bits.** Intuition invokes `SetGamma` on its display-change path when LinuxFB reports gamma support; fbdev channel widths remain conditional.
+**[GD5977](AROS-graphics-desktop.md#gd5977) — LinuxFB gamma scaling fails for DirectColor components wider than eight bits.** 9–15-bit channels reuse input sample 255; 16–30-bit maximum widths truncate the table size to zero and submit no cmap writes despite success. Conditional on fbdev mode metadata and a gamma update; source-only.
 **[GD5978](AROS-graphics-desktop.md#gd5978) — LinuxFB fails to restore and close the host console after framebuffer setup failure or removal.**
 **[GD5979](AROS-graphics-desktop.md#gd5979) — IntelGMA can accept an unsuccessful EDID read and misclassify the display path.** Its two callers inspect the full uninitialized/partial buffer after a failed transfer; residual bytes can conditionally pass the EDID header/checksum gate and select PIPE_A or add bogus timings. Explicit optional target; source-only.
 **[GD5980](AROS-graphics-desktop.md#gd5980) — IntelGMA's solid-line rasterizer narrows valid line spans and slope terms to signed 16-bit values.**
@@ -23071,7 +23071,3 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-11
 
 **[EK11309](AROS-exec-kernel.md#ek11309)** — If m68k Amiga's MMU resident fails after allocating its root table but before building RAM mappings, it leaves a non-NULL root pointer. Later 68040/060 boundary-DMA cache code treats that pointer as a configured MMU and can walk invalid descriptors; the checked Deneb caller is an explicit optional DMA device build. Conditional; source-only.
-
-## Graphics/Desktop follow-up — 2026-12-11
-
-**[GD15699](AROS-graphics-desktop.md#gd15699)** — LinuxFB gamma programming mishandles directcolor components wider than eight bits: 9–15-bit channels reuse input sample 255, while 16–30-bit maximum widths truncate the output table size to zero and submit no cmap writes despite success. Conditional on fbdev-reported mode metadata and gamma update; source-only.
