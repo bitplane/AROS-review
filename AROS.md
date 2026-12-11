@@ -23149,3 +23149,5 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 
 
 **[EK11317](AROS-exec-kernel.md#ek11317)** — With `__MORPHOS__`, the shared genmodule selector requests an absent `aros/morphos/genmodule.h`; generated module sources that include it fail preprocessing. Current MorphOS build selection remains conditional because the Workbench aggregate is under `.unmaintained`; source-only.
+
+**[EK11318](AROS-exec-kernel.md#ek11318)** — PC APIC MSI detection can leave MSI disabled when an earlier APIC-owned run has at least 32 IRQs but the final run is shorter. This depends on firmware IOAPIC GSI intervals creating that pattern; no board topology was verified. Source-only.
