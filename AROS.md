@@ -23075,3 +23075,5 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 **[EK11311](AROS-exec-kernel.md#ek11311)** — The m68k-Amiga MMU resident maps only the first 100 MemHeaders, then enables the MMU while Exec can still allocate from later headers. Conditional on over 100 startup memory ranges; no maintained hardware layout with that count was established; source-only.
 
 **[EK11312](AROS-exec-kernel.md#ek11312)** — DOSBoot documents `bootdevice=<DEV>` as booting only that device, but merely prioritizes a match; the bootstrap retries every eligible MountList node after a miss or failed attempt. Conditional on the requested device being absent or unable to boot while another can boot; source-only.
+
+**[EK11313](AROS-exec-kernel.md#ek11313)** — Efika's unhandled DSI/ISI path parks faulted tasks in a private dead-task list without an in-tree reaper, retaining their task and owned allocations if the system continues after repeated faults. Conditional; medium confidence because intentional diagnostic quarantine cannot be excluded; source-only.
