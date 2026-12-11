@@ -23105,3 +23105,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Other Drivers follow-up — 2026-12-11
 
 **[OD9826](AROS-other-drivers.md#od9826)** — AROSX's XInput check reads offsets 5 and 6 from a type-33 descriptor without checking its stored length; Poseidon can retain descriptors shorter than those offsets. Conditional on a matching interface with a short descriptor; source-only.
+
+## Other Drivers follow-up — 2026-12-11
+
+**[OD9824](AROS-other-drivers.md#od9824)** — AROSX accepts a successful short interrupt report but parses the reused 100-byte buffer as complete input, so stale or unspecified tail bytes can produce incorrect controller state/events. Conditional on a short transfer; no out-of-allocation read is claimed; optional AROSX/PCIUSB route, source-only.
