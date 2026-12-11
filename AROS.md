@@ -23092,4 +23092,4 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 
 ## Other Drivers follow-up — 2026-12-11
 
-**[OD11964](AROS-other-drivers.md#od11964)** — If AROSX creates one or more controller slots but cannot allocate its secondary library base, failed-init rollback releases the class module without freeing those slots or closing their timer resources. Conditional on that low-memory sequence; source-only.
+**[OD11964](AROS-other-drivers.md#od11964)** — AROSX expunge frees the class module without releasing created controller records, timer requests/ports, or `timer.device` references. This applies after ordinary unload and to failed initialization after partial slot creation; source-only.
