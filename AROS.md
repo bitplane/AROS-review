@@ -23115,9 +23115,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 
 **[OD11966](AROS-other-drivers.md#od11966)** — The selected PC battclock passes CMOS calendar fields to `Date2Amiga()` without validating the month. Invalid CMOS contents can cause an out-of-bounds month-table read and an incorrect time; conditional on RTC/NVRAM data being invalid.
 
-## Other Drivers follow-up — 2026-12-11
-
-**[OD11967](AROS-other-drivers.md#od11967)** — PC battclock ignores the RTC's 12-hour mode on reads and writes, so PM values can decode as invalid hours and 13–23-hour writes are misencoded. Conditional on a PC RTC configured in 12-hour mode.
+**OD11967 withdrawn:** duplicate of [EK10619](AROS-exec-kernel.md#ek10619), retained as the canonical PC BattClock 12/24-hour finding.
 
 ## Other Drivers follow-up — 2026-12-11
 
