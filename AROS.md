@@ -23072,4 +23072,4 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 
 ## Graphics/Desktop follow-up — 2026-12-11
 
-**[GD15699](AROS-graphics-desktop.md#gd15699)** — LinuxFB computes a zero gamma-input step for directcolor components wider than eight bits, then writes input sample 255 to every entry in that channel's programmable table. Conditional on an explicitly used fbdev mode with a 9–15-bit component and a gamma update; source-only.
+**[GD15699](AROS-graphics-desktop.md#gd15699)** — LinuxFB computes a zero gamma-input step for directcolor components wider than eight bits, so each requested cmap entry uses input sample 255. Accepted entries in a 9–15-bit component's table become constant; conditional on a gamma update and host ioctl acceptance; source-only.
