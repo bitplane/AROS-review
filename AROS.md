@@ -23148,3 +23148,6 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-11
 
 **[EK11316](AROS-exec-kernel.md#ek11316)** — The Sam440 aggregate depends on an undeclared kernel target and never selects the actual kernel link rule. On a clean in-tree build graph, the boot menu's `boot/sam440/kernel` output is therefore not generated; no build or boot was run.
+
+
+**[EK11317](AROS-exec-kernel.md#ek11317)** — With `__MORPHOS__`, the shared genmodule selector requests an absent `aros/morphos/genmodule.h`; generated module sources that include it fail preprocessing. Current MorphOS build selection remains conditional because the Workbench aggregate is under `.unmaintained`; source-only.
