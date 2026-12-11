@@ -17360,7 +17360,7 @@ Vulkan-Hpp RAII video-format query error-path follow-up (GD10223 expanded; targe
 
 **OD11606 (withdrawn):** duplicate of [OD9952](AROS-other-drivers.md#od9952); no separate finding is counted.
 
-**[OD11607](AROS-other-drivers.md#od11607) — PCITool exits successfully when MUI cannot construct its application object.** The GUI initialization failure falls through to `cleanup(NULL)` and `RETURN_OK`; conditional on the explicit PCITool target. Source-only.
+**[OD11607](AROS-other-drivers.md#od11607) — PCITool exits successfully when MUI cannot construct its application object.** The GUI initialization failure falls through to `cleanup(NULL)` and `RETURN_OK`; conditional on invoking PCITool, which is selected by the full `AROS` build graph; installed-image inclusion is not established. Source-only.
 
 **OD11608 (withdrawn):** duplicate of [OD9898](AROS-other-drivers.md#od9898); no separate finding is counted.
 
