@@ -23137,3 +23137,4 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 
 **[OD11970](AROS-other-drivers.md#od11970)** — PC battclock writes calendar fields without waiting for UIP or inhibiting update cycles with SET. A save overlapping an update can leave the clock stale or partly updated; exact effect depends on RTC implementation.
 **[OD11971](AROS-other-drivers.md#od11971)** — Trackdisk accesses CMOS ports without the battclock lock. A concurrent battclock call can change the global CMOS index between selection and data access; limited to a conditional overlap with Trackdisk initialization.
+**[OD11972](AROS-other-drivers.md#od11972)** — AArch64 Raspberry Pi accepts `eclock` rates above 100 kHz, but timer rearming clamps the interval to 10 μs while `ReadEClock()` reports the larger configured rate, skewing elapsed-time conversions. Limited to the BCM2708-compatible non-GIC route.
