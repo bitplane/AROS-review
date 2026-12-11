@@ -409,7 +409,7 @@ Reverse reconciliation found 191 active Exec/Kernel finding sections that were n
 | [EK10158](AROS-exec-kernel.md#ek10158) | DOS Examine and ExNext can copy FileInfoBlock strings beyond the guest arena. |
 | [EK10159](AROS-exec-kernel.md#ek10159) | Moira’s selected 64-bit signed DIVL can overflow host arithmetic before detection. |
 | [EK10160](AROS-exec-kernel.md#ek10160) | Moira raises illegal-instruction for valid 68040 MOVEC MMU-register accesses documented by Motorola. |
-| [EK10161](AROS-exec-kernel.md#ek10161) | Concurrent AddResetCallback calls can lose reset registrations. |
+| [EK10161](AROS-exec-kernel.md#ek10161) | Concurrent reset registration can lose a callback; optional PC serial callers provide a conditional in-tree path. |
 | [EK10162](AROS-exec-kernel.md#ek10162) | genmodule can read past a long MUI dispatcher name. |
 | [EK10167](AROS-exec-kernel.md#ek10167) | Locale FormatString reads past a format ending in a lone percent sign. |
 | [EK10168](AROS-exec-kernel.md#ek10168) | Locale FormatString indexes outside its argument-offset array for `%0$` conversions. |
