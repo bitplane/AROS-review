@@ -23135,3 +23135,4 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Other Drivers follow-up — 2026-12-11
 
 **[OD11970](AROS-other-drivers.md#od11970)** — PC battclock writes calendar fields without waiting for UIP or inhibiting update cycles with SET. A save overlapping an update can leave the clock stale or partly updated; exact effect depends on RTC implementation.
+**[OD11971](AROS-other-drivers.md#od11971)** — Trackdisk accesses CMOS ports without the battclock lock. A concurrent battclock call can change the global CMOS index between selection and data access; limited to a conditional overlap with Trackdisk initialization.
