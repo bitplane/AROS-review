@@ -23085,3 +23085,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-11
 
 **[EK11314](AROS-exec-kernel.md#ek11314)** — If a `CLI_SYSTEM` or `CLI_RUN` startup cannot allocate its child `CommandLineInterface`, the child replies early without freeing the `ExtArg` transferred in the startup packet, and the parent does not reclaim it. Low-impact leak, conditional on the stated low-memory path; source-only.
+
+## Other Drivers follow-up — 2026-12-11
+
+**[OD11963](AROS-other-drivers.md#od11963)** — Expunging the optional AROSX class leaves its internally pinned `arosx.library` node registered, although that library's vectors point into the class module. A later open can dispatch into unloaded code. Conditional on class unregistration, an expunge/flush, and a subsequent API-library open; source-only.
