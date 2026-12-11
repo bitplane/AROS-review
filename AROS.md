@@ -20582,7 +20582,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD5780](AROS-graphics-desktop.md#gd5780) — `ClearDMRequest()` cannot detach a window's requester because its delegate rejects NULL.**
 **[GD5783](AROS-graphics-desktop.md#gd5783) — `CloseWorkBench()` sends an “after open” notification when no Workbench screen exists.**
 **[GD5784](AROS-graphics-desktop.md#gd5784) — `SetMouseQueue()` accepts limits that the signed queue state cannot represent.**
-**[GD5785](AROS-graphics-desktop.md#gd5785) — A nonmatching named-screen subscriber suppresses every later subscriber for the same screen event.**
+**[GD5785](AROS-graphics-desktop.md#gd5785) — A nonmatching named-screen registration suppresses later listeners for a screen event, even when that registration did not subscribe to the event; no in-tree `SNA_PubName` caller was found.**
 **[GD5786](AROS-graphics-desktop.md#gd5786) — MorphOS `HideWindow()` returns from a BOOL function without a value for backdrop windows.**
 **[GD5787](AROS-graphics-desktop.md#gd5787) — `DrawImageState()` narrows large planar image strides to signed WORD and points later planes before `ImageData`.**
 **[GD5788](AROS-graphics-desktop.md#gd5788) — Conventional `EraseImage()` erases one extra column and row beyond the image bounds.**
