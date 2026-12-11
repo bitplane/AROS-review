@@ -902,6 +902,11 @@ USB mouse-to-input follow-up: selected `rom/usb/classes/bootmouse/bootmouse.clas
 
 Keyboard reset-counter follow-up (OD14): the full 701-line selected `rom/devs/keyboard/keyboard.c` body was reread with Exec `DoIO` and the input.device, optional VMM and PFS3 reset-completion callers. `KBD_RESETHANDLERDONE` decrements `kb_nHandlers` without the `Disable` used for registration/removal, and `DoIO` directly invokes BeginIO. Two legitimate completions on different Exec SMP CPUs can lose a decrement, leaving the reset phase waiting; this extends OD14's previously recorded duplicate/removal cases. Queue-drain sentinel/stale-request paths remain OD32, the multi-opener missed completion remains OD1578, and the cross-CPU queue race is now detailed as OD2389 (legacy tracker label OD35). Remaining HIDD/platform callback timing and other external clients are open; no reset or SMP run was made.
 
+<a id="ehci-companion-owner-affected-route-check-od2952-retained-2026-10-15"></a>
+### EHCI capability-bit/PORTSC count recheck (OD2952 restored; no source-body/path/LOC credit; 2026-12-11)
+
+Re-read the pinned standalone EHCI reset/ownership loop, the PCIUSB EHCI HCSPARAMS parser and companion-port mapping. Confirmed the standalone callback masks HCCPARAMS at capability offset `0x08` to its low nibble and uses that capability bitfield as the count for PORTSC owner-bit writes; HCCPARAMS bits 0-2 are 64-bit, programmable-frame-list and async-schedule-park capabilities, while HCSPARAMS supplies N_PORTS and companion-routing fields ([Intel EHCI specification, register tables](https://www.intel.com/content/dam/www/public/us/en/documents/technical-specifications/ehci-specification-for-usb.pdf#page=24)). Restored OD2952's missing detailed report and index entries, retaining its conditional companion-port consequence and the no-default-hardware-route qualification. No source-body/path/LOC credit. No controller, enumeration, build or runtime behavior was exercised; source-only.
+
 <a id="ehci-timer-init-failure-recheck-od2951-added-2026-12-11"></a>
 ### EHCI timer init failure recheck (OD2951 restored; no source-body/path/LOC credit; 2026-12-11)
 
