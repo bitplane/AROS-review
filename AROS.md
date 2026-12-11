@@ -23089,3 +23089,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Other Drivers follow-up — 2026-12-11
 
 **[OD11963](AROS-other-drivers.md#od11963)** — Expunging the optional AROSX class leaves its internally pinned `arosx.library` node registered, although that library's vectors point into the class module. A later open can dispatch into unloaded code. Conditional on class unregistration, an expunge/flush, and a subsequent API-library open; source-only.
+
+## Other Drivers follow-up — 2026-12-11
+
+**[OD11964](AROS-other-drivers.md#od11964)** — If AROSX creates one or more controller slots but cannot allocate its secondary library base, failed-init rollback releases the class module without freeing those slots or closing their timer resources. Conditional on that low-memory sequence; source-only.
