@@ -23065,3 +23065,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-10
 
 **[EK11307](AROS-exec-kernel.md#ek11307)** — An early LDDemon resident fallback can initialize `dos64.library` before its `RTF_AFTERDOS` resident walk, which later initializes and publishes the same ROM tag again. Requires an early DOS64 client before `CliInit()` reaches the AFTERDOS walk; no maintained default boot-handler trigger was established. Source-only.
+
+## Exec/Kernel follow-up — 2026-12-11
+
+**[EK11308](AROS-exec-kernel.md#ek11308)** — If DOSBoot cannot open `expansion.library` and the system-alert reboot request returns, its init callback continues and dereferences the null base. Conditional on the open failure and returning alert fallback; source-only.
