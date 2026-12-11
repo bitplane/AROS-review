@@ -23071,3 +23071,5 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-11
 
 **[EK11309](AROS-exec-kernel.md#ek11309)** — If m68k Amiga's MMU resident fails after allocating its root table but before building RAM mappings, it leaves a non-NULL root pointer. Later 68040/060 boundary-DMA cache code treats that pointer as a configured MMU and can walk invalid descriptors; the checked Deneb caller is an explicit optional DMA device build. Conditional; source-only.
+
+**[EK11310](AROS-exec-kernel.md#ek11310)** — On m68k Amiga, page-table allocation failure during required RAM mappings is discarded by `KrnSetProtection()`, after which the boot resident still enables the incomplete MMU. Conditional on low memory during table construction; source-only.
