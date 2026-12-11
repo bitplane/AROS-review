@@ -902,6 +902,11 @@ USB mouse-to-input follow-up: selected `rom/usb/classes/bootmouse/bootmouse.clas
 
 Keyboard reset-counter follow-up (OD14): the full 701-line selected `rom/devs/keyboard/keyboard.c` body was reread with Exec `DoIO` and the input.device, optional VMM and PFS3 reset-completion callers. `KBD_RESETHANDLERDONE` decrements `kb_nHandlers` without the `Disable` used for registration/removal, and `DoIO` directly invokes BeginIO. Two legitimate completions on different Exec SMP CPUs can lose a decrement, leaving the reset phase waiting; this extends OD14's previously recorded duplicate/removal cases. Queue-drain sentinel/stale-request paths remain OD32, the multi-opener missed completion remains OD1578, and the cross-CPU queue race is now detailed as OD2389 (legacy tracker label OD35). Remaining HIDD/platform callback timing and other external clients are open; no reset or SMP run was made.
 
+<a id="ehci-timer-init-failure-recheck-od2951-added-2026-12-11"></a>
+### EHCI timer init failure recheck (OD2951 restored; no source-body/path/LOC credit; 2026-12-11)
+
+Re-read the pinned EHCI `Enumerator()`, the selected PCI enumeration callback loop, timer helper contracts, and Exec `OpenDevice()`/`DoIO()`. Each matching callback creates a port/request and opens timer.device without checking results; port/request allocation failure reaches `OpenDevice(NULL)`, whose implementation dereferences its request. A non-NULL request whose OpenDevice fails has `io_Device` cleared, after which `DoIO()` returns `-1` safely; the callback ignores it, skipping the handoff/reset delays and continuing register writes. Restored OD2951's missing detailed section and index entry; kept the hardware consequence conditional and distinct from OD2484. No source-body/path/LOC credit. No resource failure, device open, enumeration, build or runtime behavior was exercised; source-only.
+
 <a id="ohci-timer-path-reconciliation-od2955-restored-2026-12-11"></a>
 ### OHCI timer-path recheck (OD2955 restored; no source-body/path/LOC credit; 2026-12-11)
 
