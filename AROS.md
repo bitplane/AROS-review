@@ -17668,7 +17668,7 @@ Vulkan-Hpp RAII video-format query error-path follow-up (GD10223 expanded; targe
 
 **[GD15097](AROS-graphics-desktop.md#gd15097) — x86-64 CyberGraphX blur vector lanes add 0.5f and use MXCSR-rounded conversion, while scalar lanes add 0.5f then truncate.** A 10×1 radius-one blur with channel values `[0,0,1]` at columns 0–2 gives adjacent scalar/vector output values 0 and 1 under default nearest-even rounding. See the [full-body SSE2/AVX2 review](AROS-graphics-desktop-coverage.md#x86-64-cybergraphx-sse2-and-avx2-blur-full-body-and-edge-rounding-pass-gd15097-added-2026-11-12). Source-only.
 
-**[GD15099](AROS-graphics-desktop.md#gd15099) — Replacing an external global Decoration theme can leave the old record and theme registered because screen disposal never decrements its count.** Requires the explicit Decoration service; no default Workbench inclusion is claimed. Source-only.
+**[GD15099](AROS-graphics-desktop.md#gd15099) — Failed or closed screens can leave a global Decoration theme reference counted, preventing retirement.** Requires the explicit Decoration service; no default Workbench inclusion is claimed. Source-only.
 
 
 
