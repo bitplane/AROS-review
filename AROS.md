@@ -23065,3 +23065,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-10
 
 **[EK11307](AROS-exec-kernel.md#ek11307)** — An early LDDemon resident fallback can initialize `dos64.library` before its `RTF_AFTERDOS` resident walk, which later initializes and publishes the same ROM tag again. Requires an early DOS64 client before `CliInit()` reaches the AFTERDOS walk; no maintained default boot-handler trigger was established. Source-only.
+
+## Exec/Kernel follow-up — 2026-12-11
+
+**[EK11309](AROS-exec-kernel.md#ek11309)** — If m68k Amiga's MMU resident fails after allocating its root table but before building RAM mappings, it leaves a non-NULL root pointer. Later 68040/060 boundary-DMA cache code treats that pointer as a configured MMU and can walk invalid descriptors; the checked Deneb caller is an explicit optional DMA device build. Conditional; source-only.
