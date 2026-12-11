@@ -23110,3 +23110,15 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 
 **[OD9824](AROS-other-drivers.md#od9824)** — AROSX accepts a successful short interrupt report but parses the reused 100-byte buffer as complete input, so stale or unspecified tail bytes can produce incorrect controller state/events. Conditional on a short transfer; no out-of-allocation read is claimed; optional AROSX/PCIUSB route, source-only.
 
+
+## Other Drivers follow-up — 2026-12-11
+
+**[OD11966](AROS-other-drivers.md#od11966)** — The selected PC battclock passes CMOS calendar fields to `Date2Amiga()` without validating the month. Invalid CMOS contents can cause an out-of-bounds month-table read and an incorrect time; conditional on RTC/NVRAM data being invalid.
+
+## Other Drivers follow-up — 2026-12-11
+
+**[OD11967](AROS-other-drivers.md#od11967)** — PC battclock ignores the RTC's 12-hour mode on reads and writes, so PM values can decode as invalid hours and 13–23-hour writes are misencoded. Conditional on a PC RTC configured in 12-hour mode.
+
+## Other Drivers follow-up — 2026-12-11
+
+**[OD11968](AROS-other-drivers.md#od11968)** — PC battclock spins without a timeout while RTC update-in-progress remains set, retaining its semaphore and blocking clock calls. Conditional on a failed/nonconforming RTC or virtual RTC.
