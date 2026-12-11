@@ -23069,3 +23069,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Exec/Kernel follow-up — 2026-12-11
 
 **[EK11309](AROS-exec-kernel.md#ek11309)** — If m68k Amiga's MMU resident fails after allocating its root table but before building RAM mappings, it leaves a non-NULL root pointer. Later 68040/060 boundary-DMA cache code treats that pointer as a configured MMU and can walk invalid descriptors; the checked Deneb caller is an explicit optional DMA device build. Conditional; source-only.
+
+## Graphics/Desktop follow-up — 2026-12-11
+
+**[GD15699](AROS-graphics-desktop.md#gd15699)** — LinuxFB computes a zero gamma-input step for directcolor components wider than eight bits, then writes input sample 255 to every entry in that channel's programmable table. Conditional on an explicitly used fbdev mode with a 9–15-bit component and a gamma update; source-only.
