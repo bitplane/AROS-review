@@ -23110,8 +23110,3 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 
 **[OD9824](AROS-other-drivers.md#od9824)** — AROSX accepts a successful short interrupt report but parses the reused 100-byte buffer as complete input, so stale or unspecified tail bytes can produce incorrect controller state/events. Conditional on a short transfer; no out-of-allocation read is claimed; optional AROSX/PCIUSB route, source-only.
 
-**[OD11966](AROS-other-drivers.md#od11966)** — The explicit WD33C93 HIDD build lists `wd33c93.c`, whose pinned content is a one-line Git diff header rather than C source; compilation fails. No checked-in parent target selects this HIDD.
-
-**[OD11967](AROS-other-drivers.md#od11967)** — WD33C93's `SCSI=disable` path prints that SCSI is disabled but continues probing and claiming supported A2091 controllers. Conditional on explicitly building/loading the HIDD; the pinned target currently has the separate OD11966 compile blocker.
-
-**[OD11968](AROS-other-drivers.md#od11968)** — The WD33C93 probe can claim a supported A2091 after adding only a generic SCSI controller object; this module does not create/add its WD33C93 bus, so the board has no SCSI units on that path. Explicit target only; source-only.
