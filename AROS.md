@@ -23077,3 +23077,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 **[EK11312](AROS-exec-kernel.md#ek11312)** — DOSBoot documents `bootdevice=<DEV>` as booting only that device, but merely prioritizes a match; the bootstrap retries every eligible MountList node after a miss or failed attempt. Conditional on the requested device being absent or unable to boot while another can boot; source-only.
 
 **[EK11313](AROS-exec-kernel.md#ek11313)** — Efika's unhandled DSI/ISI path parks faulted tasks in a private dead-task list without an in-tree reaper, retaining their task and owned allocations if the system continues after repeated faults. Conditional; medium confidence because intentional diagnostic quarantine cannot be excluded; source-only.
+
+## Other Drivers follow-up — 2026-12-11
+
+**[OD11962](AROS-other-drivers.md#od11962)** — The optional AROSX class publishes `arosx.library` before assigning its class backpointer. An ExecSMP client on another CPU can open and call an event-handler vector during initialization, when the zero backpointer makes the method use invalid class state. Conditional on the explicit optional class target and a concurrent client; no default-image inclusion or runtime reproduction is claimed.
