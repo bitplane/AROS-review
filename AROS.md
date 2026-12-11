@@ -23093,3 +23093,7 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 ## Other Drivers follow-up — 2026-12-11
 
 **[OD11964](AROS-other-drivers.md#od11964)** — AROSX expunge frees the class module without releasing created controller records, timer requests/ports, or `timer.device` references. This applies after ordinary unload and to failed initialization after partial slot creation; source-only.
+
+## Other Drivers follow-up — 2026-12-11
+
+**[OD11965](AROS-other-drivers.md#od11965)** — On ExecSMP, the AROSX binding-GUI child is published before it increments the class module's open count, and binding release signals but does not join it. A concurrent class removal/expunge can unload the module before the child starts. Conditional on the startup/removal/flush overlap; source-only.
