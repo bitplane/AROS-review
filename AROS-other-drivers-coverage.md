@@ -902,6 +902,11 @@ USB mouse-to-input follow-up: selected `rom/usb/classes/bootmouse/bootmouse.clas
 
 Keyboard reset-counter follow-up (OD14): the full 701-line selected `rom/devs/keyboard/keyboard.c` body was reread with Exec `DoIO` and the input.device, optional VMM and PFS3 reset-completion callers. `KBD_RESETHANDLERDONE` decrements `kb_nHandlers` without the `Disable` used for registration/removal, and `DoIO` directly invokes BeginIO. Two legitimate completions on different Exec SMP CPUs can lose a decrement, leaving the reset phase waiting; this extends OD14's previously recorded duplicate/removal cases. Queue-drain sentinel/stale-request paths remain OD32, the multi-opener missed completion remains OD1578, and the cross-CPU queue race is now detailed as OD2389 (legacy tracker label OD35). Remaining HIDD/platform callback timing and other external clients are open; no reset or SMP run was made.
 
+<a id="uhci-timer-reset-recheck-od2964-restored-2026-12-11"></a>
+### UHCI timer reset recheck (OD2964 restored; no source-body/path/LOC credit; 2026-12-11)
+
+Re-read the pinned UHCI `Enumerator()`, local `USBCreateTimer()`/`USBDelay()` helpers, PCI match filter, and `HIDD_PCI_EnumDevices()` callback loop. The callback writes the legacy support/reset registers before creating its timer; timer creation returns NULL on port/request allocation or timer-device open failure, then the unchecked delay call dereferences the result. Restored OD2964's missing detailed report and index entry. Kept its matching-controller and timer-failure conditions explicit; the checked Sam440 backend exposes OHCI only and Efika selects OHCI. No source-body/path/LOC credit. No controller, timer failure, enumeration, build or runtime behavior was exercised; source-only.
+
 <a id="ehci-companion-owner-affected-route-check-od2952-retained-2026-10-15"></a>
 ### EHCI capability-bit/PORTSC count recheck (OD2952 restored; no source-body/path/LOC credit; 2026-12-11)
 
