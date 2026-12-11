@@ -17350,13 +17350,13 @@ Vulkan-Hpp RAII video-format query error-path follow-up (GD10223 expanded; targe
 
 **[EK10861](AROS-exec-kernel.md#ek10861) — OpenSBI FDT parser classifies any `memory*` root node as RAM.** A false secondary bank can be mapped and allocated on non-UEFI startup; with UEFI it can affect the primary heap when the retained FDT scalar bounds participate in EK9042’s primary-span mismatch. Conditional on an external RISC-V DTB; source-only.
 
-**[OD11411](AROS-other-drivers.md#od11411) — PCITool vendor lookup skips the final vendor and overruns an empty index.** A nonempty `pci.ids` file with no parsed vendors underflows the index bound; a final vendor is never compared by the binary search. Conditional on the explicitly buildable PCITool utility; source-only.
+**[OD11411](AROS-other-drivers.md#od11411) — PCITool vendor lookup skips the final vendor and overruns an empty index.** A nonempty `pci.ids` file with no parsed vendors underflows the index bound; a final vendor is never compared by the binary search. PCITool is selected by the full `AROS` build graph; malformed `pci.ids` contents trigger the out-of-range read, and a query for the last vendor triggers the lookup miss. Installed-image inclusion is not established; source-only.
 
-**[OD9898](AROS-other-drivers.md#od9898) — PCITool can save stale BAR/ROM values from the previously selected device.** Missing or zero resources leave save fields untouched before serialization; conditional on changing the selection before saving in the explicit PCITool target. Source-only.
+**[OD9898](AROS-other-drivers.md#od9898) — PCITool can save stale BAR/ROM values from the previously selected device.** Missing or zero resources leave save fields untouched before serialization; conditional on changing the selection before saving in PCITool, which is selected by the full `AROS` build graph; installed-image inclusion is not established. Source-only.
 
-**[OD9952](AROS-other-drivers.md#od9952) — PCITool skips library-open cleanup and reports success when a later required library fails to open.** Partial OOP/MUI references remain held and startup exits with `RETURN_OK`; conditional on the explicit PCITool target. Source-only.
+**[OD9952](AROS-other-drivers.md#od9952) — PCITool skips library-open cleanup and reports success when a later required library fails to open.** Partial OOP/MUI references remain held and startup exits with `RETURN_OK`; conditional on invoking PCITool, which is selected by the full `AROS` build graph; installed-image inclusion is not established. Source-only.
 
-**[OD10142](AROS-other-drivers.md#od10142) — PCITool does not provide its locale library base.** The optional target has no source-level `LocaleBase` definition, open, or auto-open entry; likely unresolved base at link, and translations remain unavailable if an external link input supplies a null base. Link outcome unverified; source-only.
+**[OD10142](AROS-other-drivers.md#od10142) — PCITool does not provide its locale library base.** The full `AROS` build graph selects PCITool, whose source has no `LocaleBase` definition, open, or auto-open entry; a link failure is likely but unverified. If an external input supplies a null base, translations remain unavailable. Source-only.
 
 **OD11606 (withdrawn):** duplicate of [OD9952](AROS-other-drivers.md#od9952); no separate finding is counted.
 
@@ -18062,7 +18062,7 @@ USB class aggregate/package selection correction (OD USB class scope; 2026-11-06
 **[OD11529](AROS-other-drivers.md#od11529-via-ac97-interrupt-header-tests-wrong-os4-macro) — VIA-AC97 declares incompatible interrupt prototypes on AmigaOS 4 because the header checks the wrong case of the OS macro.** AmigaOS 4 driver builds fail at compile time; source-only.
 
 **[OD11530](AROS-other-drivers.md#od11530-pci-express-capability-cycle-hangs-query) — a cyclic PCIe extended-capability pointer chain makes the HIDD capability query loop indefinitely.** Conditional on malformed PCI configuration; the checked-in PCITool caller can hang while displaying that device; source-only.
-**[OD11663](AROS-other-drivers.md#od11663) — PCITool can wrap PCIe serial-number payload reads past the 4-KiB config space back to the PCI header on the PCIPC ECAM path.** Conditional on a truncated/malformed capability at `0xffc`; source-only.
+**[OD11663](AROS-other-drivers.md#od11663) — PCITool can wrap PCIe serial-number payload reads past the 4-KiB config space back to the PCI header on the PCIPC ECAM path.** Conditional on a truncated/malformed capability at `0xffc` and invoking PCITool, which the full `AROS` build graph selects; installed-image inclusion is not established. Source-only.
 
 **[GD6026](AROS-graphics-desktop.md#gd6026-ftmanager-staged-init-resource-leak) — FTManager GUI startup returns after FreeType or a later custom-class initialization failure without releasing previously acquired Codesets, FreeType, or custom-class resources.** Conditional on partial successful initialization; source-only.
 
