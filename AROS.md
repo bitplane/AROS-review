@@ -23068,4 +23068,4 @@ Re-read selected `tu102.c`, reconciled its GSP gate, descriptor, firmware and sh
 
 ## Exec/Kernel follow-up — 2026-12-11
 
-**[EK11308](AROS-exec-kernel.md#ek11308)** — If DOSBoot cannot open `expansion.library` and the system-alert reboot request returns, its init callback continues and dereferences the null base. Conditional on the open failure and returning alert fallback; source-only.
+**[EK11308](AROS-exec-kernel.md#ek11308)** — DOSBoot assumes its dead-end alerts do not return; after dependency-open or resident-lookup failure, a returning system-alert reboot path leaves callers using NULL library/resident pointers. Conditional on the failure and returning alert fallback; source-only.
