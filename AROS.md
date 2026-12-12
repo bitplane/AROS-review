@@ -17668,7 +17668,7 @@ Vulkan-Hpp RAII video-format query error-path follow-up (GD10223 expanded; targe
 
 **[GD15097](AROS-graphics-desktop.md#gd15097) — x86-64 CyberGraphX blur vector lanes add 0.5f and use MXCSR-rounded conversion, while scalar lanes add 0.5f then truncate.** A 10×1 radius-one blur with channel values `[0,0,1]` at columns 0–2 gives adjacent scalar/vector output values 0 and 1 under default nearest-even rounding. See the [full-body SSE2/AVX2 review](AROS-graphics-desktop-coverage.md#x86-64-cybergraphx-sse2-and-avx2-blur-full-body-and-edge-rounding-pass-gd15097-added-2026-11-12). Source-only.
 
-**[GD15099](AROS-graphics-desktop.md#gd15099) — Failed or closed screens can leave a global Decoration theme reference counted, preventing retirement.** The optional Decoration command sets the global theme on startup and calls `ChangeDecoration()` again when reloading it; its `workbench-c` aggregate edge is commented, so default Workbench inclusion is not claimed. Source-only.
+**[GD15099](AROS-graphics-desktop.md#gd15099) — Failed or closed screens can leave a global Decoration theme reference counted, preventing retirement.** The `Decoration` command is selected through the active `workbench-c-decoration` virtual dependency in the `workbench-complete` graph; running the service and later replacing the theme are required for the retained-theme consequence. Source-only.
 
 
 
@@ -20965,7 +20965,7 @@ OpenSBI PLIC context-cap duplicate correction (2026-11-23): removed the redundan
 **[GD6357](AROS-graphics-desktop.md#gd6357) — SDL HIDD forwards mouse motion after the host window loses input focus.**
 **[GD9410](AROS-graphics-desktop.md#gd9410) — GELS save-under reads obscured SuperBitMap pixels from the display bitmap.**
 **[GD9412](AROS-graphics-desktop.md#gd9412) — `OrRectRegion()` and boolean unions can narrow valid region spans into signed WORD coordinates; unions of individually representable regions can return success with geometry that point queries reject.**
-**[GD9413](AROS-graphics-desktop.md#gd9413) — A queued decorator removal can destroy the old global theme after a screen reacquires it as fallback during a pattern-theme reload.**
+**[GD9413](AROS-graphics-desktop.md#gd9413) — Queued decorator retirement can ignore a screen’s reacquired reference and free theme data still held by its decoration objects during a pattern-theme reload.**
 **[GD9415](AROS-graphics-desktop.md#gd9415) — ScrollRegion does not clip to the original bounds when its rectangle is NULL.**
 **[GD9416](AROS-graphics-desktop.md#gd9416) — Animation tick and tapedeck scrubbing race on current-frame state.**
 **[GD9417](AROS-graphics-desktop.md#gd9417) — Generic software cursor reports success when save-under allocation fails, leaving the pointer undrawn.**
