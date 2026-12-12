@@ -20,6 +20,15 @@ The `#MM-` lines in the PCITool and parent manifests are active MetaMake virtual
 
 ---
 
+<a id="od11974-pciusb-request-queues-lack-cross-cpu-synchronization-on-execsmp-conditional-race"></a>
+## OD11974 — PCIUSB request queues lack cross-CPU synchronization on ExecSMP [conditional race]
+
+PCIUSB serializes shared transfer-queue operations with `Disable()`/`Enable()` but does not use a shared spinlock around them. This includes submissions to the root-hub, control, bulk, isochronous and interrupt queues (`rom/usb/pciusb/uhwcmd.c:1023-1040,1082-1088,1133-1139,1184-1190,1238-1244`), `CMD_FLUSH` traversals and removals across those queues and controller TD queues (`:1263-1346`), and `AbortIO()` searches/removals (`:1812-1946`). Exec documents that `Disable()` only applies to the calling processor in ExecSMP builds and that shared data also needs a spinlock (`rom/exec/disable.c:54-61`; `enable.c:56-63`).
+
+The HCD completion handlers are registered as controller interrupt handlers (`rom/usb/pciusb/ohci/ohci_hcd.c:1310,1618,1856`; `uhci/uhci_hcd.c:837,945,1150`; `ehci/ehci_hcd.c:1097,1305,1643`). They inspect and remove the same transfer queues while scheduling requests and processing completed TDs (for example OHCI `:651-707,836-852,991-1027,1170-1174`; UHCI `:347-356,529-560,702-710`; EHCI `:1134-1146`). Poseidon issues `CMD_FLUSH` during hardware-task shutdown (`rom/usb/poseidon/poseidon.library.c:9297-9299`), and its worker also submits and aborts requests through the same device. Thus on a multi-CPU ExecSMP configuration, a task-side enqueue, abort or flush can overlap a controller interrupt on another CPU; local interrupt masking does not serialize those accesses. In particular, flush can remove/reply a request while an HCD handler is concurrently inspecting or moving it between queues, or can free a transfer context while that handler is using it.
+
+**Trigger and consequence:** PCIUSB is used in an ExecSMP build, and a submission, `AbortIO()` or `CMD_FLUSH` overlaps an OHCI/UHCI/EHCI completion interrupt on a different CPU. The unsynchronized intrusive-list and request/context accesses can lose or corrupt queue links, process a request after it was replied, or race context teardown, disrupting USB transfers or the stack. **Affected configuration:** PCIUSB on ExecSMP PC builds with an OHCI, UHCI or EHCI controller; single-CPU builds are excluded from this cross-CPU trigger. The x86-64 PC package graph requests the PCIUSB driver (`arch/x86_64-pc/boot/mmakefile.src:10-17`; `arch/all-pc/usb/pciusb/mmakefile.src:8-15`), but no successful build or installed image is claimed. **Confidence:** high that the shared queues lack the cross-CPU lock required by Exec's documented SMP contract; conditional for the resulting transfer failure because no concurrent schedule was run. Protect queue and controller-context transitions with a synchronization scheme shared by task and interrupt paths. Source-only.
+
 <a id="od1917"></a>
 ## OD1917 — Clipboard failed Open leaks a device open reference [allocation failure]
 
